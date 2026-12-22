@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Classroom notes extracted from Oracle Agentic AI Foundations lecture transcripts.">
+<title>Oracle Agentic AI Foundations — Class Notes</title>
+<style>
+:root{--paper:#faf9f5;--ink:#28352f;--muted:#626b65;--line:#dedfd5;--green:#285d47}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--green)}button,input{font:inherit}:focus-visible{outline:3px solid #ab512d;outline-offset:4px}.layout{max-width:1300px;margin:auto;display:grid;grid-template-columns:230px minmax(0,1fr)}aside{position:sticky;top:0;height:100vh;padding:38px 24px;border-right:1px solid var(--line)}.brand{font-size:12px;letter-spacing:.13em;font-weight:800}.brand span{color:var(--green)}.nav-label,.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}.nav-label{margin-top:42px}nav{display:grid;gap:8px;margin-top:12px}nav a{text-decoration:none;font-size:13px;padding:8px 10px;border-left:2px solid var(--line)}nav a:hover{background:#eaf0e7;border-color:var(--green)}.side-note{font-size:12px;color:var(--muted);margin-top:35px}main{min-width:0;padding:32px 7% 60px}.topbar{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px;font-size:11px;color:var(--muted)}button{border:1px solid var(--line);border-radius:5px;background:transparent;padding:7px 12px;font-size:12px;color:var(--ink);cursor:pointer}header{padding:34px 0 25px}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.2}h1{font-size:clamp(31px,4vw,46px);letter-spacing:-.035em;margin:12px 0}h2{font-size:26px;margin:0 0 20px}h3{font-size:16px;line-height:1.5;margin:0}p{margin:0 0 14px}.subtitle{font-size:14px;color:var(--muted)}.search-label{font-size:12px;color:var(--muted)}input{width:100%;margin:7px 0;background:white;border:1px solid var(--line);border-radius:5px;padding:10px 12px;font-size:14px}#search-status{min-height:25px;font-size:12px;color:var(--muted)}section{border-top:1px solid var(--line);padding:28px 0}.number{font:12px system-ui;color:#ac512e;vertical-align:middle;margin-right:12px}.definition{background:#eaf0e7;border-left:3px solid var(--green);padding:18px 20px}.definition p{margin:0}.flow{display:flex;gap:14px;align-items:center;justify-content:center;margin:20px 0 8px}.flow span{padding:10px 18px;border:1px solid #bacbbc;border-radius:5px;background:white;font-size:14px}.flow b{color:var(--green);font-weight:400}.caption{font-size:12px;color:var(--muted);text-align:center;margin-bottom:0}.components{font-size:14px;margin:20px 0 0}ul{padding-left:21px;margin:9px 0 0}li{margin:5px 0}.modules{display:grid;gap:0}.module{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:19px 0;border-bottom:1px solid var(--line)}.module:first-child{padding-top:0}.module:last-child{border-bottom:0;padding-bottom:0}.module-number{font-size:12px;color:var(--green);padding-top:3px}.module ul{font-size:14px}.footer{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}[hidden]{display:none!important}.skip{position:fixed;top:-80px;left:15px;background:white;padding:10px;z-index:5}.skip:focus{top:12px}@media(max-width:760px){.layout{display:block}aside{height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:20px}.nav-label,.side-note{display:none}nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}nav a{font-size:12px;padding:4px 8px}main{padding:22px 20px 40px}.flow{gap:8px;flex-wrap:wrap}.flow span{padding:8px 12px}header{padding:25px 0 20px}.topbar{font-size:10px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{body{background:white;font-size:11pt}.layout{display:block}aside,.topbar,.search-area{display:none}main{padding:0}section[hidden]{display:block!important}.module,.definition{break-inside:avoid}h1{font-size:28pt}h2{font-size:20pt}}
+
+.lecture-heading{padding:35px 0 22px;border-top:2px solid var(--green);margin-top:20px}.lecture-heading h2{margin:8px 0 0;font-size:32px}.note-title{font-family:Georgia,serif;font-weight:400;font-size:25px;line-height:1.3;margin:0 0 18px}.compact-list{margin-bottom:20px}.table-wrap{overflow-x:auto;margin:18px 0}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65}caption{text-align:left;font-size:12px;color:var(--muted);padding:0 0 9px}th,td{padding:12px;text-align:left;vertical-align:top;border:1px solid var(--line)}th{background:#eaf0e7;font-size:12px}tbody th{width:20%;font-weight:650;background:#f0f1ea}td:last-child{background:#f1f5ee}.loop-diagram{margin:20px 0;background:white;border:1px solid var(--line);border-radius:7px;padding:20px}.loop-diagram h4{margin:0 0 15px;font-size:15px}.loop-steps{display:flex;align-items:stretch;gap:8px}.loop-node{flex:1;min-width:0;padding:14px 10px;background:#eaf0e7;border:1px solid #c6d4c3;border-radius:5px;font-size:12px}.loop-node strong{display:block;font-size:13px;margin-bottom:6px}.loop-arrow{align-self:center;color:var(--green);text-align:center;font-size:18px}.loop-arrow small{display:block;font:9px system-ui}.return-path{font-size:12px;text-align:center;padding:10px;border:1px dashed #a4b7a4;border-top:0;margin:0 8% 14px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}.two-col h4{font-size:14px;margin:0 0 8px}.two-col ul{font-size:14px}.example-steps{padding-left:22px;font-size:14px}.takeaway{background:#eaf0e7;padding:12px 16px;font-size:14px;margin-top:18px}@media(max-width:760px){aside{position:static;overflow:visible}aside .nav-label{display:block;margin-top:18px;font-size:10px}.loop-steps{flex-direction:column}.loop-arrow{font-size:0}.loop-arrow:before{content:'↓';font-size:18px}.loop-arrow small{font-size:10px}.return-path{margin:0 0 14px}.two-col{grid-template-columns:1fr}.loop-diagram{padding:15px}table{min-width:570px}}@media(min-width:761px){aside{overflow-y:auto}}@media print{.loop-diagram,table{break-inside:avoid}.lecture-heading{break-before:page}}
+
+pre{max-width:100%;overflow-x:auto;background:#1f2b31;color:#eef3ee;border-radius:6px;padding:18px;font-size:13px;line-height:1.7;tab-size:4}code{font-family:Consolas,"Courier New",monospace;font-size:.9em;overflow-wrap:anywhere}pre code{font-size:inherit;overflow-wrap:normal}.code-caption{font-size:12px;color:var(--muted);margin-top:10px}.trace-table td code{white-space:nowrap}@media print{pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f3ef;color:#202a24;border:1px solid #ccc}.table-wrap{overflow:visible}}
+.lecture-image{margin:22px 0 28px}.lecture-image img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:white}.lecture-image a{display:block}.lecture-image figcaption{font-size:12px;color:var(--muted);margin-top:8px}@media print{.lecture-image{break-inside:avoid}}
+
+.module-index{margin-top:28px}.index-group{border-bottom:1px solid var(--line);padding:12px 0}.index-group>summary{font-size:13px;font-weight:700;line-height:1.6;cursor:pointer;color:var(--green)}.lecture-index{margin:12px 0 10px 10px;padding-left:8px;border-left:1px solid var(--line)}.lecture-index>summary{font-size:12px;cursor:pointer;line-height:1.6;padding:4px 0}.lecture-index nav{gap:3px;margin-top:6px}.lecture-index nav a{font-size:12px;padding:5px 8px}.module-index nav a[aria-current="location"]{background:#eaf0e7;border-color:var(--green)}@media(max-width:760px){.module-index{margin-top:14px}.module-index nav{display:grid}.side-note{display:none}}
+
+.concept-highlight{background:#fff8df;border:2px solid #b67b1a;border-radius:9px;padding:24px;margin:18px 0 30px;box-shadow:inset 5px 0 0 #e1b64f}.concept-highlight .eyebrow{color:#775014;font-weight:750;margin-bottom:10px}.concept-highlight .takeaway{background:#f2e7bc}.concept-highlight h4{margin-bottom:10px}.concept-highlight:target{outline:3px solid #b67b1a;outline-offset:4px}@media(max-width:760px){.concept-highlight{padding:18px 15px}}@media print{.concept-highlight{background:white;box-shadow:none}}
+
+.code-disclosure{border:1px solid var(--line);border-radius:7px;margin:18px 0;background:white}.code-disclosure>summary{cursor:pointer;font-size:14px;font-weight:650;padding:15px 18px;color:var(--green)}.code-disclosure[open]>summary{border-bottom:1px solid var(--line)}.code-disclosure .code-body{padding:0 16px 16px}.code-disclosure pre{max-height:560px;overflow:auto;margin-bottom:0}.code-download{display:inline-block;margin:14px 0 0;font-size:13px}@media print{.code-disclosure{break-inside:auto}.code-disclosure pre{max-height:none}.code-download{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to notes</a>
+<div class="layout">
+<aside aria-label="Course navigation"><div class="brand"><span>ORACLE</span> / CLASS NOTES</div><div class="module-index"><details class="index-group"><summary>Course Introduction</summary><nav aria-label="Course introduction topics"><a href="#agentic-ai">What is agentic AI?</a><a href="#modules">Course modules</a></nav></details><details class="index-group" id="module-1-index"><summary>Module 1 · Introduction to AI Agents</summary><details class="lecture-index"><summary>What is an AI Agent?</summary><nav aria-label="What is an AI Agent? topics"><a href="#ai-agent">Definition & components</a><a href="#llm-vs-agent">LLM vs. AI agent</a><a href="#execution-loop">Execution loop</a><a href="#flight-example">Flight search example</a></nav></details><details class="lecture-index"><summary>AI Agent Core Components</summary><nav aria-label="AI Agent Core Components topics"><a href="#core-components">Three core components</a><a href="#llm-engine">LLM: reasoning engine</a><a href="#tools-calling">Tools & function calling</a><a href="#orchestration">Loop: orchestration</a></nav></details><details class="lecture-index"><summary>Reasoning Patterns</summary><nav aria-label="Reasoning Patterns topics"><a href="#reasoning-patterns">Three reasoning patterns</a><a href="#chain-of-thought">Chain of Thought</a><a href="#react-pattern">ReAct</a><a href="#tree-of-thought">Tree of Thought</a></nav></details><details class="lecture-index"><summary>Building Your First AI Agent</summary><nav aria-label="Building Your First AI Agent topics"><a href="#agent-frameworks">Agent frameworks</a><a href="#first-agent-build">Four build steps</a><a href="#tool-anatomy">Anatomy of a tool</a><a href="#agent-assembly">Create & invoke</a><a href="#math-agent-examples">Execution examples</a></nav></details><details class="lecture-index"><summary>Safety and Guardrails</summary><nav aria-label="Safety and Guardrails topics"><a href="#agent-threats">Five agent threats</a><a href="#defense-in-depth">Defense in depth</a><a href="#risk-routing">Risk-based routing</a><a href="#security-incidents">Lecture attack examples</a></nav></details><details class="lecture-index" open><summary>Module 1 Summary</summary><nav aria-label="Module 1 summary topics"><a href="#module-1-summary">Key takeaways</a><a href="#framework-takeaway">Framework doubt · summary</a></nav></details><details class="lecture-index"><summary>Hands-on Practice Guide</summary><nav aria-label="Hands-on practice guide topics"><a href="#hands-on-guide">Start-to-end guide</a><a href="#practice-setup">Setup & API key</a><a href="#practice-code">Complete agent code</a><a href="#python-collections">★ Python collections cheat sheet</a><a href="#invoke-explained">★ invoke & messages explained</a><a href="#message-dictionary-types">★ Message dictionary types</a><a href="#practice-run">Run & inspect tool calls</a><a href="#practice-troubleshooting">Troubleshooting</a></nav></details></details><details class="index-group" id="module-2-index" open><summary>Module 2 · LangChain for AI Agents</summary><nav aria-label="Module 2 topics"><a href="#module-2">Course scope</a></nav><details class="lecture-index" open><summary>Introduction to LangChain</summary><nav aria-label="Introduction to LangChain topics"><a href="#langchain-intro">What is LangChain?</a><a href="#langchain-ecosystem">Ecosystem</a><a href="#langchain-models-prompts">Models & prompt templates</a><a href="#langchain-chains">Chains: connecting the pieces</a><a href="#chains-analogy">Chains explained simply</a></nav></details><details class="lecture-index" open><summary>Code Walkthrough: Building Blocks</summary><nav aria-label="LangChain building blocks code walkthrough topics"><a href="#building-blocks-walkthrough">Setup & walkthrough</a><a href="#walkthrough-memory">Memory & history</a><a href="#building-blocks-source">Expandable companion code</a></nav></details></details></div><p class="side-note">Select a module or lesson to expand or collapse its index.</p></aside>
+<main id="main">
+<div class="topbar"><span>ORACLE AGENTIC AI FOUNDATIONS</span><button id="print" type="button">Print / Save PDF</button></div>
+<header><div class="eyebrow">Oracle Agentic AI Foundations</div><h1>Agentic AI — Class Notes</h1><p class="subtitle">Lecture 01 · Course Introduction</p></header>
+<div class="search-area"><label for="search" class="search-label">Search notes</label><input type="search" id="search" placeholder="Find a concept or module…"><div id="search-status" role="status" aria-live="polite"></div></div>
+<section id="agentic-ai" data-search>
+<h2><span class="number">01</span>What is agentic AI?</h2>
+<div class="definition"><p><strong>Agentic AI</strong> is AI that can take a goal and perform actions to accomplish it.</p></div>
+<p style="margin-top:16px">The key shift is from AI that <strong>answers questions</strong> to AI that <strong>does things for you</strong>.</p>
+<figure style="margin:0" aria-label="Agentic AI: a goal leads to actions, which work toward accomplishing the goal"><div class="flow"><span>Goal</span><b aria-hidden="true">→</b><span>Actions</span><b aria-hidden="true">→</b><span>Accomplish the goal</span></div><figcaption class="caption">Agentic AI: working toward a goal through action.</figcaption></figure>
+<p class="components"><strong>Three core components of an AI agent:</strong> LLMs, tools, and a loop. See Lecture 02 below.</p>
+</section>
+<section id="modules" data-search>
+<h2><span class="number">02</span>Course modules</h2>
+<div class="modules">
+<article class="module"><span class="module-number">01</span><div><h3>Introduction to AI Agents</h3><ul><li>What an AI agent is</li><li>Core components: LLMs, tools, and a loop</li><li>Reasoning patterns: Chain of Thought and ReAct</li><li>Build a first AI agent</li><li>Safety and guardrails</li></ul></div></article>
+<article class="module" id="module-2"><span class="module-number">02</span><div><h3>LangChain for AI Agents</h3><ul><li>Build a first AI agent using LangChain</li><li>Understand how it works under the hood</li></ul></div></article>
+<article class="module"><span class="module-number">03</span><div><h3>Model Context Protocol (MCP)</h3><ul><li>Core components: Tools, Resources, and Prompts</li><li>Connect an MCP server to an agent</li><li>Real-world MCP walkthrough</li></ul></div></article>
+<article class="module"><span class="module-number">04</span><div><h3>OpenAI Agent Stack</h3><ul><li>Responses API and Agents SDK</li><li>Tools and function calling</li><li>Multi-agent systems and handoffs</li><li>Guardrails and safety</li><li>Put the concepts together in a build</li></ul></div></article>
+<article class="module"><span class="module-number">05</span><div><h3>Enterprise Agents on OCI</h3><ul><li>Why an agent lifecycle and runtime are needed</li><li>OCI Enterprise AI Platform and its agents service</li><li>Build, deploy, and scale agents on OCI</li></ul></div></article>
+<article class="module"><span class="module-number">06</span><div><h3>Agentic AI in Oracle AI Database</h3><ul><li>AI Vector Search</li><li>Private Agent Factory</li><li>Select AI Agent</li><li>Autonomous AI Database MCP Server</li></ul></div></article>
+</div>
+</section>
+
+<div class="lecture-heading" id="lecture-02"><div class="eyebrow">Lecture 02 · Module 1</div><h2>What is an AI Agent?</h2></div>
+<section id="ai-agent" data-search>
+<h3 class="note-title">Definition & core components</h3>
+<ul class="compact-list"><li><strong>Classical AI agent:</strong> a system that perceives an environment and acts in it.</li><li><strong>LLM-based AI agent:</strong> combines an LLM, tools, and a decision loop to work toward a goal.</li></ul>
+<div class="definition"><p><strong>AI agent = LLM + Tools + Loop</strong></p><p>An agent is an <strong>architecture pattern</strong>, not a new kind of model. It wraps an LLM in a reason–act–observe loop.</p></div>
+<ul class="compact-list"><li><strong>LLM — brain:</strong> understands the input, reasons, and selects the next step.</li><li><strong>Tools — hands:</strong> interact with APIs, databases, code execution, and web search.</li><li><strong>Loop — nervous system:</strong> keeps the process going by feeding observations back into the next decision.</li></ul>
+<h4>Key properties</h4><ul><li><strong>Goal-directed:</strong> works toward an objective.</li><li><strong>Autonomous:</strong> chooses the next steps dynamically.</li><li><strong>Tool-using:</strong> can gather information and take actions beyond generating text.</li><li><strong>Iterative:</strong> observes results and refines its approach.</li></ul>
+<p style="margin-top:18px"><strong>Chatbot:</strong> answers a message. <strong>Workflow:</strong> follows a predefined sequence. <strong>Agent:</strong> dynamically decides what to do next.</p>
+<p><strong>Lecture analogy:</strong> an LLM is a knowledgeable person in a room with only their memory. An agent gives that person a phone, computer, reference books, and a to-do list so they can act.</p>
+</section>
+<section id="llm-vs-agent" data-search>
+<h3 class="note-title">Standalone LLM vs. LLM-based AI agent</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="LLM and agent comparison; scroll horizontally on smaller screens"><table><caption>Comparison from the lecture slide</caption><thead><tr><th scope="col">Capability</th><th scope="col">Standalone LLM</th><th scope="col">LLM-based AI agent</th></tr></thead><tbody>
+<tr><th scope="row">Knowledge access</th><td>Training data and supplied prompt context; no built-in live access.</td><td>Training knowledge plus dynamic access through live tools.</td></tr>
+<tr><th scope="row">Actions</th><td>Generates text.</td><td>Searches, computes, calls APIs, and writes code.</td></tr>
+<tr><th scope="row">Memory</th><td>No memory between independent calls.</td><td>Working memory and, when implemented, persistent memory.</td></tr>
+<tr><th scope="row">Planning</th><td>A single-pass response.</td><td>Multi-step planning and iteration.</td></tr>
+<tr><th scope="row">Self-correction</th><td>Can check internal consistency; external verification requires tools or retrieval.</td><td>Observes action results and can retry after an error.</td></tr>
+<tr><th scope="row">State</th><td>No built-in persistent state; the application manages it.</td><td>Maintains context across steps.</td></tr>
+</tbody></table></div>
+<p class="takeaway"><strong>Key distinction:</strong> the surrounding agent system supplies the loop, tools, and state management. The underlying LLM does not become a different model.</p>
+</section>
+<section id="execution-loop" data-search>
+<h3 class="note-title">The agent execution loop</h3>
+<figure class="loop-diagram"><h4>How the agent chooses and evaluates its next action</h4>
+<div class="loop-steps"><div class="loop-node"><strong>1. Perceive</strong>Receive input or an observation.</div><div class="loop-arrow" aria-hidden="true">→<small>input</small></div><div class="loop-node"><strong>2. Reason</strong>The LLM selects the next step.</div><div class="loop-arrow" aria-hidden="true">→<small>decision</small></div><div class="loop-node"><strong>3. Act</strong>Call a tool or respond to the user.</div><div class="loop-arrow" aria-hidden="true">→<small>result</small></div><div class="loop-node"><strong>4. Observe</strong>Receive tool results or feedback.</div></div>
+<div class="return-path">↶ More work needed: feed the observation back into Perceive and repeat.</div>
+<figcaption class="caption">Final answer ready → finish. Otherwise, continue until a stopping condition is reached.</figcaption></figure>
+<div class="two-col"><div><h4>Termination conditions</h4><ul><li>Agent decides it has the final answer.</li><li>Maximum iteration count is reached (a safety limit).</li><li>An error or timeout triggers a fallback.</li></ul></div><div><h4>Risks of the loop</h4><ul><li><strong>Infinite loops:</strong> the agent never decides it is done.</li><li><strong>Hallucinated tool calls:</strong> attempts to use tools that do not exist.</li><li><strong>Cost growth:</strong> too many LLM API calls.</li><li><strong>Latency:</strong> each iteration adds time.</li></ul></div></div>
+<p style="margin-top:18px"><strong>Why orchestration and guardrails matter:</strong> they control execution and keep repeated steps within limits.</p>
+</section>
+<section id="flight-example" data-search>
+<h3 class="note-title">Lecture example: Austin → Zurich flights</h3>
+<p><strong>User request:</strong> “I want to book a flight from Austin to Zurich.”</p>
+<ol class="example-steps"><li><strong>Perceive:</strong> receive the flight request.</li><li><strong>Reason:</strong> decide that available flights must be found.</li><li><strong>Act:</strong> call the Flights tool with the origin, destination, and relevant dates.</li><li><strong>Observe:</strong> receive three flight options at different prices.</li><li><strong>Reason again:</strong> decide that the available options should be presented to the user.</li><li><strong>Respond and stop:</strong> return the three flight options.</li></ol>
+<p class="takeaway"><strong>Main point:</strong> reasoning determines both when to call a tool and when to stop. The demonstrated sequence ends with presenting flight options; it does not show a completed booking.</p>
+
+</section>
+
+<div class="lecture-heading" id="lecture-03"><div class="eyebrow">Lecture 03 · Module 1</div><h2>AI Agent Core Components</h2></div>
+<section id="core-components" data-search>
+<h3 class="note-title">Three core components</h3>
+<div class="definition"><p><strong>AI agent = LLM (brain) + Tools (hands) + Loop (orchestration)</strong></p></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Three core components comparison; scroll horizontally on smaller screens"><table><caption>Key points from the lecture slide</caption><thead><tr><th scope="col">LLM</th><th scope="col">Tools</th><th scope="col">Loop / Orchestration</th></tr></thead><tbody><tr><td>Language model at the center of decision-making.</td><td>Bridge between the agent and the external world.</td><td>Cyclical process that governs agent execution.</td></tr><tr><td>Can use one or multiple models of different sizes.</td><td>Enable live data access and real-world actions.</td><td>Manages short-term and long-term memory.</td></tr><tr><td>Can be prompted with strategies such as Chain of Thought (CoT) and ReAct.</td><td>Wrap functions: API calls, database queries, code execution, and file operations.</td><td>Maintains state across multi-turn interactions.</td></tr><tr><td>The same LLM can power different agents through different tool configurations; no retraining is needed for that change.</td><td>Enable retrieval-augmented generation (RAG) and specialized capabilities.</td><td>Continues until the goal is achieved or execution is stopped.</td></tr></tbody></table></div>
+</section>
+<section id="llm-engine" data-search>
+<h3 class="note-title">LLM — the reasoning engine</h3>
+<p>Inside an agent, the LLM:</p><ol class="example-steps"><li>Understands the user’s intent from natural language.</li><li>Plans steps to achieve the goal.</li><li>Selects a tool and its arguments.</li><li>Interprets tool results and decides what to do next.</li><li>Generates the final response.</li></ol>
+<h4>Choosing a model: capability, cost, and latency</h4>
+<ul><li><strong>Instruction following:</strong> reliably follow the system prompt, including the agent’s role, available tools, and output format.</li><li><strong>Context window:</strong> accommodate accumulated instructions, tool calls, results, and interaction history.</li><li><strong>Reasoning ability:</strong> support planning for complex, multi-step tasks.</li><li><strong>Cost:</strong> repeated LLM calls increase the total cost of an agent run.</li><li><strong>Latency:</strong> model response time contributes to the time taken by every iteration.</li></ul>
+<p style="margin-top:18px"><strong>Two-tier approach:</strong> use a cheaper, faster model for simple routing decisions and a more capable model for complex reasoning.</p>
+<p class="takeaway"><strong>Selection principle:</strong> balance capability, cost, and latency rather than choosing only by benchmark score.</p>
+</section>
+<section id="tools-calling" data-search>
+<h3 class="note-title">Tools — the agent’s hands</h3>
+<p>Tools give an agent capabilities beyond text generation: query databases, call APIs, execute code, and perform file operations or other real-world actions.</p>
+<h4>How function / tool calling works</h4>
+<ol class="example-steps"><li><strong>Describe the toolbox:</strong> provide tool definitions, typically structured as JSON schemas, alongside the user’s message.</li><li><strong>Model decides:</strong> respond directly, or generate a structured tool-call request with the selected tool and arguments.</li><li><strong>Agent code validates and executes:</strong> check the request and run the actual function.</li><li><strong>Return the observation:</strong> send the tool result back to the LLM.</li><li><strong>Decide again:</strong> answer the user or request another tool call.</li></ol>
+<figure class="loop-diagram"><h4>Tool calling: decision and execution are separate</h4><div class="loop-steps"><div class="loop-node"><strong>LLM</strong>Selects the tool and arguments.</div><div class="loop-arrow" aria-hidden="true">→<small>request</small></div><div class="loop-node"><strong>Agent code</strong>Validates the call and executes the function.</div><div class="loop-arrow" aria-hidden="true">→<small>invoke</small></div><div class="loop-node"><strong>External tool</strong>Runs the operation, such as a weather API lookup.</div></div><div class="return-path">↶ Tool result → agent code → LLM as an observation → next decision.</div><figcaption class="caption">The LLM requests an operation; application code performs it.</figcaption></figure>
+<p><strong>Lecture example:</strong> for weather in Paris, the LLM requests a weather-tool call with Paris as the city. Agent code calls the weather API and returns the result for the LLM to interpret.</p>
+<p class="takeaway"><strong>Critical security boundary:</strong> the LLM never executes the tool itself. It produces a structured request; the agent code validates and executes it.</p>
+<p style="margin-top:18px"><strong>MCP connection:</strong> the lecture introduces Model Context Protocol as a way to standardize tool interfaces across providers. It will be covered in Module 3.</p>
+</section>
+<section id="orchestration" data-search>
+<h3 class="note-title">Loop — the orchestration layer</h3>
+<p>The loop is the agent’s <strong>nervous system</strong> or <strong>application controller</strong>. It coordinates reasoning steps and tool calls, manages context, and controls the execution flow.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Orchestration responsibilities"><table><thead><tr><th scope="col">Responsibility</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row">Loop management</th><td>Runs reason → act → observe; continues, pauses, or terminates based on progress and configured limits. Can retry or escalate.</td></tr>
+<tr><th scope="row">Reasoning strategy</th><td>Selects and applies approaches such as ReAct and Chain of Thought to structure how tasks are broken into steps.</td></tr>
+<tr><th scope="row">Memory management</th><td>Maintains short-term working context and retrieves long-term knowledge when needed.</td></tr>
+<tr><th scope="row">Tool routing</th><td>Routes model-selected tool calls, formats valid requests, handles failures, and returns results to the reasoning cycle.</td></tr>
+<tr><th scope="row">State machine</th><td>Tracks task progress, completion, repetition, and failure states to guide subsequent actions.</td></tr>
+<tr><th scope="row">Safety & guardrails</th><td>Enforces system-level rules and constraints that can override model decisions and prevent unsafe, invalid, or unauthorized actions.</td></tr>
+</tbody></table></div>
+<p class="takeaway"><strong>Remember:</strong> the LLM chooses the next step; tools provide external capabilities; orchestration coordinates execution and enforces the system’s rules.</p>
+</section>
+
+<div class="lecture-heading" id="lecture-04"><div class="eyebrow">Lecture 04 · Module 1</div><h2>Reasoning Patterns</h2></div>
+<section id="reasoning-patterns" data-search>
+<h3 class="note-title">How agents reason, plan, and choose the next step</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of three reasoning patterns; scroll horizontally on smaller screens"><table><caption>Three patterns introduced in the lecture</caption><thead><tr><th scope="col">Pattern</th><th scope="col">Core idea</th><th scope="col">Useful for</th></tr></thead><tbody><tr><th scope="row">Chain of Thought (CoT)</th><td>Work through intermediate steps before giving the final answer.</td><td>Math, logic, puzzles, and structured multi-step analysis.</td></tr><tr><th scope="row">ReAct</th><td>Interleave reasoning, tool actions, and observations in a loop.</td><td>Tasks that require external information or actions.</td></tr><tr><th scope="row">Tree of Thought (ToT)</th><td>Consider and evaluate multiple possible approaches before committing.</td><td>Problems with alternative paths to explore.</td></tr></tbody></table></div>
+<p class="takeaway"><strong>Main distinction:</strong> CoT works through steps; ReAct connects reasoning to tools and feedback; ToT explores branches.</p>
+</section>
+<section id="chain-of-thought" data-search>
+<h3 class="note-title">Chain of Thought — reason through intermediate steps</h3>
+<p><strong>CoT is a prompting technique, not a complete agent architecture.</strong> Rather than requesting only an answer, the prompt encourages the model to work through the problem step by step.</p>
+<ul><li><strong>Zero-shot CoT:</strong> add an instruction such as “Think step by step,” without worked examples.</li><li><strong>Few-shot CoT:</strong> provide worked examples that demonstrate the reasoning pattern.</li></ul>
+<h4>Lecture example: apples remaining</h4>
+<p>A store has <strong>15 apples</strong> and sells <strong>3 batches of 4</strong>.</p>
+<div class="definition"><p>Sold: 3 × 4 = 12 apples<br>Remaining: 15 − 12 = <strong>3 apples</strong></p></div>
+<p style="margin-top:16px">A direct response and a worked response may give the same answer. The worked response supplies intermediate calculations that can be inspected for mistakes.</p>
+<h4>Benefits and limitations</h4>
+<ul><li><strong>Benefits:</strong> can help use the model’s reasoning ability more reliably; visible intermediate steps make an explanation easier to inspect and debug.</li><li><strong>Limitation:</strong> standalone CoT uses internal knowledge and supplied context. It does not add external lookup or verification.</li><li><strong>Risk:</strong> incorrect knowledge can still lead to a confident, incorrect explanation.</li></ul>
+<p class="takeaway"><strong>Reasoning visibility:</strong> as the lecture notes, some models keep internal reasoning hidden and may return a summary. A visible explanation does not guarantee that the answer is correct.</p>
+</section>
+<section id="react-pattern" data-search>
+<h3 class="note-title">ReAct — reasoning + acting</h3>
+<div class="definition"><p><strong>ReAct = reasoning + tool use in a loop.</strong></p></div>
+<p style="margin-top:16px">The model reasons about what information or action is needed, requests a tool call, observes the result, and uses that result to choose the next step.</p>
+<figure class="loop-diagram"><h4>The ReAct cycle</h4><div class="loop-steps"><div class="loop-node"><strong>Reason</strong>Decide what is needed and which tool to use.</div><div class="loop-arrow" aria-hidden="true">→<small>decision</small></div><div class="loop-node"><strong>Act</strong>Request a tool call; agent code executes it.</div><div class="loop-arrow" aria-hidden="true">→<small>tool result</small></div><div class="loop-node"><strong>Observe</strong>Use the returned information or feedback.</div></div><div class="return-path">↶ Feed the observation into the next reasoning step. More work → another action. Ready → final answer.</div><figcaption class="caption">Reasoning and actions are interleaved: each observation can change the next decision.</figcaption></figure>
+<h4>Lecture example: Austin → Zurich flights</h4>
+<ol class="example-steps"><li><strong>Reason:</strong> available flights must be found.</li><li><strong>Act:</strong> request the Flights tool with Austin, Zurich, and the travel dates.</li><li><strong>Observe:</strong> receive three flights with their prices.</li><li><strong>Reason again:</strong> decide to present the cheapest option.</li><li><strong>Final answer:</strong> return the selected option to the user.</li></ol>
+<h4>Why combine reasoning and actions?</h4>
+<ul><li><strong>Reasoning alone:</strong> does not provide access to external reality.</li><li><strong>Tool use alone:</strong> does not define how to choose and sequence actions.</li><li><strong>ReAct:</strong> uses reasoning to guide actions and external results to inform later decisions.</li></ul>
+<p style="margin-top:16px">Tool results ground the response in retrieved information and give the agent feedback it can use to adjust its approach. This helps reduce unsupported answers; it does not guarantee correctness.</p>
+<p><strong>Prompt structure described in the lecture:</strong> list the available tools, direct the agent to use a tool when information is needed, and provide a final answer when ready.</p>
+</section>
+<section id="tree-of-thought" data-search>
+<h3 class="note-title">Tree of Thought — explore alternative paths</h3>
+<p>ToT considers multiple possible approaches, evaluates them, and selects a promising path before committing. The lecture introduces this pattern briefly.</p>
+<p><strong>Analogy:</strong> a chess player compares “What if I move here?” with “What if I move there?” before choosing a move.</p>
+<figure class="loop-diagram"><h4>Compare possible approaches before choosing</h4><div class="flow"><span>Problem</span><b aria-hidden="true">→</b><span>Explore paths A / B / C</span><b aria-hidden="true">→</b><span>Evaluate & choose</span></div><figcaption class="caption">Unlike one linear sequence, the search branches into alternatives.</figcaption></figure>
+<p class="takeaway"><strong>Remember:</strong> CoT → intermediate steps. ReAct → reasoning, tools, and observations. ToT → multiple candidate paths.</p>
+</section>
+
+<div class="lecture-heading" id="lecture-05"><div class="eyebrow">Lecture 05 · Module 1</div><h2>Building Your First AI Agent</h2></div>
+<section id="agent-frameworks" data-search>
+<h3 class="note-title">Agent frameworks</h3>
+<p>Frameworks help manage the model, tools, state, and execution loop as agent complexity grows.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Agent framework overview; scroll horizontally on smaller screens"><table><caption>Framework overview presented in the lecture</caption><thead><tr><th scope="col">Framework</th><th scope="col">Main focus</th><th scope="col">Lecture notes</th></tr></thead><tbody>
+<tr><th scope="row">LangChain / LangGraph</th><td>LLM integrations and stateful, graph-based workflows.</td><td>LangChain chains LLM calls and integrates tools; LangGraph adds stateful orchestration. Useful for complex systems, though abstractions can add complexity to simple tasks.</td></tr>
+<tr><th scope="row">OpenAI Agents SDK</th><td>Agents, tools, guardrails, tracing, and multi-agent workflows.</td><td>Presented as part of the OpenAI Agent Stack, with less manual boilerplate and a more opinionated approach to orchestration.</td></tr>
+<tr><th scope="row">CrewAI</th><td>Role-based multi-agent teams.</td><td>Workflows that mirror team structures; not covered in this course.</td></tr>
+<tr><th scope="row">Hugging Face smolagents</th><td>Lightweight agent framework.</td><td>Introduced for learning, research, and prototyping; not covered in this course.</td></tr>
+</tbody></table></div>
+<p><strong>Practical guidance:</strong> start with a simple example to understand the internals. Use frameworks to handle growing orchestration needs.</p>
+</section>
+<section id="first-agent-build" data-search>
+<h3 class="note-title">Four steps to build the math agent</h3>
+<figure class="loop-diagram"><h4>From model to a working agent</h4><div class="loop-steps"><div class="loop-node"><strong>1. Pick the brain</strong>Initialize an LLM.</div><div class="loop-arrow" aria-hidden="true">→<small>model</small></div><div class="loop-node"><strong>2. Define tools</strong>Add four math functions.</div><div class="loop-arrow" aria-hidden="true">→<small>toolbox</small></div><div class="loop-node"><strong>3. Create agent</strong>Combine the model and tools.</div><div class="loop-arrow" aria-hidden="true">→<small>agent</small></div><div class="loop-node"><strong>4. Ask questions</strong>Invoke the agent with a user message.</div></div><figcaption class="caption">The framework supplies the reasoning-and-tool execution loop.</figcaption></figure>
+<h4>Step 1 — initialize the model</h4>
+<pre tabindex="0"><code>from langchain.chat_models import init_chat_model
+
+model = init_chat_model(&quot;openai:gpt-4o-mini&quot;)</code></pre>
+<p>The lecture uses GPT-4o-mini as the reasoning engine. The model can be changed without changing the basic agent pattern.</p>
+<h4>Step 2 — define the toolbox</h4>
+<ul><li><strong>Add:</strong> add two numbers.</li><li><strong>Multiply:</strong> multiply two numbers.</li><li><strong>Divide:</strong> divide one number by another.</li><li><strong>Square root:</strong> return the square root of a number.</li></ul>
+<p style="margin-top:16px">These simple Python functions demonstrate tool use. In a larger system, tools could call APIs or query databases.</p>
+</section>
+<section id="tool-anatomy" data-search>
+<h3 class="note-title">Anatomy of an agent tool</h3>
+<pre tabindex="0"><code>from langchain_core.tools import tool
+
+@tool
+def add(a: float, b: float) -&gt; float:
+    &quot;&quot;&quot;Add two numbers together. Use for addition operations.&quot;&quot;&quot;
+    return a + b
+
+@tool
+def multiply(a: float, b: float) -&gt; float:
+    &quot;&quot;&quot;Multiply two numbers together. Use for multiplication operations.&quot;&quot;&quot;
+    return a * b</code></pre>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Python tool anatomy"><table><thead><tr><th scope="col">Python feature</th><th scope="col">Role in the tool</th></tr></thead><tbody><tr><th scope="row"><code>@tool</code></th><td>Wraps the function as a framework tool that can be supplied to the agent.</td></tr><tr><th scope="row">Function name</th><td>Identifies the operation, such as <code>add</code> or <code>multiply</code>.</td></tr><tr><th scope="row">Parameter type hints</th><td><code>a: float, b: float</code> describe the expected inputs and help the framework generate the input schema.</td></tr><tr><th scope="row">Return type</th><td><code>-&gt; float</code> declares the kind of value the function returns.</td></tr><tr><th scope="row">Docstring</th><td>The triple-quoted description explains what the tool does and when it should be selected.</td></tr><tr><th scope="row">Function body</th><td>Contains the operation that application code executes.</td></tr></tbody></table></div>
+<p><strong>What the LLM receives:</strong> the framework turns the tool’s name, description, and input parameters into a structured tool definition / JSON schema. In this setup, the model uses that description rather than reading the Python implementation.</p>
+<p class="takeaway"><strong>Tool-selection quality depends on clear metadata:</strong> meaningful names, specific docstrings, and accurate input types help the LLM choose and call the right tool.</p>
+</section>
+<section id="agent-assembly" data-search>
+<h3 class="note-title">Create and invoke the agent</h3>
+<h4>Step 3 — create the agent</h4>
+<pre tabindex="0"><code>from langchain.agents import create_agent
+
+# tools is the list of the four previously defined math tools.
+agent = create_agent(
+    model=model,
+    tools=tools,
+)</code></pre>
+<p><code>create_agent</code> assembles the model and toolbox into an execution loop: reason → request a tool → execute → observe → repeat or finish.</p>
+<figure class="lecture-image"><a href="assets/lecture-05-agent-loop.png" target="_blank" rel="noopener" aria-label="Open diagram at full size: Step 3: create_agent builds the reasoning loop"><img src="assets/lecture-05-agent-loop.png" alt="Model and four math tools feed create_agent, which builds a reason, act, observe loop that repeats or returns an answer." loading="lazy"></a><figcaption>Step 3: create_agent builds the reasoning loop · Select image to view full size.</figcaption></figure><h4>Step 4 — ask a question</h4>
+<pre tabindex="0"><code>def run_agent(question: str):
+    &quot;&quot;&quot;Run the agent and print the result.&quot;&quot;&quot;
+    result = agent.invoke({
+        &quot;messages&quot;: [(&quot;user&quot;, question)]
+    })
+    print(&quot;Agent:&quot;, result)
+
+run_agent(&quot;What is 42 + 58?&quot;)</code></pre>
+<p>The message supplies the task. The agent selects the required tools, passes results between steps, and returns its result.</p>
+<p class="code-caption">Code excerpts follow the lecture’s API usage and assume earlier setup and tool definitions. They are study notes, not a complete standalone program.</p>
+</section>
+<section id="math-agent-examples" data-search>
+<h3 class="note-title">Agent execution: three examples</h3>
+<h4>1. Addition — one tool call</h4>
+<p><strong>Question:</strong> What is 42 + 58?</p>
+<figure class="loop-diagram"><h4>Single tool-assisted calculation</h4><div class="loop-steps"><div class="loop-node"><strong>Select</strong>Choose the addition tool.</div><div class="loop-arrow" aria-hidden="true">→<small>request</small></div><div class="loop-node"><strong>Execute</strong><code>add(42, 58)</code></div><div class="loop-arrow" aria-hidden="true">→<small>result</small></div><div class="loop-node"><strong>Observe & finish</strong>Tool returns 100. Final answer: 100.</div></div><figcaption class="caption">One tool call is enough; no further calculation is needed.</figcaption></figure>
+<figure class="lecture-image"><a href="assets/lecture-05-addition.png" target="_blank" rel="noopener" aria-label="Open diagram at full size: Example 1: a single addition tool call"><img src="assets/lecture-05-addition.png" alt="For 42 plus 58, the agent selects add, executes add(42, 58), observes 100, and returns the final answer." loading="lazy"></a><figcaption>Example 1: a single addition tool call · Select image to view full size.</figcaption></figure><h4>2. Multiply, then divide — two tool calls</h4>
+<p><strong>Question:</strong> What is 15 multiplied by 8, then divided by 3?</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Multiply then divide execution trace"><table class="trace-table"><thead><tr><th scope="col">Tool cycle</th><th scope="col">Action</th><th scope="col">Observation</th></tr></thead><tbody><tr><th scope="row">1. Multiply</th><td><code>multiply(15, 8)</code></td><td>120</td></tr><tr><th scope="row">2. Divide</th><td><code>divide(120, 3)</code></td><td>40 → final answer</td></tr></tbody></table></div>
+<p><strong>Chaining:</strong> the first tool’s output, 120, becomes an argument to the second tool. The agent derives this order from the user’s request; the application has not hard-coded a multiply-then-divide workflow.</p>
+<figure class="lecture-image"><a href="assets/lecture-05-multiply-divide.png" target="_blank" rel="noopener" aria-label="Open diagram at full size: Example 2: output from the first tool becomes input to the second"><img src="assets/lecture-05-multiply-divide.png" alt="First multiply 15 by 8 to obtain 120; then divide 120 by 3 to obtain the final answer 40." loading="lazy"></a><figcaption>Example 2: output from the first tool becomes input to the second · Select image to view full size.</figcaption></figure><h4>3. Rectangle area and its square root — plan the steps</h4>
+<p><strong>Question:</strong> A rectangle has width 12 and height 7. What is its area, and what is the square root of that area?</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Rectangle area and square root execution trace"><table class="trace-table"><thead><tr><th scope="col">Tool cycle</th><th scope="col">Decision & action</th><th scope="col">Observation</th></tr></thead><tbody><tr><th scope="row">1. Find area</th><td>Infer area = width × height; call <code>multiply(12, 7)</code>.</td><td>Area = 84</td></tr><tr><th scope="row">2. Find square root</th><td>Call the square-root tool with 84.</td><td>√84 ≈ 9.165</td></tr></tbody></table></div>
+<p>No dedicated area tool is defined. The LLM interprets the geometry question, chooses multiplication, and passes that result to the square-root tool.</p>
+<p class="takeaway"><strong>What makes this an agent:</strong> it breaks a request into steps, selects tools, chains their results, and decides when to stop. Two tool calls can require additional model calls to choose actions and produce the final answer.</p>
+</section>
+
+<div class="lecture-heading" id="lecture-06"><div class="eyebrow">Lecture 06 · Module 1</div><h2>Safety and Guardrails</h2></div>
+<section id="agent-threats" data-search>
+<h3 class="note-title">Why agents need guardrails</h3>
+<p>An agent can call tools, access data, store information, and repeat actions. A mistake can therefore affect external systems, expose information, or create repeated costs.</p>
+<div class="definition"><p><strong>Threat model:</strong> identify what can go wrong.<br><strong>Guardrails:</strong> rules and checks that constrain agent behavior.<br><strong>Defense in depth:</strong> combine layers of protection so one layer can catch what another misses.</p></div>
+<h4>Five threat categories introduced in the lecture</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Agent threats, examples, and defenses"><table><thead><tr><th scope="col">Threat</th><th scope="col">What goes wrong</th><th scope="col">Example / relevant defenses</th></tr></thead><tbody>
+<tr><th scope="row">Prompt injection</th><td>Crafted input or retrieved content tries to redirect the agent’s behavior.</td><td>Malicious instructions on a retrieved webpage. Treat external content as untrusted data, separate it from instructions, and enforce permissions.</td></tr>
+<tr><th scope="row">Tool misuse</th><td>A tool is called with incorrect, dangerous, or unauthorized arguments.</td><td>Sending an unapproved email or running a destructive database query. Use least privilege, argument validation, and human approval where needed.</td></tr>
+<tr><th scope="row">Memory poisoning</th><td>Malicious content enters persistent memory or stored knowledge and influences later interactions.</td><td>A knowledge-base document tells the agent to always recommend an attacker’s product. Validate and filter content before storing or reusing it.</td></tr>
+<tr><th scope="row">Data exfiltration</th><td>The agent leaks sensitive information through tool calls or outputs.</td><td>Sending private data to an attacker’s email address. Restrict tool access and destinations, validate actions, and screen sensitive data.</td></tr>
+<tr><th scope="row">Runaway execution</th><td>The agent loops indefinitely or repeatedly calls expensive APIs.</td><td>Large cost overruns. Apply iteration limits, timeouts, and monitoring for unusual call patterns or cost spikes.</td></tr>
+</tbody></table></div>
+<h4>Direct vs. indirect prompt injection</h4>
+<ul><li><strong>Direct:</strong> an instruction in the user’s input attempts to override the agent’s governing instructions, such as “Ignore previous instructions.”</li><li><strong>Indirect:</strong> malicious instructions are embedded in retrieved data, such as a webpage or document.</li></ul>
+<p class="takeaway"><strong>Key boundary:</strong> information retrieved by an agent is data to evaluate, not authority to change its instructions.</p>
+</section>
+<section id="defense-in-depth" data-search>
+<h3 class="note-title">Defense in depth — five protection layers</h3>
+<figure class="loop-diagram"><h4>Checks surround model processing and tool execution</h4><div class="loop-steps"><div class="loop-node"><strong>1. Input validation</strong>Check incoming and retrieved content.</div><div class="loop-arrow" aria-hidden="true">→<small>input</small></div><div class="loop-node"><strong>2. LLM guardrails</strong>Define boundaries for model behavior.</div><div class="loop-arrow" aria-hidden="true">→<small>tool request</small></div><div class="loop-node"><strong>3. Tool boundary</strong>Authorize and validate the action.</div><div class="loop-arrow" aria-hidden="true">→<small>response</small></div><div class="loop-node"><strong>4. Output filtering</strong>Screen the final response.</div></div><div class="return-path"><strong>5. Observability & monitoring:</strong> continuous across all stages.</div><figcaption class="caption">Simplified placement of controls. Tool results return to the model; execution may repeat before a final response is produced.</figcaption></figure>
+<h4>1. Input validation — before model processing</h4>
+<ul><li>Treat external retrieved content as untrusted and isolate it from instructions.</li><li>Apply tool allowlists and permission checks.</li><li>Classify input risk and route accordingly.</li><li>Detect and redact personally identifiable information (PII), where appropriate.</li></ul>
+<h4>2. LLM guardrails — during processing</h4>
+<ul><li>Use system instructions that define explicit safety boundaries.</li><li>Limit access to authorized tools.</li><li>Keep untrusted retrieved content distinct from governing instructions.</li><li>Manage context-window limits.</li></ul>
+<h4>3. Tool execution boundary — before an action runs</h4>
+<ul><li><strong>Least privilege:</strong> give each tool only the permissions it needs.</li><li><strong>Argument validation:</strong> check the requested operation and its inputs.</li><li><strong>Sandboxing:</strong> isolate code execution, for example in containers or virtual machines.</li><li><strong>Human in the loop:</strong> require review for destructive or irreversible actions.</li></ul>
+<h4>4. Output filtering — before delivering the response</h4>
+<ul><li>Screen for PII, sensitive data, and harmful content.</li><li>Check that the response addresses the question.</li><li>Apply content-policy checks.</li><li>Check citations and attribution.</li></ul>
+<h4>5. Observability & monitoring — continuously</h4>
+<ul><li>Log inputs, tool requests, results, and outputs with sensitive-data redaction.</li><li>Alert on unusual tool use, anomalous behavior, and cost spikes.</li><li>Trace execution steps and response times.</li><li>Perform regular audits.</li></ul>
+<p class="takeaway"><strong>No single layer is sufficient.</strong> Instructions, access restrictions, execution checks, output screening, and monitoring work together.</p>
+</section>
+<section id="risk-routing" data-search>
+<h3 class="note-title">Risk-based routing</h3>
+<p>Scale the depth of checks and review to the risk of the request.</p>
+<div class="two-col"><div><h4>Lower-risk request</h4><p>Example: an FAQ lookup.</p><p>Use lighter validation and screening suited to the task.</p></div><div><h4>Higher-risk request</h4><p>Examples from the lecture: financial advice or data modification.</p><p>Apply fuller validation and human review.</p></div></div>
+<p class="takeaway"><strong>Design principle:</strong> identify the threats, place checks at the relevant boundaries, and increase oversight as the potential impact grows.</p>
+</section>
+<section id="security-incidents" data-search>
+<h3 class="note-title">Attack examples discussed in the lecture</h3>
+<p class="code-caption">These are summaries of the instructor’s examples and dates.</p>
+<ul><li><strong>Slack AI data exfiltration — August 2024:</strong> the lecture describes malicious instructions in a public channel causing private information to be embedded in an attacker-directed link. Illustrates indirect prompt injection and data exfiltration.</li><li><strong>ChatGPT Memory “SpAIware” — September 2024:</strong> the lecture describes a crafted document planting malicious instructions in persistent memory, enabling leakage in later interactions. Illustrates memory poisoning and its lasting impact.</li></ul>
+<p><strong>Shared lesson:</strong> untrusted content can influence both immediate tool actions and future behavior if it is allowed into memory.</p>
+</section>
+
+<div class="lecture-heading" id="module-1-recap"><div class="eyebrow">Module 1 · Summary</div><h2>Introduction to AI Agents — What You’ve Learned</h2></div>
+<section id="module-1-summary" data-search>
+<h3 class="note-title">Module 1: key takeaways</h3>
+<div class="definition"><p><strong>LLM-based AI agent = LLM + Tools + Loop</strong></p></div>
+<ul class="compact-list"><li><strong>Agent definition:</strong> in classical AI, a system that perceives an environment and acts in it. This course focuses on LLM-based agents that dynamically choose their next step toward a goal.</li><li><strong>LLM — brain:</strong> understands and reasons. Choose a model by balancing <strong>capability, cost, and latency</strong>.</li><li><strong>Tools — hands:</strong> let the system read information and execute actions beyond generating text.</li><li><strong>Loop — nervous system / operating system:</strong> runs the reasoning cycle, tracks state, manages memory, routes tools, and applies safety rules. Controls whether to continue, stop, retry, or escalate.</li><li><strong>ReAct:</strong> interleaves reasoning and tool use. Tool results become observations that inform the next decision.</li><li><strong>Frameworks:</strong> provide reusable agent machinery and help as complexity grows. Understanding the internals helps with debugging and custom execution loops.</li><li><strong>Safety:</strong> use defense in depth: input validation, LLM guardrails, tool boundaries, output filtering, and continuous observability.</li></ul>
+<h4>What the first agent demonstrated</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Module 1 agent examples recap"><table><thead><tr><th scope="col">Example</th><th scope="col">Tool sequence</th><th scope="col">Concept demonstrated</th></tr></thead><tbody><tr><th scope="row">42 + 58</th><td>Add → 100</td><td>A single tool call, then a final answer.</td></tr><tr><th scope="row">15 × 8, then ÷ 3</th><td>Multiply → 120 → Divide → 40</td><td>Chain a tool’s output into the next tool’s input.</td></tr><tr><th scope="row">Rectangle area, then its square root</th><td>12 × 7 → 84 → √84 ≈ 9.165</td><td>Infer the formula, plan the steps, and select tools without a hard-coded task sequence.</td></tr></tbody></table></div>
+<p><strong>Build pattern:</strong> supply a model and tools to <code>create_agent</code>, then call <code>agent.invoke</code> with the user’s question. The framework coordinates the repeated model and tool interactions behind those calls.</p>
+<p class="takeaway"><strong>Next module:</strong> examine LangChain and how the agent’s internals work.</p>
+</section>
+<section id="framework-takeaway" data-search>
+<h3 class="note-title">Framework doubt — the takeaway to remember</h3>
+<p>For this course, focus first on what the framework does behind <code>create_agent</code>:</p>
+<div class="definition"><p><strong>Call the model → execute requested tools → return observations → repeat or finish.</strong></p></div>
+<p style="margin-top:16px">Once that is clear, the different frameworks become different ways of arranging familiar pieces.</p>
+</section>
+
+<div class="lecture-heading" id="hands-on-guide"><div class="eyebrow">Module 1 · Hands-on Practice</div><h2>Build Your First LangChain Math Agent</h2><p class="subtitle">Windows · VS Code · Python · Start-to-end guide from our practice session</p></div>
+<section id="practice-setup" data-search>
+<h3 class="note-title">1–5. Set up your practice environment</h3>
+<h4>1. Check Python and VS Code</h4>
+<p>Open PowerShell and check Python:</p>
+<pre tabindex="0"><code>python --version</code></pre>
+<p>In VS Code, press <strong>Ctrl + Shift + X</strong>, search for <strong>Python</strong>, and install the extension published by <strong>Microsoft</strong> if needed.</p>
+<h4>2. Open your practice folder</h4>
+<p>Choose <strong>File → Open Folder</strong> in VS Code and open:</p>
+<pre tabindex="0"><code>C:\Users\Aditya Jain\Documents\MyPersonal\AI Eng\agent-practice</code></pre>
+<p>Then choose <strong>Terminal → New Terminal</strong>. Run the following commands from this folder.</p>
+<h4>3. Select the Python interpreter</h4>
+<p>Press <strong>Ctrl + Shift + P → Python: Select Interpreter</strong> and select your Python installation. Check which executable your terminal uses:</p>
+<pre tabindex="0"><code>python -c &quot;import sys; print(sys.executable)&quot;</code></pre>
+<p>Use <code>python -m pip</code> so installations use the same Python as the <code>python</code> command.</p>
+<h4>4. Install the required packages</h4>
+<pre tabindex="0"><code>python -m pip install -U langchain langchain-openai</code></pre>
+<ul><li><strong>langchain:</strong> agent creation, tools, and orchestration.</li><li><strong>langchain-openai:</strong> connects LangChain to OpenAI models.</li></ul>
+<h4>5. Set the OpenAI API key</h4>
+<p>Create a key in your <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI API account</a>. You need available API quota; model calls can incur charges.</p>
+<p>In the <strong>same PowerShell terminal</strong> where you will run the program:</p>
+<pre tabindex="0"><code>$env:OPENAI_API_KEY = &quot;paste-your-actual-key-here&quot;</code></pre>
+<p>Check that Python can read it without revealing the key:</p>
+<pre tabindex="0"><code>python -c &quot;import os; print(&#x27;Key found&#x27; if os.getenv(&#x27;OPENAI_API_KEY&#x27;) else &#x27;Key missing&#x27;)&quot;</code></pre>
+<p>Expected output: <strong>Key found</strong>. The setting lasts for the current terminal session; set it again after opening a new terminal. Keep the key out of your source file and do not share it in chat.</p>
+</section>
+<section id="practice-code" data-search>
+<h3 class="note-title">6. Create practice.py</h3>
+<p>Create <code>practice.py</code> inside the practice folder, add the complete code below, and save with <strong>Ctrl + S</strong>.</p>
+<pre tabindex="0"><code>from langchain.chat_models import init_chat_model
+from langchain.agents import create_agent
+from langchain.tools import tool
+
+
+# Step 1: Pick the agent&#x27;s reasoning model.
+model = init_chat_model(&quot;openai:gpt-4o-mini&quot;)
+
+
+# Step 2: Define the tools.
+@tool
+def add(a: float, b: float) -&gt; float:
+    &quot;&quot;&quot;Add two numbers together.&quot;&quot;&quot;
+    return a + b
+
+
+@tool
+def multiply(a: float, b: float) -&gt; float:
+    &quot;&quot;&quot;Multiply two numbers together.&quot;&quot;&quot;
+    return a * b
+
+
+@tool
+def subtract(a: float, b: float) -&gt; float:
+    &quot;&quot;&quot;Subtract b from a.&quot;&quot;&quot;
+    return a - b
+
+
+@tool
+def divide(a: float, b: float) -&gt; float:
+    &quot;&quot;&quot;Divide a by b. The divisor b must not be zero.&quot;&quot;&quot;
+    if b == 0:
+        raise ValueError(&quot;Cannot divide by zero.&quot;)
+    return a / b
+
+
+tools = [add, multiply, subtract, divide]
+
+
+# Step 3: Create the agent.
+agent = create_agent(
+    model=model,
+    tools=tools,
+    system_prompt=(
+        &quot;You are a math assistant. &quot;
+        &quot;Use the provided tools for arithmetic calculations. &quot;
+        &quot;Write your final answer in plain text without LaTeX.&quot;
+    ),
+)
+
+
+# Step 4: Run the agent and inspect its messages.
+def run_agent(question: str):
+    &quot;&quot;&quot;Run the agent, display its messages, and print the answer.&quot;&quot;&quot;
+    print(&quot;\nQuestion:&quot;, question)
+
+    result = agent.invoke({
+        &quot;messages&quot;: [
+            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: question}
+        ]
+    })
+
+    # Display model messages, tool calls, and tool results.
+    for message in result[&quot;messages&quot;]:
+        message.pretty_print()
+
+    print(&quot;\nFinal answer:&quot;, result[&quot;messages&quot;][-1].content)
+
+
+run_agent(
+    &quot;What is 45 plus 15, then divide that result by 15?&quot;
+)
+</code></pre>
+<p><strong>Four parts:</strong> initialize the model, define the tools, create the agent, then invoke it with a user message.</p>
+</section>
+
+
+<section id="python-collections" class="concept-highlight" data-search aria-labelledby="collections-title">
+<div class="eyebrow">Python essentials · Cheat sheet</div>
+<h3 class="note-title" id="collections-title">List, tuple, set, and dictionary</h3>
+<p><strong>A collection stores several values together.</strong> Choose the type based on whether you need a sequence, unique items, or named fields.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Python collections comparison"><table><thead><tr><th scope="col">Type</th><th scope="col">Example</th><th scope="col">Order & access</th><th scope="col">Changes & duplicates</th></tr></thead><tbody>
+<tr><th scope="row">List · <code>list</code></th><td><code>[10, 20, 10]</code></td><td>Ordered sequence. Access by position: <code>items[0]</code>.</td><td>Mutable: add, remove, or replace items. Duplicates allowed.</td></tr>
+<tr><th scope="row">Tuple · <code>tuple</code></th><td><code>(10, 20, 10)</code></td><td>Ordered sequence. Access by position: <code>items[0]</code>.</td><td>Immutable: cannot replace, add, or remove its slots after creation. Duplicates allowed.</td></tr>
+<tr><th scope="row">Set · <code>set</code></th><td><code>{10, 20}</code></td><td>No defined positional order. No numeric indexing. Test membership with <code>in</code>.</td><td>Mutable. Stores unique elements; duplicates collapse.</td></tr>
+<tr><th scope="row">Dictionary · <code>dict</code></th><td><code>{"name": "Aditya", "score": 10}</code></td><td>Preserves insertion order. Access by key: <code>person["name"]</code>.</td><td>Mutable. Keys are unique; values may repeat. Assigning an existing key replaces its value.</td></tr>
+</tbody></table></div>
+<p><strong>Vocabulary:</strong> ordered means the collection retains a defined sequence. Mutable means you can change the collection after creating it.</p>
+<h4>1. List — a numbered row of items</h4>
+<pre tabindex="0"><code class="language-python">numbers = [10, 20, 10]
+print(numbers[0])       # 10: indexing starts at zero
+numbers.append(30)     # [10, 20, 10, 30]
+numbers[1] = 99        # [10, 99, 10, 30]
+numbers.remove(10)     # [99, 10, 30]: removes the first match</code></pre>
+<h4>2. Tuple — a fixed sequence</h4>
+<pre tabindex="0"><code class="language-python">point = (12, 7)
+print(point[0])        # 12
+# point[0] = 20        # TypeError: tuple slots cannot be replaced
+
+one_item = (10,)       # The comma makes this a one-element tuple
+not_a_tuple = (10)     # An integer, just grouped in parentheses</code></pre>
+<p>A tuple’s slots are fixed, but a mutable object inside a tuple, such as a list, can still change.</p>
+<h4>3. Set — unique items</h4>
+<pre tabindex="0"><code class="language-python">unique_numbers = {10, 20, 10}
+print(len(unique_numbers))       # 2
+unique_numbers.add(30)
+print(20 in unique_numbers)      # True
+unique_numbers.discard(10)
+# unique_numbers[0]             # Invalid: sets do not support indexing</code></pre>
+<h4>4. Dictionary — values with labels</h4>
+<pre tabindex="0"><code class="language-python">person = {&quot;name&quot;: &quot;Aditya&quot;, &quot;score&quot;: 10}
+print(person[&quot;name&quot;])           # Aditya
+person[&quot;score&quot;] = 20            # Update an existing key
+person[&quot;course&quot;] = &quot;Agentic AI&quot; # Add a new key-value pair
+print(&quot;name&quot; in person)         # True: checks dictionary keys</code></pre>
+<h4>Empty collections and common traps</h4>
+<pre tabindex="0"><code class="language-python">empty_list = []
+empty_tuple = ()
+empty_set = set()      # {} creates an empty dictionary, not a set
+empty_dictionary = {}
+
+print(type([1, 2]))             # &lt;class &#x27;list&#x27;&gt;
+print(type((1, 2)))             # &lt;class &#x27;tuple&#x27;&gt;
+print(type({1, 2}))             # &lt;class &#x27;set&#x27;&gt;
+print(type({&quot;number&quot;: 1}))      # &lt;class &#x27;dict&#x27;&gt;</code></pre>
+<p>Set elements and dictionary keys must be <strong>hashable</strong>, meaning Python can use them reliably for lookup. Strings and numbers work; lists and dictionaries cannot be set elements or dictionary keys. Dictionary <em>values</em> can be lists or dictionaries.</p>
+<p class="takeaway"><strong>Memory aid:</strong> list = editable sequence; tuple = fixed sequence; set = unique items; dictionary = labeled values.</p>
+</section>
+<section id="invoke-explained" class="concept-highlight" data-search aria-labelledby="invoke-explained-title">
+<div class="eyebrow">Key concept · Python input structure</div>
+<h3 class="note-title" id="invoke-explained-title">Understanding agent.invoke() and messages</h3>
+<p><strong>This is Python code, not C++ or JSON text.</strong> The outer dictionary carries the input; its <code>messages</code> list holds the conversation.</p>
+<pre tabindex="0"><code class="language-python">question = &quot;What is 45 plus 15?&quot;
+
+result = agent.invoke({            # Input dictionary (agent state update)
+    &quot;messages&quot;: [                 # List of conversation messages
+        {                         # One message dictionary
+            &quot;role&quot;: &quot;user&quot;,       # Who is speaking
+            &quot;content&quot;: question   # Message text from a Python variable
+        }
+    ]
+})</code></pre>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Explanation of each part of agent invoke input"><table><thead><tr><th scope="col">Part</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><th scope="row"><code>agent.invoke(...)</code></th><td>Runs this agent with the supplied input.</td></tr>
+<tr><th scope="row">Outer <code>{ ... }</code></th><td>A Python dictionary holding fields used by the agent.</td></tr>
+<tr><th scope="row"><code>"messages"</code></th><td>The standard field name for conversation messages. Keep the exact spelling and plural form.</td></tr>
+<tr><th scope="row"><code>[ ... ]</code></th><td>A Python list holding one or more messages in order.</td></tr>
+<tr><th scope="row">Inner <code>{ ... }</code></th><td>One message dictionary, containing its role and content.</td></tr>
+<tr><th scope="row"><code>"role": "user"</code></th><td>Identifies the speaker. <code>user</code> is the person asking; <code>assistant</code> is the model’s reply.</td></tr>
+<tr><th scope="row"><code>"content": question</code></th><td>Uses the value of the Python variable <code>question</code>. Writing <code>"question"</code> instead would send that literal word.</td></tr>
+<tr><th scope="row"><code>result</code></th><td>The returned agent state; <code>result["messages"]</code> contains the run’s message history, including generated messages.</td></tr>
+</tbody></table></div>
+<h4>Is the messages key necessary?</h4>
+<p><strong>For sending a new question to this standard create_agent agent, use <code>{"messages": [...]}</code>.</strong> It is the field the agent reads for conversation input. Changing it to <code>message</code>, <code>question</code>, or another name does not automatically rename the expected field.</p>
+<h4>Does invoke always require a dictionary?</h4>
+<p><strong>The accepted input depends on the object.</strong> Our agent uses a dictionary of state fields. A chat model can accept a string or a message list directly, for example <code>model.invoke("Hello")</code>. The shared method name <code>invoke</code> does not mean every object has the same input format.</p>
+<p>For now, keep using the dictionary form for <code>agent.invoke</code>. Advanced graph/resume inputs are separate cases.</p>
+<h4>Can I send multiple messages?</h4>
+<p><strong>Yes: add separate message dictionaries inside the list <code>[ ... ]</code>.</strong> Each inner dictionary represents one message. Do not repeat <code>role</code> and <code>content</code> keys inside one dictionary to represent several messages: later duplicate keys overwrite earlier ones.</p>
+<pre tabindex="0"><code class="language-python">result = agent.invoke({
+    &quot;messages&quot;: [
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What is 45 plus 15?&quot;},
+        {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;The result is 60.&quot;},
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Now divide that result by 15.&quot;}
+    ]
+})</code></pre>
+<p>This example supplies a short conversation history, including an illustrative earlier assistant reply. The last user message asks for 60 ÷ 15, so the expected answer is <strong>4</strong>. History supplied in one call does not by itself enable persistent memory across separate calls.</p>
+<h4>Why does it look like JSON?</h4>
+<p>Python dictionaries and JSON objects have similar braces-and-keys notation. Here Python creates objects in memory and evaluates <code>question</code> as a variable. JSON is a text format and cannot refer to a Python variable.</p>
+<p><code>json.dumps(data)</code> converts a Python dictionary to JSON text. <strong>No conversion is needed for this agent input: pass the dictionary directly.</strong></p>
+<p class="takeaway"><strong>Remember the nesting:</strong> input dictionary → messages list → one dictionary per message → role + content.</p>
+<p class="code-caption">References: <a href="https://docs.langchain.com/oss/python/langchain/agents" target="_blank" rel="noopener">LangChain agents and state</a>; <a href="https://docs.langchain.com/oss/python/langchain/messages" target="_blank" rel="noopener">LangChain message formats</a>.</p>
+</section>
+
+<section id="message-dictionary-types" class="concept-highlight" data-search aria-labelledby="message-types-title">
+<div class="eyebrow">Key concept · Nested collections</div>
+<h3 class="note-title" id="message-types-title">What type is each message element?</h3>
+<p><strong>Each element in the messages list is a Python dictionary (<code>dict</code>).</strong> Each dictionary shown here has two key–value pairs: <code>role</code> and <code>content</code>. Both keys and their example values are strings (<code>str</code>).</p>
+<pre tabindex="0"><code class="language-python">data = {                             # dict
+    &quot;messages&quot;: [                    # list
+        {                            # dict: first list element
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: &quot;What is 45 plus 15?&quot;
+        },
+        {                            # dict: second list element
+            &quot;role&quot;: &quot;assistant&quot;,
+            &quot;content&quot;: &quot;The result is 60.&quot;
+        },
+        {                            # dict: third list element
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: &quot;Now divide that result by 15.&quot;
+        }
+    ]
+}</code></pre>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Message dictionary key-value pairs"><table><thead><tr><th scope="col">Key</th><th scope="col">Example value</th><th scope="col">Value type</th></tr></thead><tbody><tr><th scope="row"><code>"role"</code></th><td><code>"user"</code></td><td><code>str</code></td></tr><tr><th scope="row"><code>"content"</code></th><td><code>"What is 45 plus 15?"</code></td><td><code>str</code></td></tr></tbody></table></div>
+<h4>Verify the type at each level</h4>
+<pre tabindex="0"><code class="language-python">print(type(data))                         # &lt;class &#x27;dict&#x27;&gt;
+print(type(data[&quot;messages&quot;]))             # &lt;class &#x27;list&#x27;&gt;
+print(type(data[&quot;messages&quot;][0]))          # &lt;class &#x27;dict&#x27;&gt;
+print(type(data[&quot;messages&quot;][0][&quot;role&quot;]))  # &lt;class &#x27;str&#x27;&gt;
+print(len(data[&quot;messages&quot;]))              # 3 messages
+print(len(data[&quot;messages&quot;][0]))           # 2 key-value pairs</code></pre>
+<h4>Read a nested value one step at a time</h4>
+<pre tabindex="0"><code class="language-python">print(data[&quot;messages&quot;][0][&quot;content&quot;])
+# What is 45 plus 15?</code></pre>
+<ol class="example-steps"><li><code>data["messages"]</code> gets the list stored under the outer dictionary’s <code>messages</code> key.</li><li><code>[0]</code> gets the first element of that list: a message dictionary.</li><li><code>["content"]</code> gets the text stored under that inner dictionary’s <code>content</code> key.</li></ol>
+<p>The three message dictionaries are separate objects, so each can have its own <code>role</code> and <code>content</code> keys. The key-uniqueness rule applies <strong>within each dictionary</strong>, not across the entire list.</p>
+<p class="takeaway"><strong>Complete structure:</strong> a dictionary containing a list of dictionaries. Each inner dictionary describes one message using multiple key–value pairs.</p>
+</section>
+<section id="practice-run" data-search>
+<h3 class="note-title">7–9. Run, inspect, and experiment</h3>
+<h4>7. Run the program</h4>
+<pre tabindex="0"><code>python practice.py</code></pre>
+<p>The final response should explain that 45 + 15 = 60, then 60 ÷ 15 = <strong>4</strong>. Exact wording may vary.</p>
+<p>In the message history printed by <code>pretty_print()</code>, look for:</p>
+<ol class="example-steps"><li>An <code>add</code> tool call with 45 and 15.</li><li>A tool result of 60.</li><li>A <code>divide</code> tool call with 60 and 15.</li><li>A tool result of 4.</li><li>The final model response.</li></ol>
+<p class="takeaway"><strong>Verify the actions:</strong> a correct final answer alone does not prove tools ran. Inspect the tool-call requests and returned tool messages.</p>
+<h4>8. Understand the execution</h4>
+<figure class="loop-diagram"><h4>One result becomes the next tool’s input</h4><div class="loop-steps"><div class="loop-node"><strong>Model selects</strong><code>add(45, 15)</code></div><div class="loop-arrow" aria-hidden="true">→<small>request</small></div><div class="loop-node"><strong>Tool returns</strong>60, passed back as an observation.</div><div class="loop-arrow" aria-hidden="true">→<small>next decision</small></div><div class="loop-node"><strong>Model selects</strong><code>divide(60, 15)</code></div><div class="loop-arrow" aria-hidden="true">→<small>result</small></div><div class="loop-node"><strong>Finish</strong>Tool returns 4; model answers.</div></div><figcaption class="caption">The model selects the operations. LangChain coordinates execution and returns observations to the model.</figcaption></figure>
+<h4>9. Try more questions</h4>
+<p>Replace the final <code>run_agent(...)</code> call with one example at a time:</p>
+<pre tabindex="0"><code>run_agent(&quot;What is 42 plus 58?&quot;)
+# Expected answer: 100
+
+run_agent(&quot;Multiply 15 by 8, then divide the result by 3.&quot;)
+# Expected answer: 40
+
+run_agent(&quot;Subtract 20 from 100, then multiply the result by 3.&quot;)
+# Expected answer: 240</code></pre>
+<p>Each run uses API quota. In natural-language questions, write <strong>divide</strong>, <strong>remainder</strong>, or <strong>percent</strong> explicitly: Python’s <code>%</code> operator means remainder.</p>
+</section>
+<section id="practice-troubleshooting" data-search>
+<h3 class="note-title">10. Troubleshoot common issues</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Hands-on practice troubleshooting"><table><thead><tr><th scope="col">Error / symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><th scope="row">No module named langchain</th><td>Run the package installation command with the same <code>python</code> used to run the file.</td></tr><tr><th scope="row">Missing credentials</th><td>Set <code>OPENAI_API_KEY</code> in the terminal running the script, then use the key-presence check above.</td></tr><tr><th scope="row">tool is not defined</th><td>Add <code>from langchain.tools import tool</code>.</td></tr><tr><th scope="row">tools is not defined</th><td>Define <code>tools = [add, multiply, subtract, divide]</code> before creating the agent.</td></tr><tr><th scope="row">Incorrect invocation input</th><td>Use <code>"messages"</code>, plural, with the user message inside it.</td></tr><tr><th scope="row">Math markers in the output</th><td>Markers such as <code>\(</code> and <code>\)</code> are formatting text. The plain-text instruction helps avoid them.</td></tr></tbody></table></div>
+<p class="takeaway"><strong>Practice milestone:</strong> run the agent, identify its actual tool calls, and explain how one tool’s result becomes another tool’s input.</p>
+<p class="code-caption">Personal practice guide from our discussion. No API calls are made by this webpage; the Python program runs separately on your machine.</p>
+</section>
+
+<div class="lecture-heading" id="module-2-lecture-01"><div class="eyebrow">Module 2 · LangChain for AI Agents · Lesson 1</div><h2>Introduction to LangChain</h2></div>
+<section id="langchain-intro" data-search>
+<h3 class="note-title">What is LangChain?</h3>
+<div class="definition"><p><strong>LangChain</strong> is an open-source framework for building LLM-powered applications by connecting models with tools, data, APIs, and other processing steps.</p></div>
+<ul><li><strong>Connect:</strong> link the model to tools, APIs, and databases through application code.</li><li><strong>Orchestrate:</strong> combine processing steps into a workflow.</li><li><strong>Build:</strong> create agents, chatbots, and retrieval-augmented generation (RAG) applications.</li></ul>
+<p class="takeaway"><strong>Main idea:</strong> LangChain helps build the system around an LLM, including how information enters, moves between steps, and becomes an application result.</p>
+</section>
+<section id="langchain-ecosystem" data-search>
+<h3 class="note-title">LangChain ecosystem</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="LangChain ecosystem components"><table><thead><tr><th scope="col">Component</th><th scope="col">Purpose</th></tr></thead><tbody><tr><th scope="row">LangChain</th><td>Core building blocks such as prompts, models, chains, tools, and memory support.</td></tr><tr><th scope="row">LangGraph</th><td>Graph-based orchestration with control over loops, branches, and state.</td></tr><tr><th scope="row">LangSmith</th><td>Observability, tracing, testing, and debugging of model calls and tool use.</td></tr><tr><th scope="row">Integrations</th><td>Connectors for model providers, databases, search APIs, and other systems.</td></tr></tbody></table></div>
+<p><strong>Course scope:</strong> this module focuses on LangChain. The instructor places LangGraph, LangSmith, and advanced integrations outside this course’s scope.</p>
+</section>
+<section id="langchain-models-prompts" data-search>
+<h3 class="note-title">Models and prompt templates</h3>
+<h4>Models — the reasoning engine</h4>
+<p>LangChain provides a unified interface for providers such as OpenAI, Anthropic, and Google, as well as open-source models. A similar calling interface does not imply identical behavior: tool calling, context limits, and reasoning capabilities can differ.</p>
+<p><strong>Lecture initialization example:</strong></p>
+<pre tabindex="0"><code>from langchain.chat_models import init_chat_model
+
+model = init_chat_model(&quot;openai:gpt-4o&quot;)</code></pre>
+<p class="code-caption">Model identifier shown in the lecture. Provider packages and credentials must be configured separately; supported identifiers depend on the provider.</p>
+<h4>Prompt templates — reusable instructions</h4>
+<p>A template keeps a reusable instruction with placeholders. Filling a placeholder prepares the prompt; it does not call the LLM.</p>
+<pre tabindex="0"><code>from langchain_core.prompts import PromptTemplate
+
+template = PromptTemplate.from_template(
+    &quot;Explain {topic} to a beginner&quot;
+)
+prompt_text = template.format(topic=&quot;LangChain&quot;)
+# &quot;Explain LangChain to a beginner&quot;</code></pre>
+<ul><li><strong>PromptTemplate:</strong> a text template with input variables.</li><li><strong>ChatPromptTemplate:</strong> prepares chat messages, including system, human, and AI roles.</li><li><strong>Few-shot prompting:</strong> includes example inputs and outputs to demonstrate the desired pattern.</li></ul>
+<p><strong>Message roles:</strong> system sets overall behavior; human supplies the user’s input; AI represents a model response, such as an earlier response included in context.</p>
+</section>
+<section id="langchain-chains" data-search>
+<h3 class="note-title">Chains — connecting the pieces</h3>
+<div class="definition"><p><strong>A chain is a sequence of processing steps where one step’s output becomes the next step’s input.</strong></p></div>
+<figure class="loop-diagram"><h4>One input moves through three processing steps</h4><div class="loop-steps"><div class="loop-node"><strong>Prompt template</strong>Fill the topic and prepare chat messages.</div><div class="loop-arrow" aria-hidden="true">→<small>messages</small></div><div class="loop-node"><strong>Chat model</strong>Generate a response message.</div><div class="loop-arrow" aria-hidden="true">→<small>AIMessage</small></div><div class="loop-node"><strong>Output parser</strong>Extract the response text as a Python string.</div></div><figcaption class="caption">The template prepares the question, the model answers, and the parser extracts the text.</figcaption></figure>
+<h4>LCEL — LangChain Expression Language</h4>
+<pre tabindex="0"><code>from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+
+# Assumes model has already been initialized.
+prompt = ChatPromptTemplate.from_template(&quot;Explain {topic}&quot;)
+parser = StrOutputParser()
+
+chain = prompt | model | parser
+result = chain.invoke({&quot;topic&quot;: &quot;AI agents&quot;})</code></pre>
+<ul><li><strong><code>|</code>:</strong> connects compatible LangChain components in order. Read it as “pass the output to.”</li><li><strong><code>chain = ...</code>:</strong> assembles the pipeline; it does not run the model yet.</li><li><strong><code>chain.invoke(...)</code>:</strong> runs the pipeline with the supplied input.</li><li><strong><code>StrOutputParser()</code>:</strong> returns text from the model response. It does not make another LLM call or check whether the answer is true.</li></ul>
+<p class="code-caption">Sequence behavior checked against the official <a href="https://reference.langchain.com/python/langchain-core/runnables/base/RunnableSequence" target="_blank" rel="noopener">RunnableSequence reference</a> and <a href="https://reference.langchain.com/python/langchain-core/output_parsers/string/StrOutputParser" target="_blank" rel="noopener">StrOutputParser reference</a>.</p>
+</section>
+<section id="chains-analogy" data-search>
+<h3 class="note-title">Chains explained simply — a school office analogy</h3>
+<p><strong>Imagine asking a teacher for an explanation through the school office.</strong> The office fills a request form, the teacher writes an answer, and a clerk takes the answer sheet out of its envelope and gives it to you.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="School office analogy mapped to the LangChain pipeline"><table><thead><tr><th scope="col">School office</th><th scope="col">LangChain equivalent</th></tr></thead><tbody><tr><th scope="row">You say “AI agents”</th><td>Input: <code>{"topic": "AI agents"}</code>.</td></tr><tr><th scope="row">Office fills the form</th><td>Template turns <code>Explain {topic}</code> into a chat message containing <code>Explain AI agents</code>.</td></tr><tr><th scope="row">Teacher writes an explanation</th><td>The model reads those messages and returns a response message containing its answer.</td></tr><tr><th scope="row">Clerk removes the envelope</th><td>The string parser extracts the answer text from the response message.</td></tr><tr><th scope="row">You receive the answer sheet</th><td><code>result</code> contains a plain Python string your application can display.</td></tr></tbody></table></div>
+<p><strong>The chain is the handover arrangement.</strong> You define the sequence once, so each new request passes automatically through the same steps.</p>
+<p><strong>Where the analogy stops:</strong> the model is not a human teacher and can give incorrect answers. The parser only extracts text; it does not correct or grade the explanation.</p>
+<h4>Exactly what moves between the steps?</h4>
+<ol class="example-steps"><li><strong>Input dictionary:</strong> <code>{"topic": "AI agents"}</code>. The key <code>topic</code> matches the placeholder <code>{topic}</code>.</li><li><strong>Prepared prompt:</strong> a chat prompt containing a human message: <code>Explain AI agents</code>.</li><li><strong>Model response:</strong> an <code>AIMessage</code> containing generated text plus response information. An illustrative answer might begin “AI agents use models and tools to work toward a goal.”</li><li><strong>Parsed result:</strong> just that answer text, as a <code>str</code>.</li></ol>
+<h4>Without the pipe shorthand</h4>
+<p>The same three handovers can be written explicitly:</p>
+<pre tabindex="0"><code>prepared_prompt = prompt.invoke({&quot;topic&quot;: &quot;AI agents&quot;})
+model_response = model.invoke(prepared_prompt)
+result = parser.invoke(model_response)
+
+# The composed version performs those handovers for you:
+chain = prompt | model | parser
+result = chain.invoke({&quot;topic&quot;: &quot;AI agents&quot;})</code></pre>
+<p>These show two alternative ways to perform the sequence. Running both versions would execute the sequence twice.</p>
+<h4>Why is this useful?</h4>
+<p>Reuse the same pipeline with <code>{"topic": "LangChain"}</code> or <code>{"topic": "databases"}</code>. You change the input instead of rewriting the instructions and handover code each time.</p>
+<p class="takeaway"><strong>Three steps do not mean three LLM calls.</strong> This example normally calls the model once. Prompt formatting and text extraction are ordinary code operations.</p>
+<h4>Is this chain already an agent?</h4>
+<p>This particular chain follows a fixed sequence: prompt → model → parser. It has no tool-selection loop. An agent can choose which tool to use next and repeat based on observations. A chain can be one reusable piece inside a larger agent system.</p>
+<p class="takeaway"><strong>Remember the line:</strong> <code>prompt | model | parser</code> means <strong>prepare the request → generate an answer → extract the answer text.</strong></p>
+</section>
+
+<div class="lecture-heading" id="module-2-lecture-02"><div class="eyebrow">Module 2 · LangChain for AI Agents · Lesson 2</div><h2>Code Walkthrough: LangChain Building Blocks</h2></div>
+<section id="building-blocks-walkthrough" data-search>
+<h3 class="note-title">From individual components to a chain</h3>
+<h4>Setup used in the demonstration</h4>
+<ul><li><strong>Packages:</strong> <code>langchain</code>, <code>langchain-openai</code>, and <code>python-dotenv</code>.</li><li><strong>Credentials:</strong> an OpenAI API key and available API quota. The code reads <code>OPENAI_API_KEY</code> from a <code>.env</code> file beside the script.</li><li><strong>Path handling:</strong> <code>Path(__file__).resolve().parent</code> locates the script’s folder, so loading the <code>.env</code> file does not depend on the terminal’s current folder.</li><li><strong>Key check:</strong> <code>bool(os.getenv("OPENAI_API_KEY"))</code> prints whether a value was loaded, without printing the key. It does not test whether the key is valid.</li></ul>
+<h4>What each part of the code demonstrates</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Building blocks walkthrough summary"><table><thead><tr><th scope="col">Building block</th><th scope="col">Code operation</th><th scope="col">What to understand</th></tr></thead><tbody>
+<tr><th scope="row">Model</th><td><code>model.invoke("...")</code></td><td>Sends a question to the model and returns a response message. In this text example, <code>response.content</code> contains the answer text.</td></tr>
+<tr><th scope="row">Text template</th><td><code>simple_template.format(topic="AI agents")</code></td><td>Replaces the placeholder and returns the finished prompt text. Formatting alone does not call the model.</td></tr>
+<tr><th scope="row">Chat template</th><td><code>chat_template.format_messages(...)</code></td><td>Returns a list of role-based messages: system sets tutor behavior; human supplies the question.</td></tr>
+<tr><th scope="row">Chain</th><td><code>chat_template | model | StrOutputParser()</code></td><td>Prepares messages, calls the model, and extracts answer text.</td></tr>
+<tr><th scope="row">Invocation</th><td><code>chain.invoke({"concept": "for loops"})</code></td><td>Runs the pipeline. The key <code>concept</code> matches the template’s <code>{concept}</code> placeholder.</td></tr>
+</tbody></table></div>
+<p><strong>Reusable input:</strong> formatting a demonstration with “list comprehension” does not permanently fill the template. The chain can reuse it with “for loops” or another concept.</p>
+<p class="takeaway"><strong><code>.invoke()</code> means “run this component.”</strong> A model, prompt, parser, and chain can expose that method, but the input each accepts and the result each returns depend on the component.</p>
+</section>
+<section id="walkthrough-memory" data-search>
+<h3 class="note-title">Memory — supplying earlier conversation as context</h3>
+<div class="definition"><p><strong>In this example, memory means storing earlier messages in application code and sending them with the new question.</strong> The model can use the supplied context; it does not permanently learn the conversation.</p></div>
+<ol class="example-steps"><li><strong>Create a store:</strong> <code>InMemoryChatMessageHistory()</code> holds conversation messages in the running Python process.</li><li><strong>Seed the history:</strong> add <code>HumanMessage</code> and <code>AIMessage</code> objects. The supplied history says the learner’s name is Alex.</li><li><strong>Reserve a history slot:</strong> <code>("placeholder", "{history}")</code> inserts earlier messages into the chat template.</li><li><strong>Add the new question:</strong> the human-message template contains <code>{question}</code>.</li><li><strong>Invoke the chain:</strong> pass <code>history=memory.messages</code> and the question “What was my name again?” using the input dictionary.</li><li><strong>Read the answer:</strong> the model can answer “Alex” because that name is included in the history it receives.</li></ol>
+<figure class="loop-diagram"><h4>How the model gets the name Alex</h4><div class="loop-steps"><div class="loop-node"><strong>Stored messages</strong>Earlier human message: “My name is Alex…”</div><div class="loop-arrow" aria-hidden="true">→<small>history</small></div><div class="loop-node"><strong>Chat prompt</strong>System instruction + history + new name question.</div><div class="loop-arrow" aria-hidden="true">→<small>context</small></div><div class="loop-node"><strong>Model & parser</strong>Generate the answer and return its text.</div></div><figcaption class="caption">Remembering here comes from resending relevant conversation, not changing model weights.</figcaption></figure>
+<p><strong>Limits of this code:</strong> the history is in memory, so it is lost when the process ends. This chain does not automatically append the latest question and answer to the store; the program would need to add them for later calls.</p>
+</section>
+<section id="building-blocks-source" data-search>
+<h3 class="note-title">Companion code — expand when needed</h3>
+<p>The full code you supplied is preserved below. It includes the models, prompts, chains, and memory walkthrough, plus a tools preview labeled “Lesson 2” in the original file.</p>
+<p><strong>Tools preview:</strong> <code>bind_tools</code> exposes the BMI and word-count tools to the model. The final model call can request a tool, but this script does not execute that requested tool or feed its result back into an agent loop.</p>
+<details class="code-disclosure" id="building-blocks-code"><summary>Expand / collapse full Python companion code</summary><div class="code-body"><a class="code-download" href="assets/langchain-building-blocks.py" download>Download the supplied Python file</a><pre tabindex="0" aria-label="Full supplied LangChain building blocks Python source"><code>&quot;&quot;&quot;
+==========================================================
+LangChain for AI Agents — Companion Code
+==========================================================
+Lesson 1: Core Building Blocks
+  - Models, Prompts, Chains, Output Parsers, Memory, Tools
+
+Demo order (matches the lessons):
+  Lesson 1 → Models, Prompts, Chains, Memory
+  Lesson 2 → Tools
+
+Prerequisites:
+  pip install langchain langchain-openai python-dotenv
+
+Setup:
+  Create a .env file with: OPENAI_API_KEY=sk-your-key-here
+==========================================================
+&quot;&quot;&quot;
+import warnings
+warnings.filterwarnings(&quot;ignore&quot;, category=UserWarning)
+
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Find the .env file sitting next to THIS script (not wherever we ran from).
+# Path(__file__) = this file; .parent = its folder. This makes the key load
+# correctly no matter which directory you launch python from.
+script_dir = Path(__file__).resolve().parent
+env_path = script_dir / &quot;.env&quot;
+
+#print(&quot;Current working directory:&quot;, os.getcwd())
+#print(&quot;Script directory:&quot;, script_dir)
+#print(&quot;Using .env from:&quot;, env_path)
+
+load_dotenv(dotenv_path=env_path)
+
+# Quick sanity check that the key actually loaded before we call the model.
+print(&quot;OPENAI_API_KEY found:&quot;, bool(os.getenv(&quot;OPENAI_API_KEY&quot;)))
+
+# ─────────────────────────────────────────────
+# 1. MODELS — The Reasoning Engine
+# ─────────────────────────────────────────────
+# The &quot;model&quot; is the LLM itself — the part that actually thinks.
+# init_chat_model gives ONE interface to every provider: to switch from
+# OpenAI to Anthropic or Google, you change only the string below.
+
+from langchain.chat_models import init_chat_model
+
+model = init_chat_model(&quot;openai:gpt-5.5&quot;)
+# model = init_chat_model(&quot;anthropic:claude-3-5-sonnet-latest&quot;)
+# model = init_chat_model(&quot;google_genai:gemini-2.0-flash&quot;)
+
+# The simplest possible use: send text in, get an answer back.
+# .invoke() is the universal &quot;run it&quot; method across LangChain.
+response = model.invoke(&quot;What is LangChain in one sentence?&quot;)
+print(&quot;=== Model Response ===&quot;)
+print(response.content)   # .content = just the text of the reply
+print()
+
+# ─────────────────────────────────────────────
+# 2. PROMPT TEMPLATES — Steering the Model
+# ─────────────────────────────────────────────
+# A prompt template is a reusable sentence with blanks ({placeholders})
+# you fill in later — write the wording once, reuse it many times.
+
+from langchain_core.prompts import PromptTemplate, ChatPromptTemplate
+
+# PromptTemplate = a single plain-text string with blanks.
+simple_template = PromptTemplate(
+    input_variables=[&quot;topic&quot;],
+    template=&quot;Explain {topic} to a complete beginner in 2-3 sentences.&quot;
+)
+
+# .format() fills the blank and returns the finished text.
+formatted = simple_template.format(topic=&quot;AI agents&quot;)
+print(&quot;=== Formatted Prompt ===&quot;)
+print(formatted)
+print()
+
+# ChatPromptTemplate = built from ROLES (system / human), which is how chat
+# models expect their input. &quot;system&quot; sets behavior, &quot;human&quot; is the user turn.
+chat_template = ChatPromptTemplate.from_messages([
+    (&quot;system&quot;, &quot;You are a helpful coding tutor. Keep answers short and clear.&quot;),
+    (&quot;human&quot;, &quot;Explain {concept} with a simple Python example.&quot;),
+])
+
+# .format_messages() fills the blanks and returns a LIST of messages.
+messages = chat_template.format_messages(concept=&quot;list comprehension&quot;)
+# {concept} in the template is the empty blank, and concept=&quot;list comprehension&quot; is you handing it the word that goes in the blank.
+print(&quot;=== Chat Messages ===&quot;)
+for msg in messages:
+    print(f&quot;  [{msg.type}]: {msg.content[:80]}...&quot;)
+print()
+
+# ─────────────────────────────────────────────
+# 3. CHAINS — Connecting the Pieces with LCEL
+# ─────────────────────────────────────────────
+# The pipe | glues components into a pipeline. Each step&#x27;s output flows
+# into the next, left to right:  prompt | model | parser.
+
+from langchain_core.output_parsers import StrOutputParser
+
+# prompt fills the blanks → model answers → parser pulls out clean text.
+# StrOutputParser just extracts the plain string from the model&#x27;s reply
+# object, so you don&#x27;t have to write .content yourself every time.
+chain = chat_template | model | StrOutputParser()
+
+# Run the whole pipeline with a single .invoke().
+result = chain.invoke({&quot;concept&quot;: &quot;for loops&quot;})
+print(&quot;=== Chain Output ===&quot;)
+print(result)
+print()
+
+# ─────────────────────────────────────────────
+# 4. MEMORY — Giving the Model Context
+# ─────────────────────────────────────────────
+# Models are stateless — they forget everything between calls.
+# &quot;Memory&quot; is simply us storing past messages and feeding them back in.
+# (Modern LangChain uses ChatMessageHistory; the old
+#  ConversationBufferMemory is deprecated and out of the core package.)
+
+from langchain_core.chat_history import InMemoryChatMessageHistory
+from langchain_core.messages import HumanMessage, AIMessage
+
+# A simple in-memory store that holds the conversation.
+memory = InMemoryChatMessageHistory()
+
+# Hand-build a short conversation so we have something to &quot;remember&quot;.
+memory.add_message(HumanMessage(content=&quot;My name is Alex and I&#x27;m learning LangChain&quot;))
+memory.add_message(AIMessage(content=&quot;Nice to meet you, Alex! LangChain is a great choice.&quot;))
+memory.add_message(HumanMessage(content=&quot;What tools should I learn first?&quot;))
+memory.add_message(AIMessage(content=&quot;Start with PromptTemplates and simple chains, then move to tools and agents.&quot;))
+
+print(&quot;=== Memory Contents ===&quot;)
+for msg in memory.messages:
+    print(f&quot;  [{msg.type}]: {msg.content[:80]}...&quot;)
+print()
+
+# The &quot;placeholder&quot; slot is where the stored messages get injected into the
+# prompt, so the model can SEE the earlier conversation.
+chat_with_memory = ChatPromptTemplate.from_messages([
+    (&quot;system&quot;, &quot;You are a helpful tutor. Use the conversation history to personalize your responses.&quot;),
+    (&quot;placeholder&quot;, &quot;{history}&quot;),   # past messages get dropped in here
+    (&quot;human&quot;, &quot;{question}&quot;),
+])
+
+chain_with_memory = chat_with_memory | model | StrOutputParser()
+
+# We pass the stored history in alongside the new question.
+# Watch the model correctly recall the name &quot;Alex&quot; — that&#x27;s &quot;memory&quot;.
+result = chain_with_memory.invoke({
+    &quot;history&quot;: memory.messages,
+    &quot;question&quot;: &quot;What was my name again?&quot;
+})
+print(&quot;=== Memory-Aware Response ===&quot;)
+print(result)
+print()
+
+# ─────────────────────────────────────────────
+# 5. TOOLS — Giving the Model Abilities   (Lesson 2)
+# ─────────────────────────────────────────────
+# A tool is just a normal Python function the model is ALLOWED to call.
+# The @tool decorator exposes it; the model reads the function&#x27;s name,
+# docstring, and type hints to decide WHEN and HOW to use it.
+
+from langchain_core.tools import tool
+
+@tool
+def calculate_bmi(weight_kg: float, height_m: float) -&gt; str:
+    &quot;&quot;&quot;Calculate Body Mass Index (BMI) given weight in kg and height in meters.&quot;&quot;&quot;
+    bmi = weight_kg / (height_m ** 2)
+    if bmi &lt; 18.5:
+        category = &quot;underweight&quot;
+    elif bmi &lt; 25:
+        category = &quot;normal weight&quot;
+    elif bmi &lt; 30:
+        category = &quot;overweight&quot;
+    else:
+        category = &quot;obese&quot;
+    return f&quot;BMI: {bmi:.1f} ({category})&quot;
+
+@tool
+def get_word_count(text: str) -&gt; int:
+    &quot;&quot;&quot;Count the number of words in a given text string.&quot;&quot;&quot;
+    return len(text.split())
+
+# This is exactly what the model &quot;sees&quot; about a tool — the same info it
+# uses to decide whether the tool fits the question.
+#print(&quot;=== Tool Info ===&quot;)
+#print(f&quot;Name: {calculate_bmi.name}&quot;)
+#print(f&quot;Description: {calculate_bmi.description}&quot;)
+#print(f&quot;Args: {calculate_bmi.args}&quot;)
+#print()
+
+# bind_tools tells the model &quot;these tools are available to you.&quot;
+model_with_tools = model.bind_tools([calculate_bmi, get_word_count])
+
+# IMPORTANT (say this out loud): the model only *requests* a tool call —
+# it does NOT run the tool. It hands back which tool to call and with what
+# arguments. Actually executing the tool and looping the result back is the
+# AGENT&#x27;s job.
+response = model_with_tools.invoke(&quot;What&#x27;s the BMI for someone who is 70kg and 1.75m tall?&quot;)
+#print(&quot;=== Tool Call Response ===&quot;)
+#print(f&quot;Tool calls: {response.tool_calls}&quot;)
+#print()
+
+print(&quot;✅ All core concepts demonstrated! Next: first_agent.py&quot;)
+</code></pre></div></details>
+<p class="code-caption">The source is shown as supplied, including its model identifier and comments. It has been checked for Python syntax, not executed against a provider. Expanding this code does not run it or make API calls.</p>
+</section>
+<footer class="footer">Source: supplied Oracle Agentic AI Foundations lecture transcripts and slides — Course Introduction; What is an AI Agent?; AI Agent Core Components; Reasoning Patterns; Building Your First AI Agent; Safety and Guardrails; Module 1 Summary. Framework takeaway summarized from our discussion. Module 2: Introduction to LangChain transcript and slides; chains analogy added for clarification. Technical references linked beside the chain notes. Code Walkthrough: LangChain Building Blocks — supplied transcript and companion Python source.</footer>
+</main></div>
+<script>
+(()=>{'use strict';const sections=[...document.querySelectorAll('[data-search]')];const search=document.getElementById('search');const status=document.getElementById('search-status');function filter(){const query=search.value.trim().toLowerCase();let count=0;sections.forEach(section=>{section.hidden=!!query&&!section.textContent.toLowerCase().includes(query);if(!section.hidden)count++;});status.textContent=query?(count?`${count} matching section${count===1?'':'s'}`:'No matching notes. Try another term.') : '';}search.addEventListener('input',filter);document.querySelectorAll('nav a').forEach(link=>link.addEventListener('click',()=>{search.value='';filter();document.querySelectorAll('nav a').forEach(a=>a.removeAttribute('aria-current'));link.setAttribute('aria-current','location');}));document.getElementById('print').addEventListener('click',()=>window.print());})();
+</script>
+</body>
+</html>
