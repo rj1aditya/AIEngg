@@ -130,7 +130,8 @@ memory = InMemoryChatMessageHistory()
 memory.add_message(HumanMessage(content="My name is Alex and I'm learning LangChain"))
 memory.add_message(AIMessage(content="Nice to meet you, Alex! LangChain is a great choice."))
 memory.add_message(HumanMessage(content="What tools should I learn first?"))
-memory.add_message(AIMessage(content="Start with PromptTemplates and simple chains, then move to tools and agents."))
+memory.add_message(AIMessage(content="Start with PromptTemplates and simple chains, " \
+"then move to tools and agents."))
 
 print("=== Memory Contents ===")
 for msg in memory.messages:
