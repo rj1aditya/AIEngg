@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AI Engineering Handbook — Chapter 1: Model Context Protocol (MCP) - Part 1.">
+<title>AI Engineering Handbook · Chapter 1: MCP (Part 1)</title>
+<style>
+:root{
+  --paper:#faf9f5;
+  --ink:#28352f;
+  --muted:#626b65;
+  --line:#dedfd5;
+  --green:#285d47;
+  --green-soft:#eaf0e7;
+  --green-pale:#f1f5ee;
+  --green-border:#b4c8b5;
+  --amber:#8b3d1e;
+  --amber-soft:#fbf2ed;
+  --amber-border:#e2c2b0;
+  --blue:#2c4d6e;
+  --blue-soft:#eef3f8;
+  --blue-border:#c5d4e6;
+  --gold:#775014;
+  --gold-soft:#fff8df;
+  --gold-border:#b67b1a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--green)}
+button,input{font:inherit}
+:focus-visible{outline:3px solid #ab512d;outline-offset:4px}
+.skip{position:fixed;top:-80px;left:15px;background:white;padding:10px;z-index:5}
+.skip:focus{top:12px}
+
+.layout{max-width:1300px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr)}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:34px 22px;border-right:1px solid var(--line)}
+.brand{font-size:12px;letter-spacing:.13em;font-weight:800}
+.brand span{color:var(--green)}
+.back-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:7px 11px;border:1px solid var(--green-border);border-radius:5px;background:var(--green-soft);text-decoration:none;font-size:12px;font-weight:600;color:var(--green)}
+.back-link:hover{background:#dce8d9}
+.nav-label,.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
+.nav-label{margin-top:26px;margin-bottom:8px}
+nav{display:grid;gap:3px}
+nav a{text-decoration:none;font-size:12.5px;line-height:1.45;padding:6px 10px;border-left:2px solid var(--line);color:var(--ink);border-radius:0 4px 4px 0}
+nav a:hover{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+nav a[aria-current="location"]{background:var(--green-soft);border-left:3px solid var(--green);color:var(--green);font-weight:650}
+.side-note{font-size:11.5px;color:var(--muted);margin-top:26px}
+
+main{min-width:0;padding:32px 7% 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px;font-size:11px;color:var(--muted)}
+.topbar-actions{display:flex;gap:8px;align-items:center}
+button,.btn-link{border:1px solid var(--line);border-radius:5px;background:transparent;padding:7px 12px;font-size:12px;color:var(--ink);cursor:pointer;text-decoration:none}
+button:hover,.btn-link:hover{background:var(--green-soft);border-color:var(--green-border);color:var(--green)}
+
+header{padding:32px 0 22px}
+h1,h2,h3.note-title{font-family:Georgia,serif;font-weight:400;line-height:1.22}
+h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;margin:10px 0 12px}
+h2{font-size:25px;margin:0 0 14px}
+h3{font-size:16px;line-height:1.45;margin:18px 0 8px}
+p{margin:0 0 14px}
+.subtitle{font-size:14px;color:var(--muted);margin:0}
+.meta-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta-pill{font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--green-soft);color:var(--green);border:1px solid var(--green-border)}
+.meta-pill.neutral{background:white;color:var(--ink);border-color:var(--line)}
+
+.search-area{margin:8px 0 10px}
+.search-label{font-size:12px;color:var(--muted)}
+input{width:100%;margin:7px 0;background:white;border:1px solid var(--line);border-radius:5px;padding:10px 12px;font-size:14px}
+#search-status{min-height:22px;font-size:12px;color:var(--muted)}
+
+section{border-top:1px solid var(--line);padding:28px 0}
+.number{font:12px system-ui;color:#ac512e;vertical-align:middle;margin-right:10px;font-weight:600}
+.definition{background:var(--green-soft);border-left:3px solid var(--green);padding:16px 20px;border-radius:0 6px 6px 0;margin:14px 0 18px}
+.definition p:last-child{margin-bottom:0}
+.takeaway{background:var(--green-soft);padding:12px 16px;font-size:14px;margin-top:16px;border-radius:5px}
+.takeaway p:last-child{margin-bottom:0}
+
+ul{padding-left:21px;margin:8px 0 14px}
+li{margin:5px 0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.info-card{background:white;border:1px solid var(--line);border-radius:7px;padding:16px 18px}
+.info-card h4{margin:0 0 8px;font-size:14px;color:var(--green)}
+.info-card.warn h4{color:var(--amber)}
+.info-card ul{font-size:14px;margin-bottom:0}
+
+.table-wrap{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.6;background:white}
+caption{text-align:left;font-size:12px;color:var(--muted);padding:0 0 8px}
+th,td{padding:11px 13px;text-align:left;vertical-align:top;border:1px solid var(--line)}
+th{background:var(--green-soft);font-size:12.5px}
+tbody th{width:24%;font-weight:650;background:#f4f5ef}
+
+pre{max-width:100%;overflow-x:auto;background:#1f2b31;color:#eef3ee;border-radius:6px;padding:15px 18px;font-size:13px;line-height:1.65;margin:12px 0}
+code{font-family:Consolas,"Courier New",monospace;font-size:.9em}
+pre code{font-size:inherit}
+
+.diagram-wrap{margin:18px 0;background:white;border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.diagram-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.diagram-head h4{margin:0;font-size:14.5px;color:var(--ink)}
+.flow-badge{font-size:11px;font-weight:600;color:var(--green);background:var(--green-soft);border:1px solid var(--green-border);border-radius:999px;padding:2px 10px}
+.seq-svg{display:block;width:100%;height:auto}
+.caption{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}
+.flow-line{stroke-dasharray:6 4;animation:dashflow 2.4s linear infinite}
+.delay-1{animation-delay:.3s}.delay-2{animation-delay:.6s}.delay-3{animation-delay:.9s}
+@keyframes dashflow{to{stroke-dashoffset:-20}}
+
+.flow-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:14px 0}
+.flow-box{padding:10px 15px;border:1px solid var(--green-border);border-radius:6px;background:var(--green-pale);font-size:13px;font-weight:600;text-align:center}
+.flow-box small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.flow-arrow{color:var(--green);font-size:18px;font-weight:600}
+
+.chip-grid{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{padding:6px 12px;background:white;border:1px solid var(--line);border-radius:999px;font-size:13px}
+
+.step-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;background:var(--green-pale);border:1px solid var(--line);border-radius:6px;margin:16px 0 12px}
+.step-actions{display:flex;gap:8px}
+.mini-btn{padding:5px 10px;font-size:12px;background:white;border:1px solid var(--green-border);border-radius:5px;color:var(--green);cursor:pointer}
+.mini-btn:hover{background:var(--green-soft)}
+
+.step-card{border:1px solid var(--line);border-radius:7px;background:white;margin:9px 0;overflow:hidden}
+.step-card[open]{border-color:var(--green-border)}
+.step-card>summary{list-style:none;display:flex;align-items:center;gap:11px;padding:12px 15px;cursor:pointer;font-size:14px;font-weight:650;color:var(--ink)}
+.step-card>summary::-webkit-details-marker{display:none}
+.step-card>summary:hover{background:#f7f9f5}
+.step-card[open]>summary{border-bottom:1px solid var(--line);background:#f3f7f1}
+.step-num{flex:0 0 28px;height:26px;border-radius:6px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:750}
+.step-label{flex:1;min-width:0}
+.role-pill{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.role-user{background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue-border)}
+.role-orch{background:var(--green-soft);color:var(--green);border:1px solid var(--green-border)}
+.role-llm{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-border)}
+.role-mcp{background:#f0f1ea;color:var(--ink);border:1px solid #c9ccbf}
+.step-chevron{flex:0 0 9px;height:9px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg);transition:transform .2s ease;margin-left:4px}
+.step-card[open]>summary .step-chevron{transform:rotate(45deg)}
+.step-body{padding:14px 17px 10px;font-size:14.5px}
+.step-body p:last-child,.step-body ul:last-child{margin-bottom:6px}
+
+.role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.role-card{background:white;border:1px solid var(--line);border-top:3px solid var(--green);border-radius:6px;padding:14px 16px;font-size:14px}
+.role-card h4{margin:0 0 6px;font-size:14.5px;color:var(--ink)}
+.role-card p{margin:0;color:var(--muted);font-size:13.5px}
+
+.mentor-box{background:var(--gold-soft);border:2px solid var(--gold-border);border-radius:9px;padding:22px 24px;margin:14px 0;box-shadow:inset 5px 0 0 #e1b64f}
+.mentor-box .eyebrow{color:var(--gold);font-weight:750;margin-bottom:6px}
+.mentor-box h2{color:var(--ink);margin-bottom:10px}
+.mentor-box ul{margin-bottom:12px}
+
+.footer{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
+[hidden]{display:none!important}
+
+@media(max-width:760px){
+  .layout{display:block}
+  aside{height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:18px 20px}
+  .nav-label,.side-note{display:none}
+  nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  nav a{font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:4px}
+  main{padding:22px 18px 44px}
+  .two-col{grid-template-columns:1fr}
+  .role-pill{display:none}
+  .flow-strip{flex-direction:column}
+  .flow-arrow{transform:rotate(90deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .flow-line{animation:none;stroke-dasharray:none}
+  .step-chevron{transition:none}
+}
+@media print{
+  body{background:white;font-size:10.5pt}
+  .layout{display:block}
+  aside,.topbar,.search-area,.step-toolbar,.step-chevron{display:none}
+  main{padding:0}
+  section[hidden]{display:block!important}
+  .diagram-wrap,.definition,.mentor-box,.step-card,.role-card,table{break-inside:avoid}
+  .flow-line{animation:none;stroke-dasharray:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to handbook</a>
+<div class="layout">
+<aside aria-label="Chapter 1 navigation">
+  <div class="brand"><span>AI HANDBOOK</span> / MCP</div>
+  <a class="back-link" href="index.html#m4-what-is-mcp">← Back to Class Notes</a>
+  <div class="nav-label">Chapter 1 · Part 1</div>
+  <nav aria-label="MCP handbook sections">
+    <a href="#s1-why">1. Why was MCP invented?</a>
+    <a href="#s2-what">2. What is MCP?</a>
+    <a href="#s3-analogy">3. Real-world analogy</a>
+    <a href="#s4-server">4. What is an MCP Server?</a>
+    <a href="#s5-server-resp">5. Server responsibilities</a>
+    <a href="#s6-deploy">6. Deployment options</a>
+    <a href="#s7-scale">7. Can MCP Servers scale?</a>
+    <a href="#s8-client">8. What is an MCP Client?</a>
+    <a href="#s9-why-client">9. Why need an MCP Client?</a>
+    <a href="#s10-vs">10. Client vs. Server</a>
+    <a href="#s11-arch">11. Overall architecture</a>
+    <a href="#s12-e2e">12. End-to-end example</a>
+    <a href="#s13-roles">13. Component responsibilities</a>
+    <a href="#s14-learnings">14. Key learnings</a>
+    <a href="#s15-parking">15. Parking lot</a>
+    <a href="#s16-tools">16. Tools: unit of work</a>
+    <a href="#s17-sequence">17. Sequence: tools/list &amp; call</a>
+    <a href="#s18-benefits">18. Benefits comparison</a>
+    <a href="#s19-builders">19. Who builds servers</a>
+    <a href="#s20-glossary">20. Quick reference</a>
+    <a href="#mentors-note">★ Mentor's Note</a>
+  </nav>
+  <p class="side-note">Designed to stay clear even if you revisit these notes six months later.</p>
+</aside>
+
+<main id="main">
+  <div class="topbar">
+    <span>AI ENGINEERING HANDBOOK · CHAPTER 1</span>
+    <div class="topbar-actions">
+      <a class="btn-link" href="index.html#m4-what-is-mcp">Class Notes</a>
+      <button id="print" type="button">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="eyebrow">AI Engineering Handbook · Module 4 · What is MCP</div>
+    <h1>Model Context Protocol (MCP) — Part 1</h1>
+    <p class="subtitle">Consistent foundation notes with flow and block diagrams — written to stay clear six months later.</p>
+    <div class="meta-pills">
+      <span class="meta-pill">Version 1.0</span>
+      <span class="meta-pill">Status: Completed (Foundation)</span>
+      <span class="meta-pill neutral">20 Sections + Mentor's Note · Updated with MCP Explained PDF</span>
+    </div>
+  </header>
+
+  <div class="search-area">
+    <label for="search" class="search-label">Search handbook</label>
+    <input type="search" id="search" placeholder="Find a concept, diagram, or component…">
+    <div id="search-status" role="status" aria-live="polite"></div>
+  </div>
+
+  <section id="s1-why" data-search>
+    <h2><span class="number">01</span>Why was MCP invented?</h2>
+    <p>Before MCP, every AI application had to write <strong>custom integrations</strong> with every external service. Each AI app duplicated the same integration work.</p>
+
+    <figure class="diagram-wrap" aria-label="Before MCP block diagram showing ChatGPT, Claude, and Cursor each building custom API integrations to GitHub, Slack, PostgreSQL, and Gmail">
+      <div class="diagram-head">
+        <h4>Before MCP: duplicated custom integrations (M × N)</h4>
+        <span class="flow-badge">Custom connector per pair</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 780 220" role="img" aria-label="ChatGPT connects to GitHub, Slack, PostgreSQL, and Gmail; Claude connects to GitHub, Slack, and PostgreSQL; Cursor connects to GitHub and PostgreSQL">
+        <!-- Apps -->
+        <rect x="24" y="28" width="160" height="40" rx="6" fill="#eef3f8" stroke="#c5d4e6"/>
+        <text x="104" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#2c4d6e">ChatGPT</text>
+        <rect x="24" y="92" width="160" height="40" rx="6" fill="#eef3f8" stroke="#c5d4e6"/>
+        <text x="104" y="117" text-anchor="middle" font-size="13" font-weight="700" fill="#2c4d6e">Claude</text>
+        <rect x="24" y="156" width="160" height="40" rx="6" fill="#eef3f8" stroke="#c5d4e6"/>
+        <text x="104" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="#2c4d6e">Cursor</text>
+
+        <!-- External Systems -->
+        <rect x="576" y="14" width="180" height="36" rx="6" fill="#eaf0e7" stroke="#b4c8b5"/>
+        <text x="666" y="37" text-anchor="middle" font-size="12.5" font-weight="600" fill="#285d47">GitHub API</text>
+        <rect x="576" y="64" width="180" height="36" rx="6" fill="#eaf0e7" stroke="#b4c8b5"/>
+        <text x="666" y="87" text-anchor="middle" font-size="12.5" font-weight="600" fill="#285d47">Slack API</text>
+        <rect x="576" y="114" width="180" height="36" rx="6" fill="#eaf0e7" stroke="#b4c8b5"/>
+        <text x="666" y="137" text-anchor="middle" font-size="12.5" font-weight="600" fill="#285d47">PostgreSQL</text>
+        <rect x="576" y="164" width="180" height="36" rx="6" fill="#eaf0e7" stroke="#b4c8b5"/>
+        <text x="666" y="187" text-anchor="middle" font-size="12.5" font-weight="600" fill="#285d47">Gmail</text>
+
+        <!-- Custom Integration Lines -->
+        <g stroke="#ac512e" stroke-width="1.7" opacity=".82">
+          <!-- ChatGPT -->
+          <line x1="184" y1="48" x2="576" y2="32"/>
+          <line x1="184" y1="48" x2="576" y2="82"/>
+          <line x1="184" y1="48" x2="576" y2="132"/>
+          <line x1="184" y1="48" x2="576" y2="182"/>
+          <!-- Claude -->
+          <line x1="184" y1="112" x2="576" y2="32"/>
+          <line x1="184" y1="112" x2="576" y2="82"/>
+          <line x1="184" y1="112" x2="576" y2="132"/>
+          <!-- Cursor -->
+          <line x1="184" y1="176" x2="576" y2="32"/>
+          <line x1="184" y1="176" x2="576" y2="132"/>
+        </g>
+        <text x="380" y="213" text-anchor="middle" font-size="11" fill="#8b3d1e">Every line = separate auth, API wrapper, error handling &amp; maintenance</text>
+      </svg>
+    </figure>
+
+    <p>This resulted in:</p>
+    <ul>
+      <li><strong>Duplicate development effort</strong></li>
+      <li><strong>Different APIs</strong></li>
+      <li><strong>Different authentication mechanisms</strong></li>
+      <li><strong>Difficult maintenance</strong></li>
+      <li><strong>Vendor-specific implementations</strong></li>
+    </ul>
+    <p class="takeaway"><strong>Classic N × M problem:</strong> with 3 models (GPT, Claude, DeepSeek) and 5 tools (Razorpay, GitHub, MySQL, AWS, Slack), you end up maintaining <strong>3 × 5 = 15</strong> custom connectors — and swapping a model (GPT → DeepSeek) or database (MySQL → PostgreSQL) breaks them. With MCP, it becomes <strong>3 + 5 = 8</strong> standard connections: adding a model or tool adds one link, not one per pair.</p>
+  </section>
+
+  <section id="s2-what" data-search>
+    <h2><span class="number">02</span>What is MCP?</h2>
+    <div class="definition">
+      <p><strong>Model Context Protocol (MCP)</strong> is a standard communication protocol that allows AI applications to communicate with external systems in a consistent way.</p>
+    </div>
+    <div class="two-col">
+      <div class="info-card">
+        <h4>Think of MCP like</h4>
+        <ul>
+          <li><strong>HTTP</strong> for the Web</li>
+          <li><strong>JDBC</strong> for Databases</li>
+          <li><strong>USB</strong> for Hardware</li>
+        </ul>
+      </div>
+      <div class="info-card warn">
+        <h4>MCP is NOT</h4>
+        <ul>
+          <li>An AI model</li>
+          <li>A framework</li>
+          <li>A Python library</li>
+        </ul>
+      </div>
+    </div>
+    <p class="takeaway">It is a <strong>protocol</strong> — built for AI <strong>models</strong> that discover and pick tools at runtime, unlike traditional APIs built for humans who read docs and hard-code calls.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="What the name Model Context Protocol means">
+      <table>
+        <thead><tr><th scope="col">Word</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Model</th><td>Built specifically for AI models and AI apps, not for mobile or web apps.</td></tr>
+          <tr><th scope="row">Context</th><td>Brings the right external context to the model: tool definitions, database schemas, enterprise data.</td></tr>
+          <tr><th scope="row">Protocol</th><td>A set of rules for communication, the same way HTTP is.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-card warn" style="margin-top:14px">
+      <h4>What MCP does not do</h4>
+      <p style="margin:0;font-size:14px">It adds <strong>no new capability</strong> beyond what the tool's own API allows. If GitHub doesn't allow deleting repos externally, MCP can't do it either — MCP only standardizes how the interaction happens.</p>
+    </div>
+  </section>
+
+  <section id="s3-analogy" data-search>
+    <h2><span class="number">03</span>Real-world analogy (USB)</h2>
+    <p>Imagine USB never existed — every manufacturer would need a different keyboard port. USB solved this by introducing one standard. Similarly, instead of every AI app building its own GitHub, PostgreSQL, and Slack integrations, everyone speaks the <strong>MCP protocol</strong>.</p>
+    <figure class="diagram-wrap" aria-label="Comparison between proprietary keyboard ports and one USB standard">
+      <div class="diagram-head">
+        <h4>Without a standard vs. with one standard</h4>
+        <span class="flow-badge">USB → MCP</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 780 185" role="img" aria-label="Left panel shows a keyboard needing Dell, HP, Mac, and Lenovo ports; right panel shows all devices connecting through one USB standard port">
+        <!-- Left -->
+        <rect x="12" y="10" width="368" height="162" rx="8" fill="#fbf2ed" stroke="#e2c2b0"/>
+        <text x="196" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8b3d1e">Without USB (Custom Ports)</text>
+        <rect x="34" y="80" width="108" height="36" rx="6" fill="#fff" stroke="#d9c6bc"/>
+        <text x="88" y="103" text-anchor="middle" font-size="12" font-weight="600" fill="#28352f">Keyboard</text>
+        <rect x="242" y="48" width="116" height="24" rx="4" fill="#fff" stroke="#d9c6bc"/><text x="300" y="64" text-anchor="middle" font-size="11" fill="#28352f">Dell Port</text>
+        <rect x="242" y="78" width="116" height="24" rx="4" fill="#fff" stroke="#d9c6bc"/><text x="300" y="94" text-anchor="middle" font-size="11" fill="#28352f">HP Port</text>
+        <rect x="242" y="108" width="116" height="24" rx="4" fill="#fff" stroke="#d9c6bc"/><text x="300" y="124" text-anchor="middle" font-size="11" fill="#28352f">Mac Port</text>
+        <rect x="242" y="138" width="116" height="24" rx="4" fill="#fff" stroke="#d9c6bc"/><text x="300" y="154" text-anchor="middle" font-size="11" fill="#28352f">Lenovo Port</text>
+        <g stroke="#ac512e" stroke-width="1.6">
+          <line x1="142" y1="98" x2="242" y2="60"/>
+          <line x1="142" y1="98" x2="242" y2="90"/>
+          <line x1="142" y1="98" x2="242" y2="120"/>
+          <line x1="142" y1="98" x2="242" y2="150"/>
+        </g>
+
+        <!-- Right -->
+        <rect x="400" y="10" width="368" height="162" rx="8" fill="#f1f5ee" stroke="#b4c8b5"/>
+        <text x="584" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#285d47">With USB (One Standard)</text>
+        <rect x="422" y="80" width="102" height="36" rx="6" fill="#fff" stroke="#b4c8b5"/>
+        <text x="473" y="103" text-anchor="middle" font-size="12" font-weight="600" fill="#28352f">Keyboard</text>
+        <rect x="556" y="72" width="60" height="52" rx="6" fill="#285d47"/>
+        <text x="586" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">USB</text>
+        <rect x="648" y="48" width="98" height="24" rx="4" fill="#fff" stroke="#b4c8b5"/><text x="697" y="64" text-anchor="middle" font-size="11" fill="#28352f">Dell</text>
+        <rect x="648" y="78" width="98" height="24" rx="4" fill="#fff" stroke="#b4c8b5"/><text x="697" y="94" text-anchor="middle" font-size="11" fill="#28352f">HP</text>
+        <rect x="648" y="108" width="98" height="24" rx="4" fill="#fff" stroke="#b4c8b5"/><text x="697" y="124" text-anchor="middle" font-size="11" fill="#28352f">Mac</text>
+        <rect x="648" y="138" width="98" height="24" rx="4" fill="#fff" stroke="#b4c8b5"/><text x="697" y="154" text-anchor="middle" font-size="11" fill="#28352f">Lenovo</text>
+        <g stroke="#285d47" stroke-width="2" class="flow-line">
+          <line x1="524" y1="98" x2="556" y2="98"/>
+          <line x1="616" y1="98" x2="648" y2="60"/>
+          <line x1="616" y1="98" x2="648" y2="90"/>
+          <line x1="616" y1="98" x2="648" y2="120"/>
+          <line x1="616" y1="98" x2="648" y2="150"/>
+        </g>
+      </svg>
+    </figure>
+  </section>
+
+  <section id="s4-server" data-search>
+    <h2><span class="number">04</span>What is an MCP Server?</h2>
+    <p>An <strong>MCP Server</strong> is an application that:</p>
+    <ul>
+      <li>Understands the <strong>MCP protocol</strong>.</li>
+      <li>Knows how to communicate with <strong>one specific external system</strong>.</li>
+      <li>Acts as a <strong>translator</strong> between AI applications and that system.</li>
+    </ul>
+    <p>It is <strong>not</strong> a library — it is generally a separate running process. It can be written in any language:</p>
+    <div class="chip-grid" aria-label="Supported languages for MCP servers">
+      <span class="chip">Python</span>
+      <span class="chip">Node.js</span>
+      <span class="chip">Java</span>
+      <span class="chip">Go</span>
+      <span class="chip">Rust</span>
+      <span class="chip">C#</span>
+      <span class="chip">Any language</span>
+    </div>
+  </section>
+
+  <section id="s5-server-resp" data-search>
+    <h2><span class="number">05</span>MCP Server responsibilities</h2>
+    <ul>
+      <li>Implements the MCP protocol</li>
+      <li>Connects to the target system</li>
+      <li>Performs authentication</li>
+      <li>Executes operations</li>
+      <li>Returns results</li>
+    </ul>
+    <figure class="diagram-wrap" aria-label="Request flow from AI Request through PostgreSQL MCP Server and Driver to PostgreSQL Database">
+      <div class="diagram-head">
+        <h4>Request flow through an MCP Server</h4>
+        <span class="flow-badge">AI never talks directly to the DB</span>
+      </div>
+      <div class="flow-strip">
+        <div class="flow-box">AI Request<small>via MCP Client</small></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-box">PostgreSQL MCP Server<small>Auth · Validate · Translate</small></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-box">PostgreSQL Driver<small>Native protocol</small></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-box">PostgreSQL Database<small>Executes SQL</small></div>
+      </div>
+      <figcaption class="caption">The AI application never communicates directly with PostgreSQL.</figcaption>
+    </figure>
+  </section>
+
+  <section id="s6-deploy" data-search>
+    <h2><span class="number">06</span>Deployment options</h2>
+    <p>An MCP Server can run anywhere a normal service runs:</p>
+    <div class="chip-grid">
+      <span class="chip">Local laptop (development)</span>
+      <span class="chip">Inside Docker</span>
+      <span class="chip">On a VM</span>
+      <span class="chip">In Kubernetes</span>
+      <span class="chip">In the Cloud</span>
+    </div>
+    <p class="takeaway">Production deployments are similar to deploying any other microservice.</p>
+  </section>
+
+  <section id="s7-scale" data-search>
+    <h2><span class="number">07</span>Can MCP Servers scale?</h2>
+    <p><strong>Yes.</strong> Since an MCP Server is a normal service, it can be scaled <strong>horizontally</strong>.</p>
+    <figure class="diagram-wrap" aria-label="Horizontal scaling block diagram showing AI Application, PostgreSQL MCP Client, Load Balancer, three MCP Pods, and PostgreSQL Database">
+      <div class="diagram-head">
+        <h4>Horizontal scaling architecture</h4>
+        <span class="flow-badge">Stateless pods behind a Load Balancer</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 760 320" role="img" aria-label="AI Application calls PostgreSQL MCP Client, which routes through a Load Balancer to MCP Pod 1, Pod 2, and Pod 3, all connecting to PostgreSQL Database">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#285d47"/>
+          </marker>
+        </defs>
+        <!-- AI App -->
+        <rect x="255" y="10" width="250" height="38" rx="6" fill="#eef3f8" stroke="#c5d4e6"/>
+        <text x="380" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#2c4d6e">AI Application</text>
+        <line x1="380" y1="48" x2="380" y2="68" stroke="#285d47" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- Client -->
+        <rect x="255" y="70" width="250" height="36" rx="6" fill="#28352f"/>
+        <text x="380" y="93" text-anchor="middle" font-size="12.5" font-weight="600" fill="#fff">PostgreSQL MCP Client</text>
+        <line x1="380" y1="106" x2="380" y2="126" stroke="#285d47" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- LB -->
+        <rect x="275" y="128" width="210" height="36" rx="6" fill="#fbf2ed" stroke="#e2c2b0"/>
+        <text x="380" y="151" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8b3d1e">Load Balancer</text>
+
+        <!-- Fan out -->
+        <path d="M380 164 L380 178 L160 178 L160 194" fill="none" stroke="#285d47" stroke-width="2" class="flow-line" marker-end="url(#arr)"/>
+        <path d="M380 164 L380 194" fill="none" stroke="#285d47" stroke-width="2" class="flow-line delay-1" marker-end="url(#arr)"/>
+        <path d="M380 164 L380 178 L600 178 L600 194" fill="none" stroke="#285d47" stroke-width="2" class="flow-line delay-2" marker-end="url(#arr)"/>
+
+        <!-- Pods -->
+        <rect x="85" y="196" width="150" height="40" rx="6" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="160" y="221" text-anchor="middle" font-size="12.5" font-weight="700" fill="#285d47">MCP Pod 1</text>
+        <rect x="305" y="196" width="150" height="40" rx="6" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="380" y="221" text-anchor="middle" font-size="12.5" font-weight="700" fill="#285d47">MCP Pod 2</text>
+        <rect x="525" y="196" width="150" height="40" rx="6" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="600" y="221" text-anchor="middle" font-size="12.5" font-weight="700" fill="#285d47">MCP Pod 3</text>
+
+        <!-- Fan in -->
+        <path d="M160 236 L160 252 L380 252 L380 266" fill="none" stroke="#285d47" stroke-width="1.8" marker-end="url(#arr)"/>
+        <path d="M380 236 L380 266" fill="none" stroke="#285d47" stroke-width="1.8" marker-end="url(#arr)"/>
+        <path d="M600 236 L600 252 L380 252 L380 266" fill="none" stroke="#285d47" stroke-width="1.8" marker-end="url(#arr)"/>
+
+        <!-- DB -->
+        <rect x="245" y="268" width="270" height="42" rx="6" fill="#f0f1ea" stroke="#9ea69c" stroke-width="1.5"/>
+        <text x="380" y="294" text-anchor="middle" font-size="13" font-weight="700" fill="#28352f">PostgreSQL Database</text>
+      </svg>
+    </figure>
+    <p><strong>Scaling strategies:</strong></p>
+    <div class="chip-grid">
+      <span class="chip">Multiple Pods</span>
+      <span class="chip">Load Balancer</span>
+      <span class="chip">Kubernetes HPA</span>
+      <span class="chip">Health Checks</span>
+      <span class="chip">Rolling Updates</span>
+    </div>
+    <div class="two-col" style="margin-top:16px">
+      <div class="info-card warn">
+        <h4>Stateful MCP (harder to scale)</h4>
+        <p style="margin:0;font-size:14px">Requests belong to a session the server remembers, so a client must keep hitting the same server instance (<strong>session pinning</strong>).</p>
+      </div>
+      <div class="info-card">
+        <h4>Stateless MCP (scales cleanly)</h4>
+        <p style="margin:0;font-size:14px">Each request carries everything it needs, so any server instance can serve it behind a round-robin load balancer — no session pinning.</p>
+      </div>
+    </div>
+    <p class="takeaway"><strong>Open question:</strong> MCP started stateful and has moved toward stateless — always confirm against the current MCP spec version before relying on stateless behavior in production.</p>
+  </section>
+
+  <section id="s8-client" data-search>
+    <h2><span class="number">08</span>What is an MCP Client?</h2>
+    <p>An <strong>MCP Client</strong> is a software component (usually an SDK/library inside your AI application) that understands the MCP protocol and communicates with MCP Servers.</p>
+    <div class="flow-strip" aria-label="MCP Client flow">
+      <div class="flow-box">AI Application<small>Your host app</small></div>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <div class="flow-box">MCP Client<small>SDK / Library</small></div>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <div class="flow-box">MCP Server<small>External adapter</small></div>
+    </div>
+    <p>It is responsible for:</p>
+    <ul>
+      <li>Establishing connections</li>
+      <li>Capability discovery</li>
+      <li>Sending requests</li>
+      <li>Receiving responses</li>
+      <li>Handling retries</li>
+      <li>Managing authentication</li>
+      <li>Protocol negotiation</li>
+      <li>Error handling</li>
+    </ul>
+  </section>
+
+  <section id="s9-why-client" data-search>
+    <h2><span class="number">09</span>Why do we need an MCP Client?</h2>
+    <p>Without an MCP Client, every AI application would have to implement:</p>
+    <div class="chip-grid">
+      <span class="chip">JSON-RPC handling</span>
+      <span class="chip">Connection management</span>
+      <span class="chip">Tool discovery</span>
+      <span class="chip">Timeouts</span>
+      <span class="chip">Retries</span>
+      <span class="chip">Authentication</span>
+      <span class="chip">Streaming</span>
+    </div>
+    <p class="takeaway">That would duplicate protocol logic across applications. The <strong>MCP Client</strong> centralizes this complexity.</p>
+  </section>
+
+  <section id="s10-vs" data-search>
+    <h2><span class="number">10</span>MCP Client vs. MCP Server</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison between MCP Client and MCP Server">
+      <table>
+        <thead><tr><th scope="col">MCP Client</th><th scope="col">MCP Server</th></tr></thead>
+        <tbody>
+          <tr><td>Lives inside the AI application</td><td>Runs as an independent process / service</td></tr>
+          <tr><td>Speaks the MCP protocol</td><td>Speaks the MCP protocol</td></tr>
+          <tr><td>Sends requests</td><td>Processes requests</td></tr>
+          <tr><td>Knows how to talk to an MCP Server</td><td>Knows how to talk to PostgreSQL, GitHub, Slack, etc.</td></tr>
+          <tr><td>Does not know business logic of external systems</td><td>Knows the external system in detail</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="s11-arch" data-search>
+    <h2><span class="number">11</span>Overall MCP architecture</h2>
+    <figure class="diagram-wrap" aria-label="Overall MCP architecture block diagram from AI Application through LangChain and LLM to three MCP Clients, three MCP Servers, and external services">
+      <div class="diagram-head">
+        <h4>Full multi-tier architecture</h4>
+        <span class="flow-badge">App → Orchestrator → LLM → Clients → Servers → Systems</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 800 390" role="img" aria-label="AI Application flows down to LangChain, then LLM, which branches to PostgreSQL, GitHub, and Slack MCP Clients, each calling its MCP Server and external system">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#285d47"/>
+          </marker>
+        </defs>
+        <!-- Top Spine -->
+        <rect x="275" y="10" width="250" height="40" rx="6" fill="#eef3f8" stroke="#c5d4e6"/>
+        <text x="400" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#2c4d6e">AI Application (Host)</text>
+        <line x1="400" y1="50" x2="400" y2="68" stroke="#285d47" stroke-width="2" marker-end="url(#arr2)"/>
+
+        <rect x="275" y="70" width="250" height="40" rx="6" fill="#eaf0e7" stroke="#b4c8b5"/>
+        <text x="400" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#285d47">LangChain (Orchestration)</text>
+        <line x1="400" y1="110" x2="400" y2="128" stroke="#285d47" stroke-width="2" marker-end="url(#arr2)"/>
+
+        <rect x="275" y="130" width="250" height="40" rx="6" fill="#fbf2ed" stroke="#e2c2b0"/>
+        <text x="400" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#8b3d1e">LLM (Reasoning Engine)</text>
+
+        <!-- Fan out -->
+        <path d="M400 170 L400 186 L150 186 L150 202" fill="none" stroke="#285d47" stroke-width="2" class="flow-line" marker-end="url(#arr2)"/>
+        <path d="M400 170 L400 202" fill="none" stroke="#285d47" stroke-width="2" class="flow-line delay-1" marker-end="url(#arr2)"/>
+        <path d="M400 170 L400 186 L650 186 L650 202" fill="none" stroke="#285d47" stroke-width="2" class="flow-line delay-2" marker-end="url(#arr2)"/>
+
+        <!-- Column 1: PostgreSQL -->
+        <rect x="55" y="204" width="190" height="40" rx="6" fill="#28352f"/>
+        <text x="150" y="229" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">PostgreSQL MCP Client</text>
+        <line x1="150" y1="244" x2="150" y2="264" stroke="#285d47" stroke-width="2" class="flow-line" marker-end="url(#arr2)"/>
+        <rect x="55" y="266" width="190" height="40" rx="6" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="150" y="291" text-anchor="middle" font-size="12" font-weight="700" fill="#285d47">PostgreSQL MCP Server</text>
+        <line x1="150" y1="306" x2="150" y2="326" stroke="#285d47" stroke-width="2" marker-end="url(#arr2)"/>
+        <rect x="55" y="328" width="190" height="40" rx="6" fill="#f0f1ea" stroke="#9ea69c"/>
+        <text x="150" y="353" text-anchor="middle" font-size="12" font-weight="600" fill="#28352f">PostgreSQL DB</text>
+
+        <!-- Column 2: GitHub -->
+        <rect x="305" y="204" width="190" height="40" rx="6" fill="#28352f"/>
+        <text x="400" y="229" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">GitHub MCP Client</text>
+        <line x1="400" y1="244" x2="400" y2="264" stroke="#285d47" stroke-width="2" class="flow-line delay-1" marker-end="url(#arr2)"/>
+        <rect x="305" y="266" width="190" height="40" rx="6" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="400" y="291" text-anchor="middle" font-size="12" font-weight="700" fill="#285d47">GitHub MCP Server</text>
+        <line x1="400" y1="306" x2="400" y2="326" stroke="#285d47" stroke-width="2" marker-end="url(#arr2)"/>
+        <rect x="305" y="328" width="190" height="40" rx="6" fill="#f0f1ea" stroke="#9ea69c"/>
+        <text x="400" y="353" text-anchor="middle" font-size="12" font-weight="600" fill="#28352f">GitHub API</text>
+
+        <!-- Column 3: Slack -->
+        <rect x="555" y="204" width="190" height="40" rx="6" fill="#28352f"/>
+        <text x="650" y="229" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Slack MCP Client</text>
+        <line x1="650" y1="244" x2="650" y2="264" stroke="#285d47" stroke-width="2" class="flow-line delay-2" marker-end="url(#arr2)"/>
+        <rect x="555" y="266" width="190" height="40" rx="6" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="650" y="291" text-anchor="middle" font-size="12" font-weight="700" fill="#285d47">Slack MCP Server</text>
+        <line x1="650" y1="306" x2="650" y2="326" stroke="#285d47" stroke-width="2" marker-end="url(#arr2)"/>
+        <rect x="555" y="328" width="190" height="40" rx="6" fill="#f0f1ea" stroke="#9ea69c"/>
+        <text x="650" y="353" text-anchor="middle" font-size="12" font-weight="600" fill="#28352f">Slack API</text>
+
+        <!-- Protocol line label -->
+        <text x="400" y="384" text-anchor="middle" font-size="11" fill="#285d47">MCP protocol sits between each Client and its dedicated Server</text>
+      </svg>
+    </figure>
+  </section>
+
+  <section id="s12-e2e" data-search>
+    <h2><span class="number">12</span>End-to-end example</h2>
+    <div class="definition">
+      <p><strong>User Request:</strong> “Check today's sales. If sales are below ₹1 lakh, create a GitHub issue and notify the Sales team on Slack.”</p>
+    </div>
+
+    <div class="step-toolbar">
+      <span class="subtitle">Trace all 11 steps from user request to final response</span>
+      <div class="step-actions">
+        <button type="button" class="mini-btn" id="e2e-expand">Expand all</button>
+        <button type="button" class="mini-btn" id="e2e-collapse">Collapse all</button>
+      </div>
+    </div>
+
+    <details class="step-card" open>
+      <summary><span class="step-num">01</span><span class="step-label">User sends request → AI Application receives it</span><span class="role-pill role-user">User → App</span><span class="step-chevron" aria-hidden="true"></span></summary>
+      <div class="step-body"><p>User submits the sales check prompt to the AI Application.</p></div>
+    </details>
+    <details class="step-card">
+      <summary><span class="step-num">02</span><span class="step-label">AI Application forwards request to LangChain</span><span class="role-pill role-orch">App → LangChain</span><span class="step-chevron" aria-hidden="true"></span></summary>
+      <div class="step-body"><p>The application hands off the request to the LangChain orchestration layer.</p></div>
+    </details>
+    <details class="step-card">
+      <summary><span class="step-num">03</span><span class="step-label">LangChain asks LLM to analyze the request</span><span class="role-pill role-llm">LLM Reasoning</span><span class="step-chevron" aria-hidden="true"></span></summary>
+      <div class="step-body"><p>The LLM reasons that it needs three external systems:</p><pre tabindex="0"><code>Need database.
+Need GitHub.
+Need Slack.</code></pre></div>
+    </details>
+    <details class="step-card">
+      <summary><span class="step-num">04</span><span class="step-label">LangChain invokes PostgreSQL MCP Client</span><span class="role-pill role-mcp">MCP Client</span><span class="step-chevron" aria-hidden="true"></span></summary>
+      <div class="step-body"><pre tabindex="0"><code>execute_sql(
+  SELECT SUM(amount)
+  FROM sales
+  WHERE sale_date = today
+)</code></pre></div>
+    </details>
+    <details class="step-card">
+      <summary><span class="step-num">05</span><span class="step-label">PostgreSQL MCP Client sends request to MCP Server</span><span class="role-pill role-mcp">MCP Protocol</span><span class="step-chevron" aria-hidden="true"></span></summary>
+      <div class="step-body"><p>The request travels from the embedded PostgreSQL MCP Client to the running PostgreSQL MCP Server.</p></div>
+    </details>
+    <details class="step-card">
+      <summary><span class="step-num">06</span><span class="step-label">PostgreSQL MCP Server executes SQL</span><span class="role-pill role-mcp">MCP Server</span><span class="step-chevron" aria-hidden="true"></span></summary>
+      <div class="step-body">
+        <ul>
+          <li>Validates the request.</li>
+          <li>Uses the PostgreSQL driver.</li>
+          <li>Executes the SQL and retrieves the result.</li>
+        </ul>
+        <pre tabindex="0"><code>Sales = ₹65,000</code></pre>
+      </div>
+    </details>
+    <details class="step-card">
+      <summary><span class="step-num">07</span><span class="step-label">Result flows back to the LLM</span><span class="role-pill role-orch">Return Path</span><span class="step-chevron" aria-hidden="true"></span></summary>
+      <div class="step-body">
+        <div class="flow-strip">
+          <div class="flow-box">Database</div><span class="flow-arrow">→</span>
+          <div class="flow-box">PostgreSQL MCP Server</div><span class="flow-arrow">→</span>
+          <div class="flow-box">PostgreSQL MCP Client</div><span class="flow-arrow">→</span>
+          <div class="flow-box">LangChain</div><span class="flow-arrow">→</span>
+          <div class="flow-box">LLM</div>
+        </div>
+      </div>
+    </details>
+    <details class="step-card">
+      <summary><span class="step-num">08</span><span class="step-label">LLM reasons again (₹65,000 &lt; ₹1 lakh)</span><span class="role-pill role-llm">LLM Reasoning</span><span class="step-chevron" aria-hidden="true"></span></summary>
+      <div class="step-body"><pre tabindex="0"><code>Sales &lt; ₹1 lakh
+Need GitHub
+Need Slack</code></pre></div>
+    </details>
+    <details class="step-card">
+      <summary><span class="step-num">09</span><span class="step-label">Create GitHub issue via GitHub MCP</span><span class="role-pill role-mcp">GitHub MCP</span><span class="step-chevron" aria-hidden="true"></span></summary>
+      <div class="step-body"><p>LangChain → GitHub MCP Client → GitHub MCP Server → GitHub API → <strong>Issue Created</strong>.</p></div>
+    </details>
+    <details class="step-card">
+      <summary><span class="step-num">10</span><span class="step-label">Notify Sales team via Slack MCP</span><span class="role-pill role-mcp">Slack MCP</span><span class="step-chevron" aria-hidden="true"></span></summary>
+      <div class="step-body"><p>LangChain → Slack MCP Client → Slack MCP Server → Slack API → <strong>Message Sent</strong>.</p></div>
+    </details>
+    <details class="step-card">
+      <summary><span class="step-num">11</span><span class="step-label">LLM generates final response</span><span class="role-pill role-llm">Final Answer</span><span class="step-chevron" aria-hidden="true"></span></summary>
+      <div class="step-body">
+        <p>LangChain passes all tool results back to the LLM, which responds:</p>
+        <div class="definition"><p>“Today's sales are ₹65,000. A GitHub issue has been created and the Sales team has been notified on Slack.”</p></div>
+      </div>
+    </details>
+  </section>
+
+  <section id="s13-roles" data-search>
+    <h2><span class="number">13</span>Responsibilities of each component</h2>
+    <div class="role-grid">
+      <div class="role-card"><h4>User</h4><p>Provides the business request.</p></div>
+      <div class="role-card"><h4>AI Application</h4><p>Hosts the LLM, MCP Clients, and orchestration framework.</p></div>
+      <div class="role-card"><h4>LangChain / LangGraph</h4><p>Coordinates the workflow, manages tool execution, and controls the reasoning loop.</p></div>
+      <div class="role-card"><h4>LLM</h4><p>Analyzes the request, decides which tools are needed, interprets tool results, and generates the final response.</p></div>
+      <div class="role-card"><h4>MCP Client</h4><p>Communicates with MCP Servers using the MCP protocol.</p></div>
+      <div class="role-card"><h4>MCP Server</h4><p>Acts as an adapter, translating MCP requests into operations on external systems.</p></div>
+      <div class="role-card"><h4>External Service</h4><p>Performs the actual business operation (database query, GitHub API call, Slack message, etc.).</p></div>
+    </div>
+  </section>
+
+  <section id="s14-learnings" data-search>
+    <h2><span class="number">14</span>Key learnings</h2>
+    <div class="definition">
+      <ul>
+        <li>MCP is a <strong>communication protocol</strong>.</li>
+        <li>MCP <strong>standardizes</strong> integrations; it does not remove them.</li>
+        <li>Every external system generally has its own <strong>MCP Server</strong>.</li>
+        <li>MCP Servers are deployable services and can be <strong>scaled like microservices</strong>.</li>
+        <li>MCP Clients are usually <strong>SDKs/libraries embedded inside the AI application</strong>.</li>
+        <li>The AI application (often using LangChain/LangGraph) orchestrates the overall workflow.</li>
+        <li>The LLM decides <strong>what</strong> to do; MCP enables it to interact with external systems.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="s15-parking" data-search>
+    <h2><span class="number">15</span>Parking lot (not covered yet)</h2>
+    <p>Topics to study next:</p>
+    <div class="chip-grid" aria-label="Upcoming MCP topics">
+      <span class="chip">Tool Discovery</span>
+      <span class="chip">Tools</span>
+      <span class="chip">Resources</span>
+      <span class="chip">Prompts</span>
+      <span class="chip">JSON-RPC</span>
+      <span class="chip">stdio Transport</span>
+      <span class="chip">HTTP Transport</span>
+      <span class="chip">Streamable HTTP</span>
+      <span class="chip">Authentication</span>
+      <span class="chip">Security</span>
+      <span class="chip">Building a Custom MCP Server</span>
+      <span class="chip">Building a Custom MCP Client</span>
+      <span class="chip">Production Architecture</span>
+      <span class="chip">LangChain + MCP Integration (Deep Dive)</span>
+      <span class="chip">LangGraph + MCP Integration</span>
+      <span class="chip">Multi-Agent Systems with MCP</span>
+    </div>
+  </section>
+
+  <section id="s16-tools" data-search>
+    <h2><span class="number">16</span>Tools: the unit of work</h2>
+    <div class="definition">
+      <p>In MCP, a <strong>tool</strong> is an executable function the AI can call to perform an action — it takes <strong>JSON input</strong> and returns a <strong>JSON result</strong>.</p>
+    </div>
+    <p>Example: a GitHub MCP server exposes tools such as <code>create_repository</code>, <code>delete_repository</code>, <code>issue_read</code>, and <code>issue_write</code>.</p>
+    <pre tabindex="0"><code>// input to create_repository
+{ "name": "mcp-demo" }
+
+// result
+{ "id": 42, "status": "created" }</code></pre>
+    <p class="takeaway"><strong>Abstraction layer:</strong> the LLM sees <code>create_repository</code> — it never needs to know the REST endpoint behind it (<code>POST /user/repos</code>). Endpoint changes are absorbed inside the MCP server, not your app or prompts.</p>
+  </section>
+
+  <section id="s17-sequence" data-search>
+    <h2><span class="number">17</span>Sequence diagram: <code>tools/list</code> &amp; <code>tools/call</code></h2>
+    <p>Running example: an e-commerce AI support bot handling <em>“Where is my order #4821?”</em> followed by a refund request. Notice the key rule: <strong>the LLM only decides; the host executes every tool call through MCP.</strong></p>
+
+    <figure class="diagram-wrap" aria-label="Sequence diagram across User, Host plus Client, LLM, MCP Server, and MySQL showing tool discovery, order query, and final answer">
+      <div class="diagram-head">
+        <h4>E-commerce support flow (Steps 1–5 + follow-up)</h4>
+        <span class="flow-badge">Solid = request · Dashed = reply</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 820 390" role="img" aria-label="Sequence diagram with lanes User, Host plus Client, LLM, MCP Server, and MySQL showing tools/list at startup, user asking where is my order, LLM returning intent query_orders, Host calling tools/call query_orders, MySQL returning order row, and final answer Shipped arriving Friday">
+        <defs>
+          <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#2c4d6e"/>
+          </marker>
+          <marker id="arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#285d47"/>
+          </marker>
+        </defs>
+
+        <!-- Lane headers -->
+        <rect x="24" y="10" width="118" height="36" rx="6" fill="#f0f1ea" stroke="#c9ccbf"/>
+        <text x="83" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#28352f">User</text>
+
+        <rect x="172" y="10" width="144" height="36" rx="6" fill="#eef3f8" stroke="#c5d4e6"/>
+        <text x="244" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#2c4d6e">Host + Client</text>
+
+        <rect x="348" y="10" width="124" height="36" rx="6" fill="#fbf2ed" stroke="#e2c2b0"/>
+        <text x="410" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#8b3d1e">LLM</text>
+
+        <rect x="504" y="10" width="140" height="36" rx="6" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="574" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#285d47">MCP Server</text>
+
+        <rect x="676" y="10" width="120" height="36" rx="6" fill="#f0f1ea" stroke="#9ea69c"/>
+        <text x="736" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#28352f">MySQL</text>
+
+        <!-- Lifelines -->
+        <g stroke="#d0d3c9" stroke-width="1.5" stroke-dasharray="4 4">
+          <line x1="83" y1="46" x2="83" y2="368"/>
+          <line x1="244" y1="46" x2="244" y2="368"/>
+          <line x1="410" y1="46" x2="410" y2="368"/>
+          <line x1="574" y1="46" x2="574" y2="368"/>
+          <line x1="736" y1="46" x2="736" y2="368"/>
+        </g>
+
+        <!-- Step 1: Discovery -->
+        <circle cx="24" cy="74" r="11" fill="#2c4d6e"/><text x="24" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+        <line x1="244" y1="70" x2="568" y2="70" stroke="#2c4d6e" stroke-width="2" marker-end="url(#arr-s)"/>
+        <text x="406" y="64" text-anchor="middle" font-size="11" font-weight="600" fill="#2c4d6e">tools/list (startup discovery)</text>
+        <line x1="574" y1="92" x2="250" y2="92" stroke="#285d47" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-d)"/>
+        <text x="406" y="87" text-anchor="middle" font-size="10.5" fill="#285d47">tools + input schemas</text>
+
+        <!-- Step 2: User query -->
+        <circle cx="24" cy="132" r="11" fill="#2c4d6e"/><text x="24" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
+        <line x1="83" y1="128" x2="238" y2="128" stroke="#2c4d6e" stroke-width="2" marker-end="url(#arr-s)"/>
+        <text x="160" y="122" text-anchor="middle" font-size="10.5" fill="#28352f">Where is my order?</text>
+        <line x1="244" y1="148" x2="404" y2="148" stroke="#2c4d6e" stroke-width="2" marker-end="url(#arr-s)"/>
+        <text x="324" y="142" text-anchor="middle" font-size="10.5" fill="#28352f">message + tool list</text>
+
+        <!-- Step 3: LLM intent -->
+        <circle cx="24" cy="176" r="11" fill="#8b3d1e"/><text x="24" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
+        <line x1="410" y1="174" x2="250" y2="174" stroke="#285d47" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-d)"/>
+        <text x="324" y="168" text-anchor="middle" font-size="10.5" fill="#8b3d1e">intent: query_orders(4821)</text>
+
+        <!-- Step 4: Host executes via MCP -->
+        <circle cx="24" cy="212" r="11" fill="#285d47"/><text x="24" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
+        <line x1="244" y1="208" x2="568" y2="208" stroke="#2c4d6e" stroke-width="2" marker-end="url(#arr-s)"/>
+        <text x="406" y="202" text-anchor="middle" font-size="11" font-weight="600" fill="#2c4d6e">tools/call query_orders</text>
+        <line x1="574" y1="230" x2="730" y2="230" stroke="#2c4d6e" stroke-width="1.8" marker-end="url(#arr-s)"/>
+        <text x="652" y="224" text-anchor="middle" font-size="10.5" fill="#28352f">SQL query</text>
+        <line x1="736" y1="252" x2="580" y2="252" stroke="#285d47" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-d)"/>
+        <text x="652" y="246" text-anchor="middle" font-size="10.5" fill="#285d47">order row</text>
+        <line x1="574" y1="274" x2="250" y2="274" stroke="#285d47" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-d)"/>
+        <text x="406" y="268" text-anchor="middle" font-size="10.5" fill="#285d47">result (JSON)</text>
+
+        <!-- Step 5: LLM answers -->
+        <circle cx="24" cy="312" r="11" fill="#285d47"/><text x="24" y="316" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text>
+        <line x1="244" y1="306" x2="404" y2="306" stroke="#2c4d6e" stroke-width="1.8" marker-end="url(#arr-s)"/>
+        <text x="324" y="300" text-anchor="middle" font-size="10.5" fill="#28352f">result</text>
+        <line x1="410" y1="328" x2="250" y2="328" stroke="#285d47" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-d)"/>
+        <text x="324" y="322" text-anchor="middle" font-size="10.5" fill="#8b3d1e">answer</text>
+        <line x1="244" y1="350" x2="89" y2="350" stroke="#285d47" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-d)"/>
+        <text x="160" y="344" text-anchor="middle" font-size="10.5" font-weight="600" fill="#285d47">Shipped, arriving Friday</text>
+
+        <text x="410" y="382" text-anchor="middle" font-size="10.5" fill="#626b65">Step 6: On a follow-up refund, order details are already in context — the LLM goes straight to Razorpay refund_payment.</text>
+      </svg>
+    </figure>
+    <p class="takeaway">The LLM <strong>never</strong> talks to the MCP Server or database directly — and API keys stay inside the MCP Server, never inside the prompt.</p>
+  </section>
+
+  <section id="s18-benefits" data-search>
+    <h2><span class="number">18</span>Benefits: without MCP vs. with MCP</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Benefits comparison without MCP versus with MCP">
+      <table>
+        <thead><tr><th scope="col">Benefit</th><th scope="col">Without MCP</th><th scope="col">With MCP</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Integration count</th><td>N × M custom integrations (3 LLMs × 5 tools = 15)</td><td>N + M: each model connects once, each tool has one server (3 + 5 = 8)</td></tr>
+          <tr><th scope="row">Maintenance</th><td>Every API change means recode, update parser, redeploy</td><td>Changes are handled inside the MCP server</td></tr>
+          <tr><th scope="row">Discovery</th><td>Tools hard-coded into the app</td><td>Client asks servers for available tools &amp; capabilities; LLM picks at runtime</td></tr>
+          <tr><th scope="row">Switching LLMs</th><td>Rewrite integrations per model</td><td>Often a one-line change (the model name)</td></tr>
+          <tr><th scope="row">Security</th><td>5 services = 5 API keys exposed if connected directly</td><td>Keys, tokens &amp; secrets live in the MCP server; LLM only invokes tools</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="s19-builders" data-search>
+    <h2><span class="number">19</span>Who builds MCP servers?</h2>
+    <p>Prefer the <strong>vendor's official server</strong>, fall back to <strong>open source</strong>, and build your own when you need control or custom logic.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of MCP server sources">
+      <table>
+        <thead><tr><th scope="col">Type</th><th scope="col">Built by</th><th scope="col">Strengths</th><th scope="col">Watch out for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Enterprise (official)</th><td>The tool's company (e.g., GitHub's own MCP server)</td><td>They know their API best and keep it current</td><td>Only exists for some tools</td></tr>
+          <tr><th scope="row">Open source</th><td>Community (e.g., Anthropic's reference servers: file system, DBs, web)</td><td>Good starting point when no official server exists</td><td>Can be limited for production; you must track updates</td></tr>
+          <tr><th scope="row">Custom</th><td>Your team</td><td>Easier to manage &amp; secure; custom business logic; fits enterprise needs</td><td>You own building and maintaining it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="takeaway"><strong>One server per tool, or one for many?</strong> Either works. <strong>Aggregators</strong> like Zapier, Pipedream, and Make expose thousands of tools through a single MCP server — and you can build an internal aggregator for company APIs.</p>
+  </section>
+
+  <section id="s20-glossary" data-search>
+    <h2><span class="number">20</span>Quick reference glossary</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="MCP quick reference glossary">
+      <table>
+        <thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Tool</th><td>Executable function on an MCP server; JSON in, JSON out</td></tr>
+          <tr><th scope="row"><code>tools/list</code></th><td>Discovery request: “what tools do you have?” Returns tools with input schemas</td></tr>
+          <tr><th scope="row"><code>tools/call</code></th><td>Invokes one tool with arguments</td></tr>
+          <tr><th scope="row">Intent</th><td>The LLM's decision about which tool to call with which arguments; the host executes it</td></tr>
+          <tr><th scope="row">Host</th><td>Your LLM app; owns the client, orchestrates LLM and MCP calls</td></tr>
+          <tr><th scope="row">MCP Client</th><td>Connection from the host to one MCP server</td></tr>
+          <tr><th scope="row">MCP Server</th><td>Wraps a tool or API, holds its credentials, serves context</td></tr>
+          <tr><th scope="row">Aggregator</th><td>One MCP server exposing many tools (Zapier, Pipedream, Make, or your own)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="takeaway"><strong>Beyond the basics (MCP spec):</strong> messages use <strong>JSON-RPC 2.0</strong>, common transports are <strong><code>stdio</code></strong> (local) and <strong>Streamable HTTP</strong> (remote), and servers can expose <strong>resources</strong> and <strong>prompts</strong> alongside tools.</p>
+  </section>
+
+  <section id="mentors-note" data-search>
+    <div class="mentor-box">
+      <div class="eyebrow">★ Mentor's Note · Senior Engineer Perspective</div>
+      <h2>Design concerns to add after every major chapter</h2>
+      <p>Going forward, after each major chapter we'll include a <strong>“Senior Engineer Perspective”</strong> section covering production concerns — for MCP, that includes:</p>
+      <ul>
+        <li>How to design <strong>stateless MCP servers</strong> for horizontal scaling.</li>
+        <li><strong>Connection pooling</strong> and resource management.</li>
+        <li><strong>Security boundaries</strong> and least-privilege access.</li>
+        <li><strong>Observability</strong> (logging, metrics, tracing).</li>
+        <li><strong>Failure handling</strong> and retries.</li>
+        <li><strong>When not to use MCP.</strong></li>
+      </ul>
+      <p style="margin-bottom:0">Those concerns separate someone who has merely learned MCP from someone who can design and build enterprise-grade AI systems.</p>
+    </div>
+  </section>
+
+  <footer class="footer">AI Engineering Handbook · Chapter 1: Model Context Protocol (MCP) - Part 1 · Version 1.0 (integrated with MCP Explained PDF notes) · Linked from <a href="index.html#m4-what-is-mcp">Oracle Agentic AI Foundations Class Notes</a>.</footer>
+</main>
+</div>
+
+<script>
+(()=>{'use strict';
+const sections=[...document.querySelectorAll('[data-search]')];
+const search=document.getElementById('search');
+const status=document.getElementById('search-status');
+const navLinks=[...document.querySelectorAll('aside nav a[href^="#"]')];
+const aside=document.querySelector('aside');
+const tracked=navLinks.map(link=>({link,el:document.getElementById(link.getAttribute('href').slice(1))})).filter(i=>i.el);
+let activeLink=null,clickLockUntil=0,rafPending=false;
+
+function setActive(link,scrollSidebar=true){
+  if(!link||link===activeLink)return;
+  navLinks.forEach(a=>a.removeAttribute('aria-current'));
+  link.setAttribute('aria-current','location');
+  activeLink=link;
+  if(scrollSidebar&&aside&&window.innerWidth>760){
+    const ar=aside.getBoundingClientRect(),lr=link.getBoundingClientRect();
+    if(lr.top<ar.top+24||lr.bottom>ar.bottom-24){
+      aside.scrollTo({top:aside.scrollTop+(lr.top-ar.top)-ar.height/2+lr.height/2,behavior:'smooth'});
+    }
+  }
+}
+function updateScrollSpy(){
+  rafPending=false;
+  if(Date.now()<clickLockUntil||!tracked.length)return;
+  const threshold=130;
+  let current=null;
+  const atBottom=(window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-24;
+  if(atBottom){
+    for(let i=tracked.length-1;i>=0;i--){if(!tracked[i].el.hidden){current=tracked[i].link;break;}}
+  }
+  if(!current){
+    for(const item of tracked){
+      if(item.el.hidden)continue;
+      if(item.el.getBoundingClientRect().top<=threshold)current=item.link;
+    }
+  }
+  if(!current){const first=tracked.find(i=>!i.el.hidden);if(first)current=first.link;}
+  if(current)setActive(current,true);
+}
+function scheduleSpy(){if(!rafPending){rafPending=true;requestAnimationFrame(updateScrollSpy);}}
+function filter(){
+  const q=search.value.trim().toLowerCase();
+  let count=0;
+  sections.forEach(s=>{
+    const match=!q||s.textContent.toLowerCase().includes(q);
+    s.hidden=!match;
+    if(match)count++;
+  });
+  status.textContent=q?(count?`${count} matching section${count===1?'':'s'}`:'No matching notes. Try another term.'):'';
+  scheduleSpy();
+}
+search.addEventListener('input',filter);
+navLinks.forEach(link=>link.addEventListener('click',()=>{
+  search.value='';filter();clickLockUntil=Date.now()+650;setActive(link,false);
+}));
+const steps=[...document.querySelectorAll('#s12-e2e .step-card')];
+document.getElementById('e2e-expand')?.addEventListener('click',()=>{steps.forEach(d=>d.open=true);scheduleSpy();});
+document.getElementById('e2e-collapse')?.addEventListener('click',()=>{steps.forEach(d=>d.open=false);scheduleSpy();});
+window.addEventListener('scroll',scheduleSpy,{passive:true});
+window.addEventListener('resize',scheduleSpy,{passive:true});
+document.getElementById('print').addEventListener('click',()=>window.print());
+updateScrollSpy();
+})();
+</script>
+</body>
+</html>

@@ -24,7 +24,7 @@ pre{max-width:100%;overflow-x:auto;background:#1f2b31;color:#eef3ee;border-radiu
 <body>
 <a class="skip" href="#main">Skip to notes</a>
 <div class="layout">
-<aside aria-label="Course navigation"><div class="brand"><span>ORACLE</span> / CLASS NOTES</div><div class="module-index"><details class="index-group"><summary>Course Introduction</summary><nav aria-label="Course introduction topics"><a href="#agentic-ai">What is agentic AI?</a><a href="#modules">Course modules</a></nav></details><details class="index-group" id="module-1-index"><summary>Module 1 · Introduction to AI Agents</summary><details class="lecture-index"><summary>What is an AI Agent?</summary><nav aria-label="What is an AI Agent? topics"><a href="#ai-agent">Definition & components</a><a href="#llm-vs-agent">LLM vs. AI agent</a><a href="#execution-loop">Execution loop</a><a href="#flight-example">Flight search example</a></nav></details><details class="lecture-index"><summary>AI Agent Core Components</summary><nav aria-label="AI Agent Core Components topics"><a href="#core-components">Three core components</a><a href="#llm-engine">LLM: reasoning engine</a><a href="#tools-calling">Tools & function calling</a><a href="#orchestration">Loop: orchestration</a></nav></details><details class="lecture-index"><summary>Reasoning Patterns</summary><nav aria-label="Reasoning Patterns topics"><a href="#reasoning-patterns">Three reasoning patterns</a><a href="#chain-of-thought">Chain of Thought</a><a href="#react-pattern">ReAct</a><a href="#tree-of-thought">Tree of Thought</a></nav></details><details class="lecture-index"><summary>Building Your First AI Agent</summary><nav aria-label="Building Your First AI Agent topics"><a href="#agent-frameworks">Agent frameworks</a><a href="#first-agent-build">Four build steps</a><a href="#tool-anatomy">Anatomy of a tool</a><a href="#agent-assembly">Create & invoke</a><a href="#math-agent-examples">Execution examples</a></nav></details><details class="lecture-index"><summary>Safety and Guardrails</summary><nav aria-label="Safety and Guardrails topics"><a href="#agent-threats">Five agent threats</a><a href="#defense-in-depth">Defense in depth</a><a href="#risk-routing">Risk-based routing</a><a href="#security-incidents">Lecture attack examples</a></nav></details><details class="lecture-index" open><summary>Module 1 Summary</summary><nav aria-label="Module 1 summary topics"><a href="#module-1-summary">Key takeaways</a><a href="#framework-takeaway">Framework doubt · summary</a></nav></details><details class="lecture-index"><summary>Hands-on Practice Guide</summary><nav aria-label="Hands-on practice guide topics"><a href="#hands-on-guide">Start-to-end guide</a><a href="#practice-setup">Setup & API key</a><a href="#practice-code">Complete agent code</a><a href="#python-collections">★ Python collections cheat sheet</a><a href="#invoke-explained">★ invoke & messages explained</a><a href="#message-dictionary-types">★ Message dictionary types</a><a href="#practice-run">Run & inspect tool calls</a><a href="#practice-troubleshooting">Troubleshooting</a></nav></details></details><details class="index-group" id="module-2-index" open><summary>Module 2 · LangChain for AI Agents</summary><nav aria-label="Module 2 topics"><a href="#module-2">Course scope</a></nav><details class="lecture-index" open><summary>Introduction to LangChain</summary><nav aria-label="Introduction to LangChain topics"><a href="#langchain-intro">What is LangChain?</a><a href="#langchain-ecosystem">Ecosystem</a><a href="#langchain-models-prompts">Models & prompt templates</a><a href="#langchain-chains">Chains: connecting the pieces</a><a href="#chains-analogy">Chains explained simply</a></nav></details><details class="lecture-index" open><summary>Code Walkthrough: Building Blocks</summary><nav aria-label="LangChain building blocks code walkthrough topics"><a href="#building-blocks-walkthrough">Setup & walkthrough</a><a href="#walkthrough-memory">Memory & history</a><a href="#building-blocks-source">Expandable companion code</a></nav></details></details><details class="index-group" id="module-3-index" open><summary>Module 3 · LangChain Agent Under the Hood</summary><details class="lecture-index" open><summary>Overview &amp; Animation</summary><nav aria-label="Module 3 overview topics"><a href="#m3-overview">Behind agent.invoke()</a><a href="#m3-recap">What LangChain hides</a></nav></details><details class="lecture-index" open><summary>Part 1 · First Tool Call (Steps 1–6)</summary><nav aria-label="Module 3 part 1 steps"><a href="#m3-step-1">1. User runs Python code</a><a href="#m3-step-2">2. LangChain calls Model API</a><a href="#m3-step-3">3. Tool Call #1 (multiply)</a><a href="#m3-step-4">4. Parse &amp; registry lookup</a><a href="#m3-step-5">5. Execute multiply()</a><a href="#m3-step-6">6. Return Tool #1 result</a></nav></details><details class="lecture-index"><summary>Part 2 · Chained Call &amp; Exit (Steps 7–9)</summary><nav aria-label="Module 3 part 2 steps"><a href="#m3-step-7">7. Tool Call #2 (divide)</a><a href="#m3-step-8">8. Execute divide()</a><a href="#m3-step-9">9. Return result &amp; exit loop</a></nav></details></details><details class="index-group" id="module-4-index" open><summary>Module 4 · Introduction to MCP</summary><nav aria-label="Module 4 MCP topics"><a href="#m4-what-is-mcp">What is MCP &amp; M × N</a><a href="#m4-roadmap">4-lesson roadmap</a><a href="#m4-agents-comparison">Direct @tool vs. MCP</a></nav></details></div><p class="side-note">Select a module or lesson to expand or collapse its index.</p></aside>
+<aside aria-label="Course navigation"><div class="brand"><span>ORACLE</span> / CLASS NOTES</div><div class="module-index"><details class="index-group"><summary>Course Introduction</summary><nav aria-label="Course introduction topics"><a href="#agentic-ai">What is agentic AI?</a><a href="#modules">Course modules</a></nav></details><details class="index-group" id="module-1-index"><summary>Module 1 · Introduction to AI Agents</summary><details class="lecture-index"><summary>What is an AI Agent?</summary><nav aria-label="What is an AI Agent? topics"><a href="#ai-agent">Definition & components</a><a href="#llm-vs-agent">LLM vs. AI agent</a><a href="#execution-loop">Execution loop</a><a href="#flight-example">Flight search example</a></nav></details><details class="lecture-index"><summary>AI Agent Core Components</summary><nav aria-label="AI Agent Core Components topics"><a href="#core-components">Three core components</a><a href="#llm-engine">LLM: reasoning engine</a><a href="#tools-calling">Tools & function calling</a><a href="#orchestration">Loop: orchestration</a></nav></details><details class="lecture-index"><summary>Reasoning Patterns</summary><nav aria-label="Reasoning Patterns topics"><a href="#reasoning-patterns">Three reasoning patterns</a><a href="#chain-of-thought">Chain of Thought</a><a href="#react-pattern">ReAct</a><a href="#tree-of-thought">Tree of Thought</a></nav></details><details class="lecture-index"><summary>Building Your First AI Agent</summary><nav aria-label="Building Your First AI Agent topics"><a href="#agent-frameworks">Agent frameworks</a><a href="#first-agent-build">Four build steps</a><a href="#tool-anatomy">Anatomy of a tool</a><a href="#agent-assembly">Create & invoke</a><a href="#math-agent-examples">Execution examples</a></nav></details><details class="lecture-index"><summary>Safety and Guardrails</summary><nav aria-label="Safety and Guardrails topics"><a href="#agent-threats">Five agent threats</a><a href="#defense-in-depth">Defense in depth</a><a href="#risk-routing">Risk-based routing</a><a href="#security-incidents">Lecture attack examples</a></nav></details><details class="lecture-index" open><summary>Module 1 Summary</summary><nav aria-label="Module 1 summary topics"><a href="#module-1-summary">Key takeaways</a><a href="#framework-takeaway">Framework doubt · summary</a></nav></details><details class="lecture-index"><summary>Hands-on Practice Guide</summary><nav aria-label="Hands-on practice guide topics"><a href="#hands-on-guide">Start-to-end guide</a><a href="#practice-setup">Setup & API key</a><a href="#practice-code">Complete agent code</a><a href="#python-collections">★ Python collections cheat sheet</a><a href="#invoke-explained">★ invoke & messages explained</a><a href="#message-dictionary-types">★ Message dictionary types</a><a href="#practice-run">Run & inspect tool calls</a><a href="#practice-troubleshooting">Troubleshooting</a></nav></details></details><details class="index-group" id="module-2-index" open><summary>Module 2 · LangChain for AI Agents</summary><nav aria-label="Module 2 topics"><a href="#module-2">Course scope</a></nav><details class="lecture-index" open><summary>Introduction to LangChain</summary><nav aria-label="Introduction to LangChain topics"><a href="#langchain-intro">What is LangChain?</a><a href="#langchain-ecosystem">Ecosystem</a><a href="#langchain-models-prompts">Models & prompt templates</a><a href="#langchain-chains">Chains: connecting the pieces</a><a href="#chains-analogy">Chains explained simply</a></nav></details><details class="lecture-index" open><summary>Code Walkthrough: Building Blocks</summary><nav aria-label="LangChain building blocks code walkthrough topics"><a href="#building-blocks-walkthrough">Setup & walkthrough</a><a href="#walkthrough-memory">Memory & history</a><a href="#building-blocks-source">Expandable companion code</a></nav></details></details><details class="index-group" id="module-3-index" open><summary>Module 3 · LangChain Agent Under the Hood</summary><details class="lecture-index" open><summary>Overview &amp; Animation</summary><nav aria-label="Module 3 overview topics"><a href="#m3-overview">Behind agent.invoke()</a><a href="#m3-recap">What LangChain hides</a></nav></details><details class="lecture-index" open><summary>Part 1 · First Tool Call (Steps 1–6)</summary><nav aria-label="Module 3 part 1 steps"><a href="#m3-step-1">1. User runs Python code</a><a href="#m3-step-2">2. LangChain calls Model API</a><a href="#m3-step-3">3. Tool Call #1 (multiply)</a><a href="#m3-step-4">4. Parse &amp; registry lookup</a><a href="#m3-step-5">5. Execute multiply()</a><a href="#m3-step-6">6. Return Tool #1 result</a></nav></details><details class="lecture-index"><summary>Part 2 · Chained Call &amp; Exit (Steps 7–9)</summary><nav aria-label="Module 3 part 2 steps"><a href="#m3-step-7">7. Tool Call #2 (divide)</a><a href="#m3-step-8">8. Execute divide()</a><a href="#m3-step-9">9. Return result &amp; exit loop</a></nav></details></details><details class="index-group" id="module-4-index" open><summary>Module 4 · Introduction to MCP</summary><nav aria-label="Module 4 MCP topics"><a href="#m4-what-is-mcp">What is MCP &amp; M × N</a><a href="mcp.html">★ AI Handbook: MCP (Part 1) ↗</a><a href="#m4-architecture">MCP architecture</a><a href="#m4-roadmap">4-lesson roadmap</a><a href="#m4-agents-comparison">Direct @tool vs. MCP</a></nav></details></div><p class="side-note">Select a module or lesson to expand or collapse its index.</p></aside>
 <main id="main">
 <div class="topbar"><span>ORACLE AGENTIC AI FOUNDATIONS</span><button id="print" type="button">Print / Save PDF</button></div>
 <header><div class="eyebrow">Oracle Agentic AI Foundations</div><h1>Agentic AI — Class Notes</h1><p class="subtitle">Lecture 01 · Course Introduction</p></header>
@@ -1226,7 +1226,7 @@ id        = "call_001"</code></pre>
   <span class="chapter-head">
     <span class="eyebrow">Module 4 · Model Context Protocol</span>
     <span class="chapter-title">Introduction to MCP</span>
-    <span class="chapter-meta">Overview · M × N problem · Before vs. after MCP · When to use it</span>
+    <span class="chapter-meta">Overview · M × N problem · MCP architecture · Before vs. after MCP · When to use it</span>
   </span>
   <span class="toggle-icon" aria-hidden="true"></span>
 </summary>
@@ -1235,9 +1235,20 @@ id        = "call_001"</code></pre>
   <section id="m4-what-is-mcp" data-search>
     <h3 class="note-title">What is MCP?</h3>
     <div class="definition">
-      <p><strong>MCP (Model Context Protocol)</strong> is an open standard introduced by <strong>Anthropic in November 2024</strong> that standardizes how AI models connect to external tools and data sources.</p>
+      <p><strong>MCP (Model Context Protocol)</strong> is an open standard that provides a universal interface for AI applications to connect with external tools, data sources, and systems — securely and consistently.</p>
     </div>
-    <p style="margin-top:16px"><strong>USB-C analogy:</strong> instead of inventing a custom cable for every AI app and every external service, both sides speak one shared protocol — similar to a standard plugin or RPC contract where a server advertises its capabilities and schemas and any compliant client can discover and invoke them.</p>
+    <p style="margin-top:16px"><strong>USB-C analogy:</strong> think of MCP as USB-C for AI — any MCP-compatible client can talk to any MCP-compatible server, regardless of who built them.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="MCP quick facts from the lecture slide">
+      <table>
+        <thead><tr><th scope="col">Launched</th><th scope="col">Supported ecosystem</th><th scope="col">Foundation</th><th scope="col">Governed by</th></tr></thead>
+        <tbody><tr><td>November 2024 by Anthropic</td><td>OpenAI, Oracle, Microsoft, AWS</td><td>JSON-RPC 2.0 · Open source</td><td>Agentic AI Foundation (Linux Foundation)</td></tr></tbody>
+      </table>
+    </div>
+    <div class="takeaway" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:16px 0">
+      <span><strong>AI Engineering Handbook · Chapter 1:</strong> Deep-dive foundation notes on MCP (15 sections, scaling, client vs. server, end-to-end ₹1 lakh sales flow &amp; Mentor's Note).</span>
+      <a href="mcp.html" style="font-weight:650;white-space:nowrap;padding:6px 12px;background:white;border:1px solid #b4c8b5;border-radius:5px;text-decoration:none">Open mcp.html →</a>
+    </div>
+    <figure class="lecture-image"><a href="assets/m4-what-is-mcp.png" target="_blank" rel="noopener" aria-label="Open What is MCP slide at full size"><img src="assets/m4-what-is-mcp.png" alt="What is MCP slide summarizing launch date (November 2024 by Anthropic), ecosystem support (OpenAI, Oracle, Microsoft, AWS), JSON-RPC 2.0 open source foundation, Agentic AI Foundation governance, and the USB-C analogy." loading="lazy"></a><figcaption>Slide · What is MCP? · Click to open full size.</figcaption></figure>
     <h4>Why it exists — the M × N problem</h4>
     <ul>
       <li><strong>Without MCP:</strong> <em>M</em> AI apps × <em>N</em> services = <strong>M × N</strong> custom integrations to build and maintain (e.g., 3 apps × 5 services = 15 connectors).</li>
@@ -1305,6 +1316,80 @@ id        = "call_001"</code></pre>
       </svg>
       <figcaption class="caption">Instead of writing custom glue for every pair, clients and servers only need to speak MCP once.</figcaption>
     </figure>
+    <figure class="lecture-image"><a href="assets/m4-problem-mcp-solves.png" target="_blank" rel="noopener" aria-label="Open The Problem MCP Solves slide at full size"><img src="assets/m4-problem-mcp-solves.png" alt="The Problem MCP Solves slide comparing the before MCP N times M problem (12 custom integrations across Claude, ChatGPT, Gemini and GitHub, Slack, Drive, Database) with the after MCP N plus M solution (7 total integrations)." loading="lazy"></a><figcaption>Slide · The Problem MCP Solves (N × M vs. N + M) · Click to open full size.</figcaption></figure>
+  </section>
+
+  <section id="m4-architecture" data-search>
+    <h3 class="note-title">MCP architecture: Host, Client, and Server</h3>
+    <p>MCP builds on three key participants. The client and server are <strong>decoupled</strong> — the server does not care which AI application is calling it. As long as both sides follow the protocol, any client can connect to any server.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Three MCP architecture participants">
+      <table>
+        <thead><tr><th scope="col">Participant</th><th scope="col">Role &amp; key details</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Host</th><td>The AI application the user interacts with (e.g., Claude Desktop, Cursor IDE, VS Code, or any MCP-enabled AI app). Inside the host live two parts: (1) the <strong>LLM</strong> that runs ReAct reasoning, and (2) one or more <strong>MCP clients</strong>. The host also manages <strong>context aggregation across clients</strong>.</td></tr>
+          <tr><th scope="row">Client</th><td>Maintains a dedicated <strong>1-to-1 connection</strong> with exactly <strong>one MCP server</strong> (one host can create multiple clients). <em>Preview:</em> specialized clients such as LangChain's multi-server MCP client can load tools, prompts, and resources from multiple servers into one client — covered later in this module.</td></tr>
+          <tr><th scope="row">Server</th><td>A program that provides context: <strong>tools</strong> to execute, <strong>data</strong> to read (resources), or <strong>prompt templates</strong>. Connects to external systems (GitHub, Slack, databases) or the local file system, and can run <strong>locally or remotely</strong>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="flow-anim-wrap" aria-label="MCP architecture diagram showing an MCP Host containing an LLM and three MCP clients connected one-to-one over JSON-RPC 2.0 to three MCP servers">
+      <div class="flow-anim-head">
+        <h4>MCP architecture: 1-to-1 client–server connections</h4>
+        <span class="flow-badge">JSON-RPC 2.0 · stdio (local) or Streamable HTTP (remote)</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 820 265" role="img" aria-label="MCP Host box on the left contains LLM and MCP Clients 1, 2, and 3, each connected via dashed JSON-RPC 2.0 line to MCP Server File System, GitHub API, and Slack on the right">
+        <rect x="20" y="16" width="320" height="232" rx="8" fill="#f1f5ee" stroke="#b4c8b5" stroke-width="1.5"/>
+        <text x="180" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#285d47">MCP HOST</text>
+        <text x="180" y="56" text-anchor="middle" font-size="10.5" fill="#626b65">Claude Desktop · Cursor · VS Code · AI App</text>
+
+        <rect x="46" y="72" width="268" height="36" rx="6" fill="#fbf2ed" stroke="#e2c2b0"/>
+        <text x="180" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#8b3d1e">LLM (AI Model · ReAct reasoning)</text>
+
+        <rect x="46" y="122" width="268" height="32" rx="5" fill="#28352f"/>
+        <text x="180" y="142" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">MCP Client 1 (1:1)</text>
+        <rect x="46" y="164" width="268" height="32" rx="5" fill="#28352f"/>
+        <text x="180" y="184" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">MCP Client 2 (1:1)</text>
+        <rect x="46" y="206" width="268" height="32" rx="5" fill="#28352f"/>
+        <text x="180" y="226" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">MCP Client 3 (1:1)</text>
+
+        <rect x="520" y="106" width="276" height="44" rx="7" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="658" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#285d47">MCP Server · File System</text>
+        <text x="658" y="141" text-anchor="middle" font-size="10" fill="#626b65">Local · stdio transport</text>
+
+        <rect x="520" y="158" width="276" height="44" rx="7" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="658" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#285d47">MCP Server · GitHub API</text>
+        <text x="658" y="193" text-anchor="middle" font-size="10" fill="#626b65">Remote · Streamable HTTP</text>
+
+        <rect x="520" y="210" width="276" height="44" rx="7" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="658" y="229" text-anchor="middle" font-size="12" font-weight="700" fill="#285d47">MCP Server · Slack</text>
+        <text x="658" y="245" text-anchor="middle" font-size="10" fill="#626b65">Remote · Streamable HTTP</text>
+
+        <line class="flow-line" x1="314" y1="138" x2="520" y2="128" stroke="#285d47" stroke-width="2"/>
+        <line class="flow-line delay-2" x1="314" y1="180" x2="520" y2="180" stroke="#285d47" stroke-width="2"/>
+        <line class="flow-line delay-4" x1="314" y1="222" x2="520" y2="232" stroke="#285d47" stroke-width="2"/>
+
+        <text x="417" y="114" text-anchor="middle" font-size="10" font-weight="600" fill="#285d47">JSON-RPC 2.0</text>
+        <text x="417" y="172" text-anchor="middle" font-size="10" font-weight="600" fill="#285d47">JSON-RPC 2.0</text>
+        <text x="417" y="218" text-anchor="middle" font-size="10" font-weight="600" fill="#285d47">JSON-RPC 2.0</text>
+
+        <text x="658" y="92" text-anchor="middle" font-size="10.5" fill="#626b65">Expose: Tools · Resources (data) · Prompts</text>
+      </svg>
+      <figcaption class="caption">The host aggregates context across clients, while each client speaks JSON-RPC 2.0 to one dedicated server.</figcaption>
+    </figure>
+
+    <h4>Communication protocol &amp; transports</h4>
+    <p>All MCP messages use <strong>JSON-RPC 2.0</strong> over one of two transports depending on where the server runs:</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="MCP transport options">
+      <table>
+        <thead><tr><th scope="col">Transport</th><th scope="col">Where the server runs</th><th scope="col">Typical examples</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>stdio</code> (standard input/output)</th><td><strong>Local</strong> servers running as a subprocess on the same machine</td><td>Local file system, local SQLite DB, local math MCP server</td></tr>
+          <tr><th scope="row">Streamable HTTP</th><td><strong>Remote</strong> servers hosted over the network</td><td>GitHub API, Slack, cloud databases, SaaS vendor MCP servers</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="lecture-image"><a href="assets/m4-mcp-architecture.png" target="_blank" rel="noopener" aria-label="Open MCP Architecture slide at full size"><img src="assets/m4-mcp-architecture.png" alt="MCP Architecture slide illustrating MCP Host (LLM and Clients 1, 2, 3) connected 1-to-1 to File System, GitHub API, and Slack MCP Servers with JSON-RPC 2.0 key points." loading="lazy"></a><figcaption>Slide · MCP Architecture · Click to open full size.</figcaption></figure>
   </section>
 
   <section id="m4-roadmap" data-search>
@@ -1337,7 +1422,7 @@ id        = "call_001"</code></pre>
 </div>
 </details>
 
-<footer class="footer">Source: supplied Oracle Agentic AI Foundations lecture transcripts and slides — Course Introduction; What is an AI Agent?; AI Agent Core Components; Reasoning Patterns; Building Your First AI Agent; Safety and Guardrails; Module 1 Summary. Framework takeaway summarized from our discussion. Module 2: Introduction to LangChain transcript and slides; chains analogy added for clarification. Technical references linked beside the chain notes. Code Walkthrough: LangChain Building Blocks — supplied transcript and companion Python source. Module 3: LangChain Agent Under the Hood (Parts 1 &amp; 2) — supplied transcript and 10 lecture slides. Module 4: Introduction to MCP — overview transcript and key concepts from our discussion.</footer>
+<footer class="footer">Source: supplied Oracle Agentic AI Foundations lecture transcripts and slides — Course Introduction; What is an AI Agent?; AI Agent Core Components; Reasoning Patterns; Building Your First AI Agent; Safety and Guardrails; Module 1 Summary. Framework takeaway summarized from our discussion. Module 2: Introduction to LangChain transcript and slides; chains analogy added for clarification. Technical references linked beside the chain notes. Code Walkthrough: LangChain Building Blocks — supplied transcript and companion Python source. Module 3: LangChain Agent Under the Hood (Parts 1 &amp; 2) — supplied transcript and 10 lecture slides. Module 4: Introduction to MCP — overview and architecture transcripts, 3 lecture slides, and key concepts from our discussion.</footer>
 </main></div>
 <script>
 (()=>{'use strict';
