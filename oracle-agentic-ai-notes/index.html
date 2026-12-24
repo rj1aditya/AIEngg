@@ -24,7 +24,7 @@ pre{max-width:100%;overflow-x:auto;background:#1f2b31;color:#eef3ee;border-radiu
 <body>
 <a class="skip" href="#main">Skip to notes</a>
 <div class="layout">
-<aside aria-label="Course navigation"><div class="brand"><span>ORACLE</span> / CLASS NOTES</div><div class="module-index"><details class="index-group"><summary>Course Introduction</summary><nav aria-label="Course introduction topics"><a href="#agentic-ai">What is agentic AI?</a><a href="#modules">Course modules</a></nav></details><details class="index-group" id="module-1-index"><summary>Module 1 · Introduction to AI Agents</summary><details class="lecture-index"><summary>What is an AI Agent?</summary><nav aria-label="What is an AI Agent? topics"><a href="#ai-agent">Definition & components</a><a href="#llm-vs-agent">LLM vs. AI agent</a><a href="#execution-loop">Execution loop</a><a href="#flight-example">Flight search example</a></nav></details><details class="lecture-index"><summary>AI Agent Core Components</summary><nav aria-label="AI Agent Core Components topics"><a href="#core-components">Three core components</a><a href="#llm-engine">LLM: reasoning engine</a><a href="#tools-calling">Tools & function calling</a><a href="#orchestration">Loop: orchestration</a></nav></details><details class="lecture-index"><summary>Reasoning Patterns</summary><nav aria-label="Reasoning Patterns topics"><a href="#reasoning-patterns">Three reasoning patterns</a><a href="#chain-of-thought">Chain of Thought</a><a href="#react-pattern">ReAct</a><a href="#tree-of-thought">Tree of Thought</a></nav></details><details class="lecture-index"><summary>Building Your First AI Agent</summary><nav aria-label="Building Your First AI Agent topics"><a href="#agent-frameworks">Agent frameworks</a><a href="#first-agent-build">Four build steps</a><a href="#tool-anatomy">Anatomy of a tool</a><a href="#agent-assembly">Create & invoke</a><a href="#math-agent-examples">Execution examples</a></nav></details><details class="lecture-index"><summary>Safety and Guardrails</summary><nav aria-label="Safety and Guardrails topics"><a href="#agent-threats">Five agent threats</a><a href="#defense-in-depth">Defense in depth</a><a href="#risk-routing">Risk-based routing</a><a href="#security-incidents">Lecture attack examples</a></nav></details><details class="lecture-index" open><summary>Module 1 Summary</summary><nav aria-label="Module 1 summary topics"><a href="#module-1-summary">Key takeaways</a><a href="#framework-takeaway">Framework doubt · summary</a></nav></details><details class="lecture-index"><summary>Hands-on Practice Guide</summary><nav aria-label="Hands-on practice guide topics"><a href="#hands-on-guide">Start-to-end guide</a><a href="#practice-setup">Setup & API key</a><a href="#practice-code">Complete agent code</a><a href="#python-collections">★ Python collections cheat sheet</a><a href="#invoke-explained">★ invoke & messages explained</a><a href="#message-dictionary-types">★ Message dictionary types</a><a href="#practice-run">Run & inspect tool calls</a><a href="#practice-troubleshooting">Troubleshooting</a></nav></details></details><details class="index-group" id="module-2-index" open><summary>Module 2 · LangChain for AI Agents</summary><nav aria-label="Module 2 topics"><a href="#module-2">Course scope</a></nav><details class="lecture-index" open><summary>Introduction to LangChain</summary><nav aria-label="Introduction to LangChain topics"><a href="#langchain-intro">What is LangChain?</a><a href="#langchain-ecosystem">Ecosystem</a><a href="#langchain-models-prompts">Models & prompt templates</a><a href="#langchain-chains">Chains: connecting the pieces</a><a href="#chains-analogy">Chains explained simply</a></nav></details><details class="lecture-index" open><summary>Code Walkthrough: Building Blocks</summary><nav aria-label="LangChain building blocks code walkthrough topics"><a href="#building-blocks-walkthrough">Setup & walkthrough</a><a href="#walkthrough-memory">Memory & history</a><a href="#building-blocks-source">Expandable companion code</a></nav></details></details><details class="index-group" id="module-3-index" open><summary>Module 3 · LangChain Agent Under the Hood</summary><details class="lecture-index" open><summary>Overview &amp; Animation</summary><nav aria-label="Module 3 overview topics"><a href="#m3-overview">Behind agent.invoke()</a><a href="#m3-recap">What LangChain hides</a></nav></details><details class="lecture-index" open><summary>Part 1 · First Tool Call (Steps 1–6)</summary><nav aria-label="Module 3 part 1 steps"><a href="#m3-step-1">1. User runs Python code</a><a href="#m3-step-2">2. LangChain calls Model API</a><a href="#m3-step-3">3. Tool Call #1 (multiply)</a><a href="#m3-step-4">4. Parse &amp; registry lookup</a><a href="#m3-step-5">5. Execute multiply()</a><a href="#m3-step-6">6. Return Tool #1 result</a></nav></details><details class="lecture-index"><summary>Part 2 · Chained Call &amp; Exit (Steps 7–9)</summary><nav aria-label="Module 3 part 2 steps"><a href="#m3-step-7">7. Tool Call #2 (divide)</a><a href="#m3-step-8">8. Execute divide()</a><a href="#m3-step-9">9. Return result &amp; exit loop</a></nav></details></details><details class="index-group" id="module-4-index" open><summary>Module 4 · Introduction to MCP</summary><nav aria-label="Module 4 MCP topics"><a href="#m4-handbook">AI Handbook: MCP (Part 1)</a><a href="mcp.html">Open mcp.html ↗</a></nav></details></div><p class="side-note">Select a module or lesson to expand or collapse its index.</p></aside>
+<aside aria-label="Course navigation"><div class="brand"><span>ORACLE</span> / CLASS NOTES</div><div class="module-index"><details class="index-group"><summary>Course Introduction</summary><nav aria-label="Course introduction topics"><a href="#agentic-ai">What is agentic AI?</a><a href="#modules">Course modules</a></nav></details><details class="index-group" id="module-1-index"><summary>Module 1 · Introduction to AI Agents</summary><details class="lecture-index"><summary>What is an AI Agent?</summary><nav aria-label="What is an AI Agent? topics"><a href="#ai-agent">Definition & components</a><a href="#llm-vs-agent">LLM vs. AI agent</a><a href="#execution-loop">Execution loop</a><a href="#flight-example">Flight search example</a></nav></details><details class="lecture-index"><summary>AI Agent Core Components</summary><nav aria-label="AI Agent Core Components topics"><a href="#core-components">Three core components</a><a href="#llm-engine">LLM: reasoning engine</a><a href="#tools-calling">Tools & function calling</a><a href="#orchestration">Loop: orchestration</a></nav></details><details class="lecture-index"><summary>Reasoning Patterns</summary><nav aria-label="Reasoning Patterns topics"><a href="#reasoning-patterns">Three reasoning patterns</a><a href="#chain-of-thought">Chain of Thought</a><a href="#react-pattern">ReAct</a><a href="#tree-of-thought">Tree of Thought</a></nav></details><details class="lecture-index"><summary>Building Your First AI Agent</summary><nav aria-label="Building Your First AI Agent topics"><a href="#agent-frameworks">Agent frameworks</a><a href="#first-agent-build">Four build steps</a><a href="#tool-anatomy">Anatomy of a tool</a><a href="#agent-assembly">Create & invoke</a><a href="#math-agent-examples">Execution examples</a></nav></details><details class="lecture-index"><summary>Safety and Guardrails</summary><nav aria-label="Safety and Guardrails topics"><a href="#agent-threats">Five agent threats</a><a href="#defense-in-depth">Defense in depth</a><a href="#risk-routing">Risk-based routing</a><a href="#security-incidents">Lecture attack examples</a></nav></details><details class="lecture-index" open><summary>Module 1 Summary</summary><nav aria-label="Module 1 summary topics"><a href="#module-1-summary">Key takeaways</a><a href="#framework-takeaway">Framework doubt · summary</a></nav></details><details class="lecture-index"><summary>Hands-on Practice Guide</summary><nav aria-label="Hands-on practice guide topics"><a href="#hands-on-guide">Start-to-end guide</a><a href="#practice-setup">Setup & API key</a><a href="#practice-code">Complete agent code</a><a href="#python-collections">★ Python collections cheat sheet</a><a href="#invoke-explained">★ invoke & messages explained</a><a href="#message-dictionary-types">★ Message dictionary types</a><a href="#practice-run">Run & inspect tool calls</a><a href="#practice-troubleshooting">Troubleshooting</a></nav></details></details><details class="index-group" id="module-2-index" open><summary>Module 2 · LangChain for AI Agents</summary><nav aria-label="Module 2 topics"><a href="#module-2">Course scope</a></nav><details class="lecture-index" open><summary>Introduction to LangChain</summary><nav aria-label="Introduction to LangChain topics"><a href="#langchain-intro">What is LangChain?</a><a href="#langchain-ecosystem">Ecosystem</a><a href="#langchain-models-prompts">Models & prompt templates</a><a href="#langchain-chains">Chains: connecting the pieces</a><a href="#chains-analogy">Chains explained simply</a></nav></details><details class="lecture-index" open><summary>Code Walkthrough: Building Blocks</summary><nav aria-label="LangChain building blocks code walkthrough topics"><a href="#building-blocks-walkthrough">Setup & walkthrough</a><a href="#walkthrough-memory">Memory & history</a><a href="#building-blocks-source">Expandable companion code</a></nav></details></details><details class="index-group" id="module-3-index" open><summary>Module 3 · LangChain Agent Under the Hood</summary><details class="lecture-index" open><summary>Overview &amp; Animation</summary><nav aria-label="Module 3 overview topics"><a href="#m3-overview">Behind agent.invoke()</a><a href="#m3-recap">What LangChain hides</a></nav></details><details class="lecture-index" open><summary>Part 1 · First Tool Call (Steps 1–6)</summary><nav aria-label="Module 3 part 1 steps"><a href="#m3-step-1">1. User runs Python code</a><a href="#m3-step-2">2. LangChain calls Model API</a><a href="#m3-step-3">3. Tool Call #1 (multiply)</a><a href="#m3-step-4">4. Parse &amp; registry lookup</a><a href="#m3-step-5">5. Execute multiply()</a><a href="#m3-step-6">6. Return Tool #1 result</a></nav></details><details class="lecture-index"><summary>Part 2 · Chained Call &amp; Exit (Steps 7–9)</summary><nav aria-label="Module 3 part 2 steps"><a href="#m3-step-7">7. Tool Call #2 (divide)</a><a href="#m3-step-8">8. Execute divide()</a><a href="#m3-step-9">9. Return result &amp; exit loop</a></nav></details></details><details class="index-group" id="module-4-index" open><summary>Module 4 · Introduction to MCP</summary><nav aria-label="Module 4 MCP topics"><a href="#m4-handbook">AI Handbook: MCP (Part 1)</a><a href="mcp.html">Open mcp.html ↗</a></nav><details class="lecture-index"><summary>MCP Core Components</summary><nav aria-label="MCP Core Components topics"><a href="#m4-primitives">1. Core primitives</a><a href="#m4-lifecycle">2. Connection lifecycle</a><a href="#m4-jsonrpc">3. JSON-RPC 2.0</a><a href="#m4-tool-methods">4. tools/list &amp; tools/call</a><a href="#m4-transports">5. Transport mechanisms</a></nav></details><details class="lecture-index" open><summary>Add MCP Server to First Agent</summary><nav aria-label="Add MCP Server to First Agent topics"><a href="#m4-before-after">1. Two separate files</a><a href="#m4-server-code">2. mcp_math_server.py</a><a href="#m4-client-code">3. first_agent_with_mcp.py</a><a href="#m4-flow-shift">4. Responsibility shift</a><a href="#m4-when-mcp">5. When to use MCP</a></nav></details></details></div><p class="side-note">Select a module or lesson to expand or collapse its index.</p></aside>
 <main id="main">
 <div class="topbar"><span>ORACLE AGENTIC AI FOUNDATIONS</span><button id="print" type="button">Print / Save PDF</button></div>
 <header><div class="eyebrow">Oracle Agentic AI Foundations</div><h1>Agentic AI — Class Notes</h1><p class="subtitle">Lecture 01 · Course Introduction</p></header>
@@ -1226,7 +1226,7 @@ id        = "call_001"</code></pre>
   <span class="chapter-head">
     <span class="eyebrow">Module 4 · Model Context Protocol</span>
     <span class="chapter-title">Introduction to MCP</span>
-    <span class="chapter-meta">AI Engineering Handbook · Chapter 1: MCP (Part 1)</span>
+    <span class="chapter-meta">AI Engineering Handbook (Part 1) · MCP Core Components · Add MCP Server to Your First Agent</span>
   </span>
   <span class="toggle-icon" aria-hidden="true"></span>
 </summary>
@@ -1238,10 +1238,512 @@ id        = "call_001"</code></pre>
       <a href="mcp.html" style="font-weight:650;white-space:nowrap;padding:8px 14px;background:white;border:1px solid #b4c8b5;border-radius:5px;text-decoration:none">Open mcp.html →</a>
     </div>
   </section>
+
+  <div class="lecture-heading" id="m4-core-components" style="margin-top:28px">
+    <div class="eyebrow">Module 4 · Chapter 2</div>
+    <h2>MCP Core Components</h2>
+  </div>
+
+  <section id="m4-primitives" data-search>
+    <h3 class="note-title">1. Three core primitives: Tools, Resources &amp; Prompts</h3>
+    <div class="definition">
+      <p><strong>Memory hook:</strong> <strong>Tools</strong> = <em>do</em> something (most commonly used) · <strong>Resources</strong> = <em>read</em> something (no side effects) · <strong>Prompts</strong> = <em>structure</em> something (reusable UI/slash-command shortcuts).</p>
+    </div>
+
+    <figure class="flow-anim-wrap" aria-label="Block diagram of an MCP Server exposing three core primitives: Tools, Resources, and Prompts">
+      <div class="flow-anim-head">
+        <h4>Block diagram: MCP Server primitives</h4>
+        <span class="flow-badge">Tools are the primary primitive used in most MCP apps</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 820 225" role="img" aria-label="MCP Server box branching into Tools (Model-Controlled), Resources (Application-Controlled), and Prompts (User-Controlled)">
+        <rect x="270" y="10" width="280" height="44" rx="7" fill="#285d47"/>
+        <text x="410" y="31" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">MCP Server</text>
+        <text x="410" y="45" text-anchor="middle" font-size="10" fill="#dce8d9">Exposes capabilities via JSON-RPC 2.0</text>
+
+        <line x1="410" y1="54" x2="410" y2="76" stroke="#285d47" stroke-width="2"/>
+        <line x1="142" y1="76" x2="678" y2="76" stroke="#285d47" stroke-width="2"/>
+        <line x1="142" y1="76" x2="142" y2="96" stroke="#285d47" stroke-width="2"/>
+        <line x1="410" y1="76" x2="410" y2="96" stroke="#285d47" stroke-width="2"/>
+        <line x1="678" y1="76" x2="678" y2="96" stroke="#285d47" stroke-width="2"/>
+
+        <rect x="20" y="96" width="244" height="118" rx="8" fill="#eaf0e7" stroke="#285d47" stroke-width="1.5"/>
+        <rect x="20" y="96" width="244" height="32" rx="7" fill="#285d47"/>
+        <text x="142" y="117" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Tools ★</text>
+        <text x="142" y="148" text-anchor="middle" font-size="11.5" font-weight="700" fill="#285d47">Model-Controlled</text>
+        <text x="142" y="167" text-anchor="middle" font-size="11" fill="#28352f">Do something · like POST</text>
+        <text x="142" y="185" text-anchor="middle" font-size="10.5" fill="#626b65">Executes code &amp; side effects</text>
+        <text x="142" y="202" text-anchor="middle" font-size="10" fill="#626b65">create_issue(), run_test()</text>
+
+        <rect x="288" y="96" width="244" height="118" rx="8" fill="#f7f4ef" stroke="#9e8770" stroke-width="1.5"/>
+        <rect x="288" y="96" width="244" height="32" rx="7" fill="#8b735b"/>
+        <text x="410" y="117" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Resources</text>
+        <text x="410" y="148" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6e5742">Application-Controlled</text>
+        <text x="410" y="167" text-anchor="middle" font-size="11" fill="#28352f">Read something · like GET</text>
+        <text x="410" y="185" text-anchor="middle" font-size="10.5" fill="#626b65">Loads data · no side effects</text>
+        <text x="410" y="202" text-anchor="middle" font-size="10" fill="#626b65">file://project/readme.md</text>
+
+        <rect x="556" y="96" width="244" height="118" rx="8" fill="#fff8e6" stroke="#c9931e" stroke-width="1.5"/>
+        <rect x="556" y="96" width="244" height="32" rx="7" fill="#c9931e"/>
+        <text x="678" y="117" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Prompts</text>
+        <text x="678" y="148" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c5709">User-Controlled</text>
+        <text x="678" y="167" text-anchor="middle" font-size="11" fill="#28352f">Structure something · /shortcuts</text>
+        <text x="678" y="185" text-anchor="middle" font-size="10.5" fill="#626b65">Templates via UI slash commands</text>
+        <text x="678" y="202" text-anchor="middle" font-size="10" fill="#626b65">code_review_prompt</text>
+      </svg>
+      <figcaption class="caption">Every primitive has a distinct controller: the LLM calls Tools, the host app fetches Resources, and the user invokes Prompts.</figcaption>
+    </figure>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of MCP core primitives">
+      <table>
+        <thead><tr><th scope="col">Primitive</th><th scope="col">Controlled by</th><th scope="col">Mental model</th><th scope="col">Examples from slide</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Tools</th><td><strong>Model</strong> (LLM)</td><td><strong>Do something</strong> (like <code>POST</code>) — executes code and produces side effects. Most commonly used primitive.</td><td><code>create_issue()</code>, <code>send_message()</code>, <code>query_database()</code>, <code>run_test()</code></td></tr>
+          <tr><th scope="row">Resources</th><td><strong>Application</strong> (Host)</td><td><strong>Read something</strong> (like <code>GET</code>) — loads structured data into context without side effects.</td><td><code>file://project/readme.md</code>, <code>db://users/schema</code>, <code>api://config/settings</code></td></tr>
+          <tr><th scope="row">Prompts</th><td><strong>User</strong> (UI)</td><td><strong>Structure something</strong> — predefined templates triggered like slash commands (e.g., <code>/review</code>).</td><td><code>bug_report_template</code>, <code>code_review_prompt</code>, <code>summarize_doc_template</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="m4-lifecycle" data-search>
+    <h3 class="note-title">2. MCP connection lifecycle (4 phases)</h3>
+    <p>Every MCP client–server connection follows four ordered phases over <strong>JSON-RPC 2.0</strong>:</p>
+
+    <figure class="flow-anim-wrap" aria-label="Four-phase MCP connection lifecycle flow diagram: Initialize, Discover, Operate loop, and Shutdown">
+      <div class="flow-anim-head">
+        <h4>Flow diagram: 4-phase connection lifecycle</h4>
+        <span class="flow-badge">Handshake → Discover → Operate Loop → Clean Close</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 820 155" role="img" aria-label="Four connected phase boxes: 1 Initialize handshake, 2 Discover primitives, 3 Operate ReAct loop, and 4 Shutdown close connection">
+        <defs>
+          <marker id="m4-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#285d47"/>
+          </marker>
+        </defs>
+
+        <rect x="14" y="20" width="176" height="92" rx="7" fill="#eef3f8" stroke="#9eb5cf"/>
+        <text x="102" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#2c4d6e">PHASE 1</text>
+        <text x="102" y="61" text-anchor="middle" font-size="13.5" font-weight="700" fill="#28352f">Initialize</text>
+        <text x="102" y="80" text-anchor="middle" font-size="10.2" fill="#626b65">Version &amp; capabilities</text>
+        <text x="102" y="96" text-anchor="middle" font-size="10.2" fill="#626b65">handshake + ready notice</text>
+
+        <line class="flow-line" x1="190" y1="66" x2="218" y2="66" stroke="#285d47" stroke-width="2" marker-end="url(#m4-arr)"/>
+
+        <rect x="220" y="20" width="176" height="92" rx="7" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="308" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#285d47">PHASE 2</text>
+        <text x="308" y="61" text-anchor="middle" font-size="13.5" font-weight="700" fill="#28352f">Discover</text>
+        <text x="308" y="80" text-anchor="middle" font-size="10.2" fill="#626b65">tools/resources/prompts</text>
+        <text x="308" y="96" text-anchor="middle" font-size="10.2" fill="#626b65">lists + JSON schemas</text>
+
+        <line class="flow-line delay-2" x1="396" y1="66" x2="424" y2="66" stroke="#285d47" stroke-width="2" marker-end="url(#m4-arr)"/>
+
+        <rect x="426" y="20" width="176" height="92" rx="7" fill="#fbf2ed" stroke="#c97a57" stroke-width="1.5"/>
+        <text x="514" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#8b3d1e">PHASE 3</text>
+        <text x="514" y="61" text-anchor="middle" font-size="13.5" font-weight="700" fill="#28352f">Operate</text>
+        <text x="514" y="80" text-anchor="middle" font-size="10.2" fill="#626b65">Query + tools → LLM →</text>
+        <text x="514" y="96" text-anchor="middle" font-size="10.2" fill="#626b65">tools/call → result back</text>
+        <path d="M565,112 C565,142 463,142 463,115" fill="none" stroke="#ac512e" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#m4-arr)"/>
+        <text x="514" y="148" text-anchor="middle" font-size="9.5" fill="#8b3d1e">repeats per tool call</text>
+
+        <line class="flow-line delay-4" x1="602" y1="66" x2="630" y2="66" stroke="#285d47" stroke-width="2" marker-end="url(#m4-arr)"/>
+
+        <rect x="632" y="20" width="174" height="92" rx="7" fill="#f2f3ef" stroke="#b5bbb4"/>
+        <text x="719" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#626b65">PHASE 4</text>
+        <text x="719" y="61" text-anchor="middle" font-size="13.5" font-weight="700" fill="#28352f">Shutdown</text>
+        <text x="719" y="80" text-anchor="middle" font-size="10.2" fill="#626b65">Client closes underlying</text>
+        <text x="719" y="96" text-anchor="middle" font-size="10.2" fill="#626b65">transport connection</text>
+      </svg>
+      <figcaption class="caption">Real user work happens inside Phase 3 (Operate), repeating tool calls as needed before closing cleanly in Phase 4.</figcaption>
+    </figure>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="MCP four connection lifecycle phases">
+      <table>
+        <thead><tr><th scope="col">Phase</th><th scope="col">What happens</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1. Initialization</th><td>Client sends an <code>initialize</code> request (protocol version + capabilities). Server replies with its own version + capabilities. Client sends an <code>initialized</code> notification confirming it is ready.</td></tr>
+          <tr><th scope="row">2. Discover</th><td>Client asks what the server offers (list of tools, resources, or prompts). Server responds with schemas (for tools: name, description, and input parameters).</td></tr>
+          <tr><th scope="row">3. Operate</th><td>Client forwards user queries + discovered tools to the LLM. LLM selects a tool, client sends the call to the server, server executes it, and the result returns to the LLM loop.</td></tr>
+          <tr><th scope="row">4. Shutdown</th><td>When done, the client closes the underlying transport connection cleanly.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="m4-jsonrpc" data-search>
+    <h3 class="note-title">3. Message format: JSON-RPC 2.0</h3>
+    <p>Unlike REST (primarily client → server request/response), <strong>JSON-RPC 2.0</strong> supports <strong>bidirectional communication</strong> and is <strong>not tied to a single transport</strong>. Frameworks like FastMCP and LangChain write these envelopes for you — knowing the shape is mainly for debugging.</p>
+    <ul>
+      <li><strong><code>"jsonrpc": "2.0"</code></strong> — always present in every message.</li>
+      <li><strong><code>"id"</code></strong> — matches each request with its corresponding response (when applicable).</li>
+      <li><strong>One of:</strong> <code>method</code> (request), <code>result</code> (success), or <code>error</code> (failure).</li>
+    </ul>
+
+    <div class="two-col" style="margin-top:16px">
+      <div>
+        <h4>Request (client → server)</h4>
+        <pre tabindex="0"><code>{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "multiply",
+    "arguments": {
+      "a": 15,
+      "b": 8
+    }
+  }
+}</code></pre>
+      </div>
+      <div>
+        <h4>Response (server → client)</h4>
+        <pre tabindex="0"><code>{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "120.0"
+      }
+    ]
+  }
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="m4-tool-methods" data-search>
+    <h3 class="note-title">4. Two key tool methods: <code>tools/list</code> &amp; <code>tools/call</code></h3>
+    <p>Because most MCP usage focuses on <strong>tools</strong>, agents rely on just two methods: <strong><code>tools/list</code></strong> for dynamic discovery (no hardcoded tools in your Python code) and <strong><code>tools/call</code></strong> for execution.</p>
+
+    <figure class="flow-anim-wrap" aria-label="Sequence flow diagram showing tools/list discovery followed by tools/call execution for multiply(15, 8)">
+      <div class="flow-anim-head">
+        <h4>Flow diagram: <code>tools/list</code> &amp; <code>tools/call</code> sequence</h4>
+        <span class="flow-badge">Dynamic discovery replaces hardcoded @tool lists</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 820 265" role="img" aria-label="Three-lane sequence diagram between LLM, MCP Client, and MCP Server illustrating tools/list and tools/call">
+        <defs>
+          <marker id="m4-sg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#285d47"/>
+          </marker>
+          <marker id="m4-so" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#ac512e"/>
+          </marker>
+        </defs>
+
+        <rect x="44" y="10" width="190" height="40" rx="6" fill="#fbf2ed" stroke="#dec0b0"/>
+        <text x="139" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#8b3d1e">LLM (Reasoning)</text>
+
+        <rect x="315" y="10" width="190" height="40" rx="6" fill="#eef3f8" stroke="#9eb5cf"/>
+        <text x="410" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#2c4d6e">MCP Client (Host)</text>
+
+        <rect x="586" y="10" width="190" height="40" rx="6" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="681" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#285d47">MCP Server (Math)</text>
+
+        <line x1="139" y1="50" x2="139" y2="250" stroke="#dec0b0" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <line x1="410" y1="50" x2="410" y2="250" stroke="#9eb5cf" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <line x1="681" y1="50" x2="681" y2="250" stroke="#b4c8b5" stroke-width="1.8" stroke-dasharray="4 4"/>
+
+        <text x="36" y="75" font-size="10" font-weight="700" fill="#285d47">DISCOVER</text>
+        <line class="flow-line" x1="410" y1="80" x2="675" y2="80" stroke="#285d47" stroke-width="2" marker-end="url(#m4-sg)"/>
+        <text x="545" y="73" text-anchor="middle" font-size="11" fill="#28352f">1. tools/list (no params)</text>
+
+        <line class="flow-line delay-1" x1="681" y1="108" x2="416" y2="108" stroke="#285d47" stroke-width="2" marker-end="url(#m4-sg)"/>
+        <text x="545" y="101" text-anchor="middle" font-size="10.5" fill="#626b65">2. [multiply, add, divide, sqrt] + schemas</text>
+
+        <text x="36" y="143" font-size="10" font-weight="700" fill="#8b3d1e">OPERATE</text>
+        <line class="flow-line delay-2" x1="410" y1="146" x2="145" y2="146" stroke="#285d47" stroke-width="2" marker-end="url(#m4-sg)"/>
+        <text x="275" y="139" text-anchor="middle" font-size="11" fill="#28352f">3. user query + tool schemas</text>
+
+        <line class="flow-line delay-3" x1="139" y1="176" x2="404" y2="176" stroke="#ac512e" stroke-width="2" marker-end="url(#m4-so)"/>
+        <text x="275" y="169" text-anchor="middle" font-size="11" fill="#8b3d1e">4. pick multiply(a=15, b=8)</text>
+
+        <line class="flow-line delay-4" x1="410" y1="200" x2="675" y2="200" stroke="#ac512e" stroke-width="2" marker-end="url(#m4-so)"/>
+        <text x="545" y="193" text-anchor="middle" font-size="11" fill="#8b3d1e">5. tools/call: multiply(15, 8)</text>
+
+        <line class="flow-line delay-5" x1="681" y1="228" x2="416" y2="228" stroke="#285d47" stroke-width="2" marker-end="url(#m4-sg)"/>
+        <text x="545" y="221" text-anchor="middle" font-size="11" fill="#285d47">6. result: "120.0"</text>
+
+        <line class="flow-line delay-6" x1="410" y1="242" x2="145" y2="242" stroke="#285d47" stroke-width="2" marker-end="url(#m4-sg)"/>
+        <text x="275" y="235" text-anchor="middle" font-size="11" font-weight="700" fill="#285d47">7. return 120.0 into LLM loop</text>
+      </svg>
+      <figcaption class="caption">The server advertises its own capabilities via <code>tools/list</code>; the client forwards model-chosen actions via <code>tools/call</code>.</figcaption>
+    </figure>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of tools/list and tools/call">
+      <table>
+        <thead><tr><th scope="col">Method</th><th scope="col">When called</th><th scope="col">Purpose</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>tools/list</code></th><td>On connect (Discover phase)</td><td>Returns every tool the server exposes plus its schema (name, description, parameters) — enabling <strong>dynamic discovery</strong> instead of hardcoding tools.</td></tr>
+          <tr><th scope="row"><code>tools/call</code></th><td>During reasoning (Operate phase)</td><td>Executes a specific tool with LLM-chosen arguments (e.g., <code>multiply(15, 8)</code>) and returns the result back into the model's reasoning loop.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="m4-transports" data-search>
+    <h3 class="note-title">5. Transport mechanisms: <code>stdio</code> vs. Streamable HTTP</h3>
+    <p>Because JSON-RPC 2.0 is transport-agnostic, MCP uses the <strong>exact same message format</strong> regardless of whether messages travel over local OS pipes or over the network.</p>
+
+    <figure class="flow-anim-wrap" aria-label="Layered block diagram showing JSON-RPC 2.0 protocol layer over stdio and Streamable HTTP transports">
+      <div class="flow-anim-head">
+        <h4>Block diagram: protocol vs. transport layer</h4>
+        <span class="flow-badge">Same JSON-RPC 2.0 messages on both transports</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 820 190" role="img" aria-label="Top layer is JSON-RPC 2.0 identical message format; bottom splits into stdio for local subprocess and Streamable HTTP for remote cloud servers">
+        <rect x="60" y="14" width="700" height="48" rx="7" fill="#285d47"/>
+        <text x="410" y="37" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Protocol Layer · JSON-RPC 2.0</text>
+        <text x="410" y="53" text-anchor="middle" font-size="10.5" fill="#dce8d9">initialize · tools/list · tools/call · identical regardless of transport</text>
+
+        <line x1="250" y1="62" x2="250" y2="86" stroke="#285d47" stroke-width="2"/>
+        <line x1="570" y1="62" x2="570" y2="86" stroke="#285d47" stroke-width="2"/>
+
+        <rect x="60" y="86" width="330" height="88" rx="8" fill="#eaf0e7" stroke="#285d47" stroke-width="1.5"/>
+        <text x="225" y="112" text-anchor="middle" font-size="13.5" font-weight="700" fill="#285d47">stdio Transport (Local)</text>
+        <text x="225" y="133" text-anchor="middle" font-size="11" fill="#28352f">Host spawns server as a child subprocess</text>
+        <text x="225" y="151" text-anchor="middle" font-size="10.5" fill="#626b65">stdin / stdout pipes · zero network overhead</text>
+
+        <rect x="430" y="86" width="330" height="88" rx="8" fill="#eef3f8" stroke="#5b7a9e" stroke-width="1.5"/>
+        <text x="595" y="112" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c4d6e">Streamable HTTP (Remote)</text>
+        <text x="595" y="133" text-anchor="middle" font-size="11" fill="#28352f">Client sends HTTP POST · Server streams via SSE</text>
+        <text x="595" y="151" text-anchor="middle" font-size="10.5" fill="#626b65">Cloud ready · multi-client · std HTTP auth</text>
+      </svg>
+      <figcaption class="caption">Switch between local development (<code>stdio</code>) and cloud production (Streamable HTTP) without changing the JSON-RPC protocol layer.</figcaption>
+    </figure>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of stdio and Streamable HTTP transports">
+      <table>
+        <thead><tr><th scope="col">Transport</th><th scope="col">Where server runs</th><th scope="col">How it works &amp; trade-offs</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>stdio</code></th><td><strong>Local</strong> (same machine)</td><td>Host spawns the MCP server as a child subprocess and talks via <code>stdin</code>/<code>stdout</code> pipes. Simplest and fastest (no network overhead), but must be installed locally.</td></tr>
+          <tr><th scope="row">Streamable HTTP</th><td><strong>Remote</strong> (cloud/network)</td><td>Introduced ~March 2025 (supersedes the older SSE-only transport). Client sends HTTP <code>POST</code>; server can stream back via Server-Sent Events (SSE). Supports cloud deployment, multiple concurrent clients, and standard HTTP auth.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="takeaway">
+      <strong>Lesson recap:</strong> MCP servers expose <strong>Tools</strong> (do), <strong>Resources</strong> (read), and <strong>Prompts</strong> (structure). Connections move through <strong>Initialize → Discover → Operate → Shutdown</strong> using <strong>JSON-RPC 2.0</strong> (chiefly <code>tools/list</code> and <code>tools/call</code>) over either <strong><code>stdio</code></strong> (local) or <strong>Streamable HTTP</strong> (remote).
+    </div>
+  </section>
+
+  <div class="lecture-heading" id="m4-add-server" style="margin-top:28px">
+    <div class="eyebrow">Module 4 · Chapter 3</div>
+    <h2>Add MCP Server to Your First Agent</h2>
+  </div>
+
+  <section id="m4-before-after" data-search>
+    <h3 class="note-title">1. Before vs. After MCP: two separate files</h3>
+    <p>Before MCP, the four math functions (<code>add</code>, <code>multiply</code>, <code>divide</code>, <code>square_root</code>) lived directly inside the agent script using <code>@tool</code> — trapped inside one program with no sharing or reuse. After MCP, we split into a <strong>Client (consumer)</strong> and a <strong>Server (provider)</strong> talking over <strong>JSON-RPC 2.0 + <code>stdio</code></strong>.</p>
+
+    <figure class="flow-anim-wrap" aria-label="Block diagram showing the agent file first_agent_with_mcp.py connected over JSON-RPC stdio to mcp_math_server.py">
+      <div class="flow-anim-head">
+        <h4>After MCP: two separate files (Client &amp; Server)</h4>
+        <span class="flow-badge">Tools live on a server — any AI app can discover them</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 820 230" role="img" aria-label="Left box first_agent_with_mcp.py contains LLM, ReAct agent loop, and MCP client; right box mcp_math_server.py contains FastMCP Math with add, multiply, divide, and square_root">
+        <defs>
+          <marker id="m4-c3-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#285d47"/>
+          </marker>
+        </defs>
+
+        <!-- Client box -->
+        <rect x="28" y="14" width="320" height="202" rx="10" fill="#f1f5ee" stroke="#285d47" stroke-width="1.5"/>
+        <text x="188" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#285d47">first_agent_with_mcp.py</text>
+        <text x="188" y="53" text-anchor="middle" font-size="10.5" fill="#626b65">The agent (consumer · orchestrator)</text>
+
+        <rect x="64" y="68" width="248" height="36" rx="6" fill="#fff" stroke="#c6d4c3"/>
+        <text x="188" y="85" text-anchor="middle" font-size="12" font-weight="700" fill="#28352f">LLM (AI Brain)</text>
+        <text x="188" y="98" text-anchor="middle" font-size="9.5" fill="#626b65">Unchanged — reasons normally</text>
+
+        <line x1="188" y1="104" x2="188" y2="118" stroke="#285d47" stroke-width="1.6" marker-end="url(#m4-c3-g)"/>
+
+        <rect x="64" y="118" width="248" height="36" rx="6" fill="#fff" stroke="#c6d4c3"/>
+        <text x="188" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#28352f">ReAct Agent Loop</text>
+        <text x="188" y="148" text-anchor="middle" font-size="9.5" fill="#626b65">Reason → Act → Observe</text>
+
+        <line x1="188" y1="154" x2="188" y2="168" stroke="#285d47" stroke-width="1.6" marker-end="url(#m4-c3-g)"/>
+
+        <rect x="64" y="168" width="248" height="36" rx="6" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="188" y="185" text-anchor="middle" font-size="11.5" font-weight="700" fill="#285d47">MultiServerMCPClient</text>
+        <text x="188" y="198" text-anchor="middle" font-size="9.5" fill="#626b65">langchain-mcp-adapters</text>
+
+        <!-- Arrows between Client & Server -->
+        <line class="flow-line" x1="348" y1="106" x2="468" y2="106" stroke="#285d47" stroke-width="2" marker-end="url(#m4-c3-g)"/>
+        <line class="flow-line delay-2" x1="472" y1="126" x2="352" y2="126" stroke="#285d47" stroke-width="2" marker-end="url(#m4-c3-g)"/>
+        <text x="410" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#285d47">JSON-RPC 2.0</text>
+        <text x="410" y="144" text-anchor="middle" font-size="10" fill="#626b65">stdio (stdin/stdout)</text>
+        <text x="410" y="159" text-anchor="middle" font-size="9.5" fill="#626b65">subprocess</text>
+
+        <!-- Server box -->
+        <rect x="472" y="14" width="320" height="202" rx="10" fill="#fff8e6" stroke="#c9931e" stroke-width="1.5"/>
+        <text x="632" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#7c5709">mcp_math_server.py</text>
+        <text x="632" y="53" text-anchor="middle" font-size="10.5" fill="#626b65">The MCP server (tool provider)</text>
+
+        <rect x="508" y="68" width="248" height="40" rx="6" fill="#fff" stroke="#e0c27d"/>
+        <text x="632" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#28352f">FastMCP("Math")</text>
+        <text x="632" y="100" text-anchor="middle" font-size="9.5" fill="#626b65">Handles JSON-RPC &amp; schemas</text>
+
+        <rect x="508" y="122" width="118" height="32" rx="5" fill="#fbf2ed" stroke="#e2c2b0"/>
+        <text x="567" y="142" text-anchor="middle" font-size="11" font-family="Consolas,monospace" fill="#8b3d1e">add()</text>
+        <rect x="638" y="122" width="118" height="32" rx="5" fill="#fbf2ed" stroke="#e2c2b0"/>
+        <text x="697" y="142" text-anchor="middle" font-size="11" font-family="Consolas,monospace" fill="#8b3d1e">multiply()</text>
+        <rect x="508" y="162" width="118" height="32" rx="5" fill="#fbf2ed" stroke="#e2c2b0"/>
+        <text x="567" y="182" text-anchor="middle" font-size="11" font-family="Consolas,monospace" fill="#8b3d1e">divide()</text>
+        <rect x="638" y="162" width="118" height="32" rx="5" fill="#fbf2ed" stroke="#e2c2b0"/>
+        <text x="697" y="182" text-anchor="middle" font-size="11" font-family="Consolas,monospace" fill="#8b3d1e">square_root()</text>
+
+        <text x="632" y="209" text-anchor="middle" font-size="9.5" fill="#626b65">@mcp.tool() decorators</text>
+      </svg>
+      <figcaption class="caption">The agent script no longer contains any math code — it only holds a pointer to <code>mcp_math_server.py</code>.</figcaption>
+    </figure>
+  </section>
+
+  <section id="m4-server-code" data-search>
+    <h3 class="note-title">2. The MCP Server (<code>mcp_math_server.py</code>)</h3>
+    <p><strong>FastMCP</strong> sits on top of MCP and handles all JSON-RPC 2.0 protocol plumbing for you. The server file does just <strong>three things</strong>:</p>
+    <ol class="example-steps">
+      <li><strong>Create the server:</strong> <code>mcp = FastMCP("Math")</code> — you never write raw JSON-RPC messages manually.</li>
+      <li><strong>Register tools with <code>@mcp.tool()</code>:</strong> FastMCP reads Python <strong>type hints</strong> (e.g., <code>a: float, b: float</code>) to generate the input JSON schema and reads the <strong>docstring</strong> as the tool description returned by <code>tools/list</code>.</li>
+      <li><strong>Run on <code>stdio</code>:</strong> <code>mcp.run(transport="stdio")</code> sits listening on <code>stdin</code>/<code>stdout</code>. It doesn't run standalone for the agent — the agent launches it as a child subprocess.</li>
+    </ol>
+    <p class="code-caption">Notice <code>print(..., file=sys.stderr)</code> inside the server tools — logs must go to <code>stderr</code>, never <code>stdout</code>, because <code>stdout</code> carries the JSON-RPC protocol stream!</p>
+
+    <details class="code-disclosure" id="mcp-server-disclosure">
+      <summary>Expand / collapse full <code>mcp_math_server.py</code></summary>
+      <div class="code-body">
+        <a class="code-download" href="assets/mcp_math_server.py" download>Download mcp_math_server.py</a>
+        <pre tabindex="0"><code class="language-python">from mcp.server.fastmcp import FastMCP
+import math
+import sys
+
+mcp = FastMCP("Math")
+
+@mcp.tool()
+def add(a: float, b: float) -> float:
+    """Add two numbers together. Use for addition operations."""
+    return a + b
+
+@mcp.tool()
+def multiply(a: float, b: float) -> float:
+    """Multiply two numbers together. Use for multiplication operations."""
+    print(f"[math-server] multiply(a={a}, b={b})", file=sys.stderr)
+    return a * b
+
+@mcp.tool()
+def divide(a: float, b: float) -> str:
+    """Divide the first number by the second. Returns error if dividing by zero."""
+    if b == 0:
+        return "Error: Cannot divide by zero"
+    print(f"[math-server] divide(a={a}, b={b})", file=sys.stderr)
+    return str(a / b)
+
+@mcp.tool()
+def square_root(number: float) -> str:
+    """Calculate the square root of a number."""
+    if number < 0:
+        return "Error: Cannot take square root of a negative number"
+    return str(math.sqrt(number))
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <section id="m4-client-code" data-search>
+    <h3 class="note-title">3. The MCP Client (<code>first_agent_with_mcp.py</code>)</h3>
+    <p>Instead of defining local <code>@tool</code> functions, the agent configures <code>MultiServerMCPClient</code> with a pointer to the server script, connects asynchronously, and discovers tools at runtime with <code>await client.get_tools()</code>.</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Key configuration fields for MultiServerMCPClient">
+      <table>
+        <thead><tr><th scope="col">Key / Line</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>"math"</code></th><td>Human-readable label for this server connection (handy in logs when connecting multiple servers).</td></tr>
+          <tr><th scope="row"><code>"command": "python"</code></th><td>Program used to spawn the server subprocess (same as typing <code>python mcp_math_server.py</code>).</td></tr>
+          <tr><th scope="row"><code>"args": [server_path]</code></th><td>Absolute path built via <code>os.path.abspath(__file__)</code> so it works regardless of working directory.</td></tr>
+          <tr><th scope="row"><code>"transport": "stdio"</code></th><td>Communicates via child process <code>stdin</code>/<code>stdout</code> — no network, ports, or HTTP overhead.</td></tr>
+          <tr><th scope="row"><code>await client.get_tools()</code></th><td>Runs the MCP handshake, calls <code>tools/list</code>, and converts discovered tools into a single LangChain tool list.</td></tr>
+          <tr><th scope="row"><code>parallel_tool_calls=False</code></th><td>Prevents newer OpenAI models from calling <code>multiply(15, 8)</code> and <code>divide(15, 3)</code> simultaneously on sequential math questions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="takeaway"><strong>1-to-1 rule still holds:</strong> <code>MultiServerMCPClient</code> lets you list multiple servers (e.g., <code>math</code>, <code>github</code>, <code>weather</code>) in one dictionary, but internally it creates <strong>one dedicated MCP client per server</strong> — keeping the 1-to-1 architecture intact.</p>
+
+    <details class="code-disclosure" id="mcp-client-disclosure">
+      <summary>Expand / collapse key code from <code>first_agent_with_mcp.py</code></summary>
+      <div class="code-body">
+        <a class="code-download" href="assets/first_agent_with_mcp.py" download>Download full first_agent_with_mcp.py</a>
+        <pre tabindex="0"><code class="language-python">import os, asyncio
+from langchain_openai import ChatOpenAI
+from langchain_mcp_adapters.client import MultiServerMCPClient
+from langchain.agents import create_agent
+
+model = ChatOpenAI(model="gpt-5.5", parallel_tool_calls=False)
+
+async def main():
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    server_path = os.path.join(current_dir, "mcp_math_server.py")
+
+    client = MultiServerMCPClient({
+        "math": {
+            "command": "python",
+            "args": [server_path],
+            "transport": "stdio",
+        },
+        # Add more servers here (e.g., "github" via stdio or "weather" via http)
+    })
+
+    # Handshake + dynamic discovery (tools/list)
+    tools = await client.get_tools()
+
+    # Same as before — agent doesn't care tools came from MCP!
+    agent = create_agent(model, tools=tools)
+
+    result = await agent.ainvoke({
+        "messages": [("user", "What is 15 multiplied by 8, then divided by 3?")]
+    })
+
+if __name__ == "__main__":
+    asyncio.run(main())</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <section id="m4-flow-shift" data-search>
+    <h3 class="note-title">4. How execution flow &amp; responsibilities shift</h3>
+    <p><strong>Crucial insight:</strong> MCP inserts a standardized tool execution layer — it does <strong>not</strong> replace the LLM or the ReAct loop. From the LLM's point of view, nothing changes at all.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Responsibility shift before and after MCP">
+      <table>
+        <thead><tr><th scope="col">Aspect</th><th scope="col">Before MCP (local <code>@tool</code>)</th><th scope="col">After MCP</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Execution flow</th><td>LLM → Agent code → local Python function → LLM</td><td>LLM → Agent → MCP Client → <strong>MCP Server</strong> → Client → Agent → LLM</td></tr>
+          <tr><th scope="row">Tool schemas &amp; registry</th><td>Built &amp; mapped inside your LangChain app</td><td>Built by <strong>FastMCP</strong> on the server; discovered via <code>tools/list</code></td></tr>
+          <tr><th scope="row">Error handling &amp; execution</th><td>Handled directly inside your app process</td><td>Executed &amp; returned by the MCP server via <code>tools/call</code></td></tr>
+          <tr><th scope="row">Your app's role</th><td>Custom integration owner (does everything)</td><td><strong>Tool orchestrator</strong> (focuses on reasoning &amp; UX)</td></tr>
+          <tr><th scope="row">LLM's view</th><td>Sees tool names/schemas, emits calls, reads results</td><td><strong>Identical</strong> — can't tell local function vs. MCP server</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="m4-when-mcp" data-search>
+    <h3 class="note-title">5. Benefits &amp; when to actually use MCP</h3>
+    <ul>
+      <li><strong>Build once, use everywhere:</strong> the same <code>mcp_math_server.py</code> plugs into your LangChain agent, Claude Desktop, Cursor, or ChatGPT with zero copy-paste.</li>
+      <li><strong>Update in one place:</strong> fix a bug in <code>divide()</code> on the server and every connected agent gets the fix instantly.</li>
+      <li><strong>Mix &amp; match servers:</strong> add GitHub, Slack, or database servers into the same <code>MultiServerMCPClient</code> dict without touching agent logic.</li>
+      <li><strong>Clean separation:</strong> reasoning stays in the agent; tool logic lives independently, easier to test and maintain.</li>
+    </ul>
+    <div class="takeaway">
+      <strong>Practical rule:</strong> for simple local math functions, MCP is <strong>overkill</strong> — plain Python <code>@tool</code> is simpler and faster. MCP really shines when tools are <strong>external or reusable</strong>: databases (without embedding drivers), developer tools (GitHub, Jira), communication (Slack, email), or remote file/cloud systems.
+    </div>
+  </section>
 </div>
 </details>
 
-<footer class="footer">Source: supplied Oracle Agentic AI Foundations lecture transcripts and slides — Course Introduction; What is an AI Agent?; AI Agent Core Components; Reasoning Patterns; Building Your First AI Agent; Safety and Guardrails; Module 1 Summary. Framework takeaway summarized from our discussion. Module 2: Introduction to LangChain transcript and slides; chains analogy added for clarification. Technical references linked beside the chain notes. Code Walkthrough: LangChain Building Blocks — supplied transcript and companion Python source. Module 3: LangChain Agent Under the Hood (Parts 1 &amp; 2) — supplied transcript and 10 lecture slides. Module 4: Introduction to MCP — consolidated into the companion AI Engineering Handbook (mcp.html).</footer>
+<footer class="footer">Source: supplied Oracle Agentic AI Foundations lecture transcripts and slides — Course Introduction; What is an AI Agent?; AI Agent Core Components; Reasoning Patterns; Building Your First AI Agent; Safety and Guardrails; Module 1 Summary. Framework takeaway summarized from our discussion. Module 2: Introduction to LangChain transcript and slides; chains analogy added for clarification. Technical references linked beside the chain notes. Code Walkthrough: LangChain Building Blocks — supplied transcript and companion Python source. Module 3: LangChain Agent Under the Hood (Parts 1 &amp; 2) — supplied transcript and 10 lecture slides. Module 4: Introduction to MCP — AI Engineering Handbook (mcp.html), MCP Core Components notes, and Add MCP Server to Your First Agent (with downloadable mcp_math_server.py and first_agent_with_mcp.py).</footer>
 </main></div>
 <script>
 (()=>{'use strict';
