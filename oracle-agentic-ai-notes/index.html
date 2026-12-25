@@ -24,7 +24,7 @@ pre{max-width:100%;overflow-x:auto;background:#1f2b31;color:#eef3ee;border-radiu
 <body>
 <a class="skip" href="#main">Skip to notes</a>
 <div class="layout">
-<aside aria-label="Course navigation"><div class="brand"><span>ORACLE</span> / CLASS NOTES</div><div class="module-index"><details class="index-group"><summary>Course Introduction</summary><nav aria-label="Course introduction topics"><a href="#agentic-ai">What is agentic AI?</a><a href="#modules">Course modules</a></nav></details><details class="index-group" id="module-1-index"><summary>Module 1 · Introduction to AI Agents</summary><details class="lecture-index"><summary>What is an AI Agent?</summary><nav aria-label="What is an AI Agent? topics"><a href="#ai-agent">Definition & components</a><a href="#llm-vs-agent">LLM vs. AI agent</a><a href="#execution-loop">Execution loop</a><a href="#flight-example">Flight search example</a></nav></details><details class="lecture-index"><summary>AI Agent Core Components</summary><nav aria-label="AI Agent Core Components topics"><a href="#core-components">Three core components</a><a href="#llm-engine">LLM: reasoning engine</a><a href="#tools-calling">Tools & function calling</a><a href="#orchestration">Loop: orchestration</a></nav></details><details class="lecture-index"><summary>Reasoning Patterns</summary><nav aria-label="Reasoning Patterns topics"><a href="#reasoning-patterns">Three reasoning patterns</a><a href="#chain-of-thought">Chain of Thought</a><a href="#react-pattern">ReAct</a><a href="#tree-of-thought">Tree of Thought</a></nav></details><details class="lecture-index"><summary>Building Your First AI Agent</summary><nav aria-label="Building Your First AI Agent topics"><a href="#agent-frameworks">Agent frameworks</a><a href="#first-agent-build">Four build steps</a><a href="#tool-anatomy">Anatomy of a tool</a><a href="#agent-assembly">Create & invoke</a><a href="#math-agent-examples">Execution examples</a></nav></details><details class="lecture-index"><summary>Safety and Guardrails</summary><nav aria-label="Safety and Guardrails topics"><a href="#agent-threats">Five agent threats</a><a href="#defense-in-depth">Defense in depth</a><a href="#risk-routing">Risk-based routing</a><a href="#security-incidents">Lecture attack examples</a></nav></details><details class="lecture-index" open><summary>Module 1 Summary</summary><nav aria-label="Module 1 summary topics"><a href="#module-1-summary">Key takeaways</a><a href="#framework-takeaway">Framework doubt · summary</a></nav></details><details class="lecture-index"><summary>Hands-on Practice Guide</summary><nav aria-label="Hands-on practice guide topics"><a href="#hands-on-guide">Start-to-end guide</a><a href="#practice-setup">Setup & API key</a><a href="#practice-code">Complete agent code</a><a href="#python-collections">★ Python collections cheat sheet</a><a href="#invoke-explained">★ invoke & messages explained</a><a href="#message-dictionary-types">★ Message dictionary types</a><a href="#practice-run">Run & inspect tool calls</a><a href="#practice-troubleshooting">Troubleshooting</a></nav></details></details><details class="index-group" id="module-2-index" open><summary>Module 2 · LangChain for AI Agents</summary><nav aria-label="Module 2 topics"><a href="#module-2">Course scope</a></nav><details class="lecture-index" open><summary>Introduction to LangChain</summary><nav aria-label="Introduction to LangChain topics"><a href="#langchain-intro">What is LangChain?</a><a href="#langchain-ecosystem">Ecosystem</a><a href="#langchain-models-prompts">Models & prompt templates</a><a href="#langchain-chains">Chains: connecting the pieces</a><a href="#chains-analogy">Chains explained simply</a></nav></details><details class="lecture-index" open><summary>Code Walkthrough: Building Blocks</summary><nav aria-label="LangChain building blocks code walkthrough topics"><a href="#building-blocks-walkthrough">Setup & walkthrough</a><a href="#walkthrough-memory">Memory & history</a><a href="#building-blocks-source">Expandable companion code</a></nav></details></details><details class="index-group" id="module-3-index" open><summary>Module 3 · LangChain Agent Under the Hood</summary><details class="lecture-index" open><summary>Overview &amp; Animation</summary><nav aria-label="Module 3 overview topics"><a href="#m3-overview">Behind agent.invoke()</a><a href="#m3-recap">What LangChain hides</a></nav></details><details class="lecture-index" open><summary>Part 1 · First Tool Call (Steps 1–6)</summary><nav aria-label="Module 3 part 1 steps"><a href="#m3-step-1">1. User runs Python code</a><a href="#m3-step-2">2. LangChain calls Model API</a><a href="#m3-step-3">3. Tool Call #1 (multiply)</a><a href="#m3-step-4">4. Parse &amp; registry lookup</a><a href="#m3-step-5">5. Execute multiply()</a><a href="#m3-step-6">6. Return Tool #1 result</a></nav></details><details class="lecture-index"><summary>Part 2 · Chained Call &amp; Exit (Steps 7–9)</summary><nav aria-label="Module 3 part 2 steps"><a href="#m3-step-7">7. Tool Call #2 (divide)</a><a href="#m3-step-8">8. Execute divide()</a><a href="#m3-step-9">9. Return result &amp; exit loop</a></nav></details></details><details class="index-group" id="module-4-index" open><summary>Module 4 · Introduction to MCP</summary><nav aria-label="Module 4 MCP topics"><a href="#m4-handbook">AI Handbook: MCP (Part 1)</a><a href="mcp.html">Open mcp.html ↗</a></nav><details class="lecture-index"><summary>MCP Core Components</summary><nav aria-label="MCP Core Components topics"><a href="#m4-primitives">1. Core primitives</a><a href="#m4-lifecycle">2. Connection lifecycle</a><a href="#m4-jsonrpc">3. JSON-RPC 2.0</a><a href="#m4-tool-methods">4. tools/list &amp; tools/call</a><a href="#m4-transports">5. Transport mechanisms</a></nav></details><details class="lecture-index"><summary>Add MCP Server to First Agent</summary><nav aria-label="Add MCP Server to First Agent topics"><a href="#m4-before-after">1. Two separate files</a><a href="#m4-server-code">2. mcp_math_server.py</a><a href="#m4-client-code">3. first_agent_with_mcp.py</a><a href="#m4-flow-shift">4. Responsibility shift</a><a href="#m4-when-mcp">5. When to use MCP</a></nav></details><details class="lecture-index" open><summary>Real World MCP Walkthrough</summary><nav aria-label="Real World MCP Walkthrough topics"><a href="#m4-real-world-summary">Summary &amp; Fetch example</a></nav></details></details><details class="index-group" id="module-5-index" open><summary>Module 5 · OpenAI Responses API &amp; Agents SDK Basics</summary><nav aria-label="Module 5 topics"><a href="#m5-overview">1. Module intro &amp; agenda</a></nav></details></div><p class="side-note">Select a module or lesson to expand or collapse its index.</p></aside>
+<aside aria-label="Course navigation"><div class="brand"><span>ORACLE</span> / CLASS NOTES</div><div class="module-index"><details class="index-group"><summary>Course Introduction</summary><nav aria-label="Course introduction topics"><a href="#agentic-ai">What is agentic AI?</a><a href="#modules">Course modules</a></nav></details><details class="index-group" id="module-1-index"><summary>Module 1 · Introduction to AI Agents</summary><details class="lecture-index"><summary>What is an AI Agent?</summary><nav aria-label="What is an AI Agent? topics"><a href="#ai-agent">Definition & components</a><a href="#llm-vs-agent">LLM vs. AI agent</a><a href="#execution-loop">Execution loop</a><a href="#flight-example">Flight search example</a></nav></details><details class="lecture-index"><summary>AI Agent Core Components</summary><nav aria-label="AI Agent Core Components topics"><a href="#core-components">Three core components</a><a href="#llm-engine">LLM: reasoning engine</a><a href="#tools-calling">Tools & function calling</a><a href="#orchestration">Loop: orchestration</a></nav></details><details class="lecture-index"><summary>Reasoning Patterns</summary><nav aria-label="Reasoning Patterns topics"><a href="#reasoning-patterns">Three reasoning patterns</a><a href="#chain-of-thought">Chain of Thought</a><a href="#react-pattern">ReAct</a><a href="#tree-of-thought">Tree of Thought</a></nav></details><details class="lecture-index"><summary>Building Your First AI Agent</summary><nav aria-label="Building Your First AI Agent topics"><a href="#agent-frameworks">Agent frameworks</a><a href="#first-agent-build">Four build steps</a><a href="#tool-anatomy">Anatomy of a tool</a><a href="#agent-assembly">Create & invoke</a><a href="#math-agent-examples">Execution examples</a></nav></details><details class="lecture-index"><summary>Safety and Guardrails</summary><nav aria-label="Safety and Guardrails topics"><a href="#agent-threats">Five agent threats</a><a href="#defense-in-depth">Defense in depth</a><a href="#risk-routing">Risk-based routing</a><a href="#security-incidents">Lecture attack examples</a></nav></details><details class="lecture-index" open><summary>Module 1 Summary</summary><nav aria-label="Module 1 summary topics"><a href="#module-1-summary">Key takeaways</a><a href="#framework-takeaway">Framework doubt · summary</a></nav></details><details class="lecture-index"><summary>Hands-on Practice Guide</summary><nav aria-label="Hands-on practice guide topics"><a href="#hands-on-guide">Start-to-end guide</a><a href="#practice-setup">Setup & API key</a><a href="#practice-code">Complete agent code</a><a href="#python-collections">★ Python collections cheat sheet</a><a href="#invoke-explained">★ invoke & messages explained</a><a href="#message-dictionary-types">★ Message dictionary types</a><a href="#practice-run">Run & inspect tool calls</a><a href="#practice-troubleshooting">Troubleshooting</a></nav></details></details><details class="index-group" id="module-2-index" open><summary>Module 2 · LangChain for AI Agents</summary><nav aria-label="Module 2 topics"><a href="#module-2">Course scope</a></nav><details class="lecture-index" open><summary>Introduction to LangChain</summary><nav aria-label="Introduction to LangChain topics"><a href="#langchain-intro">What is LangChain?</a><a href="#langchain-ecosystem">Ecosystem</a><a href="#langchain-models-prompts">Models & prompt templates</a><a href="#langchain-chains">Chains: connecting the pieces</a><a href="#chains-analogy">Chains explained simply</a></nav></details><details class="lecture-index" open><summary>Code Walkthrough: Building Blocks</summary><nav aria-label="LangChain building blocks code walkthrough topics"><a href="#building-blocks-walkthrough">Setup & walkthrough</a><a href="#walkthrough-memory">Memory & history</a><a href="#building-blocks-source">Expandable companion code</a></nav></details></details><details class="index-group" id="module-3-index" open><summary>Module 3 · LangChain Agent Under the Hood</summary><details class="lecture-index" open><summary>Overview &amp; Animation</summary><nav aria-label="Module 3 overview topics"><a href="#m3-overview">Behind agent.invoke()</a><a href="#m3-recap">What LangChain hides</a></nav></details><details class="lecture-index" open><summary>Part 1 · First Tool Call (Steps 1–6)</summary><nav aria-label="Module 3 part 1 steps"><a href="#m3-step-1">1. User runs Python code</a><a href="#m3-step-2">2. LangChain calls Model API</a><a href="#m3-step-3">3. Tool Call #1 (multiply)</a><a href="#m3-step-4">4. Parse &amp; registry lookup</a><a href="#m3-step-5">5. Execute multiply()</a><a href="#m3-step-6">6. Return Tool #1 result</a></nav></details><details class="lecture-index"><summary>Part 2 · Chained Call &amp; Exit (Steps 7–9)</summary><nav aria-label="Module 3 part 2 steps"><a href="#m3-step-7">7. Tool Call #2 (divide)</a><a href="#m3-step-8">8. Execute divide()</a><a href="#m3-step-9">9. Return result &amp; exit loop</a></nav></details></details><details class="index-group" id="module-4-index" open><summary>Module 4 · Introduction to MCP</summary><nav aria-label="Module 4 MCP topics"><a href="#m4-handbook">AI Handbook: MCP (Part 1)</a><a href="mcp.html">Open mcp.html ↗</a></nav><details class="lecture-index"><summary>MCP Core Components</summary><nav aria-label="MCP Core Components topics"><a href="#m4-primitives">1. Core primitives</a><a href="#m4-lifecycle">2. Connection lifecycle</a><a href="#m4-jsonrpc">3. JSON-RPC 2.0</a><a href="#m4-tool-methods">4. tools/list &amp; tools/call</a><a href="#m4-transports">5. Transport mechanisms</a></nav></details><details class="lecture-index"><summary>Add MCP Server to First Agent</summary><nav aria-label="Add MCP Server to First Agent topics"><a href="#m4-before-after">1. Two separate files</a><a href="#m4-server-code">2. mcp_math_server.py</a><a href="#m4-client-code">3. first_agent_with_mcp.py</a><a href="#m4-flow-shift">4. Responsibility shift</a><a href="#m4-when-mcp">5. When to use MCP</a></nav></details><details class="lecture-index" open><summary>Real World MCP Walkthrough</summary><nav aria-label="Real World MCP Walkthrough topics"><a href="#m4-real-world-summary">Summary &amp; Fetch example</a></nav></details></details><details class="index-group" id="module-5-index" open><summary>Module 5 · OpenAI Responses API &amp; Agents SDK Basics</summary><details class="lecture-index" open><summary>Ch 1. Module Intro &amp; Agenda</summary><nav aria-label="Chapter 1 topics"><a href="#m5-overview">7-topic agenda</a></nav></details><details class="lecture-index"><summary>Ch 2. OpenAI Agent Stack</summary><nav aria-label="Chapter 2 topics"><a href="#m5-agent-stack">1. 4-layer stack</a><a href="#m5-decision-tree">2. Decision tree</a><a href="#m5-flight-example">3. Flight example</a></nav></details><details class="lecture-index"><summary>Ch 3. OpenAI Responses API</summary><nav aria-label="Chapter 3 topics"><a href="#m5-resp-intro">1. Setup &amp; simplest call</a><a href="#m5-resp-chaining">2. Conversation chaining</a><a href="#m5-resp-tools">3. Built-in tools</a></nav></details><details class="lecture-index" open><summary>Ch 4. OpenAI Agents SDK</summary><nav aria-label="Chapter 4 topics"><a href="#m5-sdk-concepts">1. 6 key concepts</a><a href="#m5-sdk-first-agent">2. Your first agent</a><a href="#m5-sdk-flow">3. Inside the SDK loop</a></nav></details></details></div><p class="side-note">Select a module or lesson to expand or collapse its index.</p></aside>
 <main id="main">
 <div class="topbar"><span>ORACLE AGENTIC AI FOUNDATIONS</span><button id="print" type="button">Print / Save PDF</button></div>
 <header><div class="eyebrow">Oracle Agentic AI Foundations</div><h1>Agentic AI — Class Notes</h1><p class="subtitle">Lecture 01 · Course Introduction</p></header>
@@ -1839,13 +1839,18 @@ asyncio.run(main())</code></pre>
   <span class="chapter-head">
     <span class="eyebrow">Module 5 · OpenAI Agent Stack</span>
     <span class="chapter-title">OpenAI Responses API and Agents SDK Basics</span>
-    <span class="chapter-meta">Chapter 1: Module intro &amp; 7-topic agenda</span>
+    <span class="chapter-meta">Ch 1: Agenda · Ch 2: Agent Stack · Ch 3: Responses API · Ch 4: Agents SDK</span>
   </span>
   <span class="toggle-icon" aria-hidden="true"></span>
 </summary>
 <div class="chapter-body">
+  <div class="lecture-heading" id="m5-ch1" style="margin-top:16px">
+    <div class="eyebrow">Module 5 · Chapter 1</div>
+    <h2>Module Intro &amp; Agenda</h2>
+  </div>
+
   <section id="m5-overview" data-search>
-    <h3 class="note-title">Chapter 1 · Module Intro &amp; Agenda</h3>
+    <h3 class="note-title">What this module covers</h3>
     <div class="definition">
       <p><strong>Module 5</strong> covers OpenAI's native agent stack — moving from framework-based LangChain loops to the <strong>OpenAI Responses API</strong> and <strong>OpenAI Agents SDK</strong>.</p>
     </div>
@@ -1859,10 +1864,395 @@ asyncio.run(main())</code></pre>
       <li><strong>Putting it all together</strong></li>
     </ol>
   </section>
+
+  <div class="lecture-heading" id="m5-ch2" style="margin-top:28px">
+    <div class="eyebrow">Module 5 · Chapter 2</div>
+    <h2>OpenAI Agent Stack</h2>
+  </div>
+
+  <section id="m5-agent-stack" data-search>
+    <h3 class="note-title">1. The 4-layer OpenAI Agent Stack</h3>
+    <p>Quick recap from Module 1: an <strong>AI agent = LLM (brain) + Tools (hands) + Loop (nervous system)</strong> — goal-directed, autonomous, tool-using, and iterative. OpenAI organizes these pieces into four layers:</p>
+
+    <figure class="flow-anim-wrap" aria-label="Four-layer OpenAI Agent Stack diagram from Your Application at top down to OpenAI Models at bottom">
+      <div class="flow-anim-head">
+        <h4>Block diagram: OpenAI Agent Stack</h4>
+        <span class="flow-badge">Agents SDK builds on top of Responses API</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 820 265" role="img" aria-label="Four stacked layers: Your Application, Agents SDK, Responses API, and OpenAI Models (GPT-5.5, GPT-5, GPT-4.1)">
+        <defs>
+          <marker id="m5-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#285d47"/>
+          </marker>
+        </defs>
+
+        <!-- Layer 4: Your Application -->
+        <rect x="30" y="14" width="520" height="48" rx="7" fill="#eef3f8" stroke="#9eb5cf"/>
+        <text x="54" y="36" font-size="13.5" font-weight="700" fill="#28352f">Your Application</text>
+        <text x="54" y="52" font-size="11" fill="#626b65">Your code, UI, and custom business logic</text>
+
+        <line x1="290" y1="62" x2="290" y2="76" stroke="#285d47" stroke-width="1.8" marker-end="url(#m5-arr)"/>
+
+        <!-- Layer 3: Agents SDK -->
+        <rect x="30" y="78" width="520" height="48" rx="7" fill="#eaf0e7" stroke="#285d47" stroke-width="1.5"/>
+        <text x="54" y="100" font-size="13.5" font-weight="700" fill="#285d47">Agents SDK</text>
+        <text x="54" y="116" font-size="11" fill="#28352f">High-level Python framework: agent loops, handoffs, guardrails, tracing</text>
+
+        <line x1="290" y1="126" x2="290" y2="140" stroke="#285d47" stroke-width="1.8" marker-end="url(#m5-arr)"/>
+
+        <!-- Layer 2: Responses API -->
+        <rect x="30" y="142" width="520" height="48" rx="7" fill="#fbf2ed" stroke="#c97a57"/>
+        <text x="54" y="164" font-size="13.5" font-weight="700" fill="#8b3d1e">Responses API</text>
+        <text x="54" y="180" font-size="11" fill="#28352f">Flagship core API: stateful conversations, built-in tools, function calling</text>
+
+        <line x1="290" y1="190" x2="290" y2="204" stroke="#285d47" stroke-width="1.8" marker-end="url(#m5-arr)"/>
+
+        <!-- Layer 1: Models -->
+        <rect x="30" y="206" width="520" height="48" rx="7" fill="#28352f"/>
+        <text x="54" y="228" font-size="13.5" font-weight="700" fill="#fff">OpenAI Models</text>
+        <text x="54" y="244" font-size="11" fill="#dce8d9">GPT-5.5 (latest) · GPT-5 (reasoning) · GPT-4.1 (fast non-reasoning)</text>
+
+        <!-- Side note box -->
+        <rect x="578" y="88" width="212" height="96" rx="8" fill="#fff8df" stroke="#b67b1a"/>
+        <text x="596" y="114" font-size="11.5" font-weight="700" fill="#775014">Key design note</text>
+        <text x="596" y="134" font-size="10.8" fill="#28352f">Agents SDK builds on top</text>
+        <text x="596" y="150" font-size="10.8" fill="#28352f">of the Responses API — you</text>
+        <text x="596" y="166" font-size="10.8" fill="#28352f">can also call it directly.</text>
+      </svg>
+    </figure>
+  </section>
+
+  <section id="m5-decision-tree" data-search>
+    <h3 class="note-title">2. Choosing between Responses API &amp; Agents SDK</h3>
+    <p>Neither is "better" — they target different levels of complexity. <strong>Car analogy:</strong> Responses API is building an engine from scratch; Agents SDK is a car with the engine, steering, and safety systems already built in.</p>
+
+    <figure class="flow-anim-wrap" aria-label="Decision tree flowchart for choosing between OpenAI Responses API and Agents SDK">
+      <div class="flow-anim-head">
+        <h4>Decision tree: Responses API vs. Agents SDK</h4>
+        <span class="flow-badge">Start with complexity, not framework hype</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 820 260" role="img" aria-label="Decision tree starting with Do you need multi-step logic? No leads to Responses API simple. Yes leads to Do you need multiple agents, guardrails, or tracing? No leads to Responses API advanced. Yes leads to Agents SDK.">
+        <!-- Start -->
+        <rect x="330" y="10" width="160" height="32" rx="6" fill="#f0f1ea" stroke="#b5bbb4"/>
+        <text x="410" y="31" text-anchor="middle" font-size="12" font-weight="700" fill="#28352f">Start here</text>
+        <line x1="410" y1="42" x2="410" y2="60" stroke="#626b65" stroke-width="1.8"/>
+
+        <!-- Q1 -->
+        <rect x="220" y="60" width="380" height="48" rx="8" fill="#fff8e6" stroke="#c9931e" stroke-width="1.5"/>
+        <text x="410" y="81" text-anchor="middle" font-size="12" font-weight="700" fill="#7c5709">Do you need multi-step logic?</text>
+        <text x="410" y="98" text-anchor="middle" font-size="10.2" fill="#626b65">(chained reasoning, tools, multiple turns)</text>
+
+        <!-- No branch -->
+        <line x1="220" y1="84" x2="140" y2="84" stroke="#285d47" stroke-width="2"/>
+        <line x1="140" y1="84" x2="140" y2="144" stroke="#285d47" stroke-width="2"/>
+        <text x="176" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#285d47">No</text>
+
+        <rect x="36" y="144" width="208" height="62" rx="8" fill="#eaf0e7" stroke="#285d47" stroke-width="1.5"/>
+        <text x="140" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#285d47">Responses API</text>
+        <text x="140" y="189" text-anchor="middle" font-size="10.3" fill="#28352f">Single call in, text out · simplest</text>
+
+        <!-- Yes branch -->
+        <line x1="600" y1="84" x2="630" y2="84" stroke="#ac512e" stroke-width="2"/>
+        <line x1="630" y1="84" x2="630" y2="112" stroke="#ac512e" stroke-width="2"/>
+        <text x="615" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ac512e">Yes</text>
+
+        <!-- Q2 -->
+        <rect x="466" y="112" width="328" height="62" rx="8" fill="#fff8e6" stroke="#c9931e" stroke-width="1.5"/>
+        <text x="630" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c5709">Need any of these?</text>
+        <text x="630" y="148" text-anchor="middle" font-size="10" fill="#28352f">• Multiple agents · Guardrails</text>
+        <text x="630" y="163" text-anchor="middle" font-size="10" fill="#28352f">• Tracing &amp; orchestration</text>
+
+        <!-- Q2 No -->
+        <line x1="548" y1="174" x2="548" y2="196" stroke="#285d47" stroke-width="1.8"/>
+        <line x1="548" y1="196" x2="430" y2="196" stroke="#285d47" stroke-width="1.8"/>
+        <line x1="430" y1="196" x2="430" y2="202" stroke="#285d47" stroke-width="1.8"/>
+        <text x="488" y="190" text-anchor="middle" font-size="10" font-weight="700" fill="#285d47">No</text>
+
+        <rect x="318" y="202" width="224" height="50" rx="8" fill="#eef3f8" stroke="#5b7a9e" stroke-width="1.5"/>
+        <text x="430" y="224" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c4d6e">Responses API (Advanced)</text>
+        <text x="430" y="241" text-anchor="middle" font-size="10" fill="#626b65">You manage the loop manually</text>
+
+        <!-- Q2 Yes -->
+        <line x1="704" y1="174" x2="704" y2="202" stroke="#285d47" stroke-width="1.8"/>
+        <text x="720" y="191" font-size="10" font-weight="700" fill="#285d47">Yes</text>
+
+        <rect x="594" y="202" width="204" height="50" rx="8" fill="#285d47"/>
+        <text x="696" y="224" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Agents SDK</text>
+        <text x="696" y="241" text-anchor="middle" font-size="10" fill="#dce8d9">Framework handles the hard parts</text>
+      </svg>
+    </figure>
+  </section>
+
+  <section id="m5-flight-example" data-search>
+    <h3 class="note-title">3. Example: "Book a flight from Austin to Zurich"</h3>
+    <p>Reusing the Module 1 flight ReAct example (<code>search(Austin, Zurich, [date])</code> returns 3 options: <strong>$620, $740, $890</strong>):</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of Responses API and Agents SDK on flight booking example">
+      <table>
+        <thead><tr><th scope="col">With Responses API (manual)</th><th scope="col">With Agents SDK (built-in)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>You manually call the search tool, process results, call a booking tool, manage retries, and handle failures.</td>
+            <td>The agent plans steps, calls tools, loops automatically, and returns the final result.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="takeaway">
+      <strong>Key takeaway:</strong> With the <strong>Responses API</strong>, <em>you</em> build the loop (the nervous system). With the <strong>Agents SDK</strong>, the loop is built for you.
+    </div>
+  </section>
+
+  <div class="lecture-heading" id="m5-ch3" style="margin-top:28px">
+    <div class="eyebrow">Module 5 · Chapter 3</div>
+    <h2>OpenAI Responses API</h2>
+  </div>
+
+  <section id="m5-resp-intro" data-search>
+    <h3 class="note-title">1. What it is, setup &amp; simplest call</h3>
+    <div class="definition">
+      <p><strong>Responses API</strong> (released March 2025) is OpenAI's flagship API going forward — replacing and improving both the older <strong>Chat Completions API</strong> and <strong>Assistants API</strong>.</p>
+    </div>
+    <ul>
+      <li><strong>5 key features:</strong> simpler input/output · conversation chaining (<code>previous_response_id</code>) · 1-line built-in tools · model-driven tool usage · improved performance &amp; caching.</li>
+      <li><strong>Setup:</strong> <code>pip install openai</code> → get API key from <code>platform.openai.com</code> → set <code>OPENAI_API_KEY</code> (Mac: <code>export OPENAI_API_KEY=sk-...</code> · Windows: <code>set OPENAI_API_KEY=sk-...</code>).</li>
+    </ul>
+
+    <pre tabindex="0"><code class="language-python">from openai import OpenAI
+
+client = OpenAI()  # Reads OPENAI_API_KEY from env automatically
+
+response = client.responses.create(
+    model="gpt-4.1",
+    input="Explain what an AI agent is in one paragraph.",  # Plain string!
+)
+
+print(response.output_text)  # Direct shortcut to text</code></pre>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of Responses API and Chat Completions API">
+      <table>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Responses API (new)</th><th scope="col">Chat Completions API (old)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Input</th><td><code>input="Your prompt"</code> (plain string or structured)</td><td><code>messages=[{"role": "user", "content": "..."}]</code></td></tr>
+          <tr><th scope="row">Output text</th><td><code>response.output_text</code></td><td><code>response.choices[0].message.content</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="m5-resp-chaining" data-search>
+    <h3 class="note-title">2. Conversation chaining (server-side state)</h3>
+    <p>Instead of resending the entire conversation history on every turn (which wastes tokens and bandwidth), pass <strong><code>previous_response_id=resp1.id</code></strong>. OpenAI stores the chain server-side and walks back to recover context — especially useful when tools return large payloads.</p>
+
+    <figure class="flow-anim-wrap" aria-label="Diagram showing Turn 1 resp1 linked via resp1.id to Turn 2 resp2 server-side">
+      <div class="flow-anim-head">
+        <h4>Flow diagram: server-side chain with <code>previous_response_id</code></h4>
+        <span class="flow-badge">No need to resend old messages</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 820 110" role="img" aria-label="resp1 stores Turn 1 on OpenAI servers; arrow labeled previous_response_id=resp1.id links to resp2 which recalls Alice and engineering/hiking">
+        <defs>
+          <marker id="m5-c3-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#285d47"/>
+          </marker>
+        </defs>
+        <rect x="24" y="18" width="280" height="72" rx="8" fill="#eef3f8" stroke="#5b7a9e"/>
+        <text x="164" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c4d6e">Turn 1 · resp1</text>
+        <text x="164" y="60" text-anchor="middle" font-size="10.5" fill="#28352f">"Hi! I'm Alice, engineer who loves hiking."</text>
+        <text x="164" y="77" text-anchor="middle" font-size="9.5" fill="#626b65">Saved on OpenAI servers (resp1.id)</text>
+
+        <line class="flow-line" x1="304" y1="54" x2="498" y2="54" stroke="#285d47" stroke-width="2" marker-end="url(#m5-c3-arr)"/>
+        <text x="401" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#285d47">previous_response_id=resp1.id</text>
+        <text x="401" y="70" text-anchor="middle" font-size="9.5" fill="#626b65">links conversation chain</text>
+
+        <rect x="504" y="18" width="292" height="72" rx="8" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="650" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#285d47">Turn 2 · resp2</text>
+        <text x="650" y="60" text-anchor="middle" font-size="10.5" fill="#28352f">"What is my name and what do I do?"</text>
+        <text x="650" y="77" text-anchor="middle" font-size="9.5" fill="#285d47">→ "Alice, engineer who loves hiking."</text>
+      </svg>
+    </figure>
+
+    <pre tabindex="0"><code class="language-python">resp1 = client.responses.create(
+    model="gpt-4.1",
+    input="Hi! My name is Alice. I'm an engineer who loves hiking.",
+)
+
+resp2 = client.responses.create(
+    model="gpt-4.1",
+    input="What is my name and what do I do for work?",
+    previous_response_id=resp1.id,  # Chains the conversation server-side
+)
+
+print(resp2.output_text)
+# Your name is Alice and you are an engineer who loves hiking.</code></pre>
+  </section>
+
+  <section id="m5-resp-tools" data-search>
+    <h3 class="note-title">3. Built-in tools (model-callable, 1 line)</h3>
+    <p>Add a tool dictionary to <code>tools=[...]</code> and OpenAI handles execution — the model automatically decides <strong>when</strong> to call it.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Built-in tools in OpenAI Responses API">
+      <table>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Config</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Web Search</th><td><code>{"type": "web_search"}</code></td><td>Search the internet for current information.</td></tr>
+          <tr><th scope="row">File Search</th><td><code>{"type": "file_search"}</code></td><td>Search through documents uploaded to OpenAI (RAG).</td></tr>
+          <tr><th scope="row">Code Interpreter</th><td><code>{"type": "code_interpreter"}</code></td><td>Write and execute Python code (e.g., data analysis).</td></tr>
+          <tr><th scope="row">Computer Use</th><td><code>{"type": "computer_use_preview"}</code></td><td>Control a computer interface (experimental/beta).</td></tr>
+          <tr><th scope="row">Image Generation</th><td><code>{"type": "image_generation"}</code></td><td>Generate images via DALL-E.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <pre tabindex="0"><code class="language-python"># Example 1: Current events → model triggers web search
+response = client.responses.create(
+    model="gpt-4.1",
+    tools=[{"type": "web_search"}],  # One line to enable!
+    input="What are the latest developments in AI this week?",
+)
+
+# Example 2: Known fact → model answers directly (skips search)
+response2 = client.responses.create(
+    model="gpt-4.1",
+    tools=[{"type": "web_search"}],
+    input="What is the capital of France?",
+)</code></pre>
+    <div class="takeaway">
+      <strong>Takeaway:</strong> Responses API gives you <strong>simple string input/output</strong>, <strong>server-side conversation chaining</strong> (<code>previous_response_id</code>), and <strong>1-line built-in tools</strong> where the model decides when to search or execute.
+    </div>
+  </section>
+
+  <div class="lecture-heading" id="m5-ch4" style="margin-top:28px">
+    <div class="eyebrow">Module 5 · Chapter 4</div>
+    <h2>OpenAI Agents SDK</h2>
+  </div>
+
+  <section id="m5-sdk-concepts" data-search>
+    <h3 class="note-title">1. Six key concepts</h3>
+    <div class="definition">
+      <p><strong>OpenAI Agents SDK</strong> is a lightweight Python framework built on top of the <strong>Responses API</strong> for defining agents, managing tool usage, and building multi-agent systems.</p>
+    </div>
+
+    <pre tabindex="0"><code class="language-bash">python3 -m pip install -U openai-agents</code></pre>
+    <p class="code-caption">Use <code>python3 -m pip</code> (not bare <code>pip</code>) so the package installs into the same Python environment that runs your script — avoiding <code>ModuleNotFoundError: No module named 'agents'</code>.</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Six key concepts in OpenAI Agents SDK">
+      <table>
+        <thead><tr><th scope="col">Concept</th><th scope="col">Role</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Agent</th><td><strong>LLM + instructions + tools</strong> (the blueprint — name = job title, instructions = job description).</td></tr>
+          <tr><th scope="row">Runner</th><td><strong>Executes the agent loop</strong> — calls the LLM, executes tool calls, and repeats until done.</td></tr>
+          <tr><th scope="row">Tools</th><td>Python functions the agent can call to gather data or take actions.</td></tr>
+          <tr><th scope="row">Handoffs</th><td>Transfer control from one agent to another — ideal for specialized multi-agent teams.</td></tr>
+          <tr><th scope="row">Guardrails</th><td>Validate inputs and outputs to keep agents safe and on topic.</td></tr>
+          <tr><th scope="row">Tracing</th><td>Built-in debugging to inspect every step the agent took and every tool it called.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="m5-sdk-first-agent" data-search>
+    <h3 class="note-title">2. Your first agent (3 lines of core logic)</h3>
+    <p><code>Runner.run_sync()</code> is the synchronous entry point (for async code, use <code>await Runner.run(...)</code>). Read the final answer from <code>result.final_output</code>.</p>
+
+    <pre tabindex="0"><code class="language-python">from agents import Agent, Runner
+
+# Step 1: Define the agent (name + instructions + model)
+agent = Agent(
+    name="Quick Helper",
+    instructions="Give very brief, one-sentence answers.",
+    model="gpt-4.1-mini",  # Faster, cheaper model
+)
+
+# Step 2: Run the agent (Runner handles the full loop)
+result = Runner.run_sync(agent, "When did humans land on the moon?")
+
+# Step 3: Read the final output
+print(result.final_output)</code></pre>
+    <p class="code-caption">Tip: if your <code>OPENAI_API_KEY</code> is stored in a <code>.env</code> file, call <code>load_dotenv()</code> before running the agent.</p>
+  </section>
+
+  <section id="m5-sdk-flow" data-search>
+    <h3 class="note-title">3. Under the hood: your code vs. SDK loop</h3>
+
+    <figure class="flow-anim-wrap" aria-label="Flowchart showing Steps 1-3 in user code, the automatic loop inside OpenAI Agents SDK calling Responses API, and Step 4 printing final_output">
+      <div class="flow-anim-head">
+        <h4>Flow diagram: what you write vs. what the SDK runs</h4>
+        <span class="flow-badge">Runner calls Responses API under the hood</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 820 260" role="img" aria-label="Left column Your Code has Import, Define Agent, and Runner.run_sync handoff. Right column Inside the SDK runs Responses API, checks if LLM wants a tool call (loops if yes), generates final answer, and returns to Step 4 print(result.final_output).">
+        <defs>
+          <marker id="m5-c4-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#285d47"/>
+          </marker>
+          <marker id="m5-c4-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#ac512e"/>
+          </marker>
+        </defs>
+
+        <!-- Left box: YOUR CODE -->
+        <rect x="18" y="14" width="320" height="232" rx="9" fill="#f7f9f5" stroke="#b4c8b5" stroke-dasharray="5 3"/>
+        <text x="34" y="34" font-size="10.5" font-weight="700" fill="#285d47">YOUR CODE (Steps 1–3)</text>
+
+        <rect x="38" y="48" width="280" height="44" rx="6" fill="#eef3f8" stroke="#9eb5cf"/>
+        <text x="178" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#28352f">1. Import</text>
+        <text x="178" y="83" text-anchor="middle" font-size="10" fill="#626b65">from agents import Agent, Runner</text>
+
+        <line x1="178" y1="92" x2="178" y2="108" stroke="#285d47" stroke-width="1.6" marker-end="url(#m5-c4-arr)"/>
+
+        <rect x="38" y="110" width="280" height="48" rx="6" fill="#f0edf8" stroke="#9f94c4"/>
+        <text x="178" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#3a2f63">2. Define Agent</text>
+        <text x="178" y="146" text-anchor="middle" font-size="10" fill="#626b65">name (title) + instructions (job desc)</text>
+
+        <line x1="178" y1="158" x2="178" y2="174" stroke="#285d47" stroke-width="1.6" marker-end="url(#m5-c4-arr)"/>
+
+        <rect x="38" y="176" width="280" height="50" rx="6" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="178" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#285d47">3. Runner.run_sync(agent, input)</text>
+        <text x="178" y="214" text-anchor="middle" font-size="10" fill="#626b65">Hands execution off to Agents SDK</text>
+
+        <!-- Handoff arrow -->
+        <line class="flow-line" x1="318" y1="201" x2="404" y2="68" stroke="#285d47" stroke-width="2" marker-end="url(#m5-c4-arr)"/>
+        <text x="366" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="#285d47" transform="rotate(-56 366 118)">hands off</text>
+
+        <!-- Right box: INSIDE THE SDK -->
+        <rect x="394" y="14" width="408" height="172" rx="9" fill="#fbfaf6" stroke="#9eb5cf" stroke-dasharray="5 3"/>
+        <text x="410" y="34" font-size="10.5" font-weight="700" fill="#2c4d6e">INSIDE THE SDK (automatic loop)</text>
+
+        <rect x="414" y="46" width="280" height="40" rx="6" fill="#eef3f8" stroke="#5b7a9e"/>
+        <text x="554" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2c4d6e">Send instructions + input to LLM</text>
+        <text x="554" y="79" text-anchor="middle" font-size="9.5" fill="#626b65">Calls OpenAI Responses API under the hood</text>
+
+        <line x1="554" y1="86" x2="554" y2="98" stroke="#285d47" stroke-width="1.6" marker-end="url(#m5-c4-arr)"/>
+
+        <rect x="414" y="100" width="280" height="36" rx="6" fill="#fff8e6" stroke="#c9931e"/>
+        <text x="554" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c5709">Does the LLM want a tool call?</text>
+
+        <!-- Loop back arrow (Yes) -->
+        <path d="M694,118 L754,118 L754,66 L700,66" fill="none" stroke="#ac512e" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#m5-c4-o)"/>
+        <text x="758" y="88" font-size="9.5" font-weight="700" fill="#ac512e">Yes</text>
+        <text x="758" y="101" font-size="8.8" fill="#626b65">run tool</text>
+        <text x="758" y="112" font-size="8.8" fill="#626b65">&amp; loop</text>
+
+        <line x1="554" y1="136" x2="554" y2="147" stroke="#285d47" stroke-width="1.6" marker-end="url(#m5-c4-arr)"/>
+        <text x="572" y="145" font-size="9.5" font-weight="700" fill="#285d47">No</text>
+
+        <rect x="414" y="148" width="280" height="28" rx="6" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="554" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#285d47">LLM generates final text response</text>
+
+        <!-- Return to Step 4 -->
+        <line class="flow-line delay-2" x1="554" y1="176" x2="554" y2="196" stroke="#285d47" stroke-width="2" marker-end="url(#m5-c4-arr)"/>
+
+        <rect x="394" y="198" width="408" height="48" rx="8" fill="#fbf2ed" stroke="#c97a57"/>
+        <text x="598" y="219" text-anchor="middle" font-size="12" font-weight="700" fill="#8b3d1e">4. Read the result (your code)</text>
+        <text x="598" y="236" text-anchor="middle" font-size="10.5" fill="#28352f"><code>print(result.final_output)</code></text>
+      </svg>
+    </figure>
+
+    <div class="takeaway">
+      <strong>Secret sauce:</strong> <code>Runner.run_sync()</code> implements the entire agent loop — deciding when to call the LLM (via Responses API), when to execute tools, when to continue, and when to stop.
+    </div>
+  </section>
 </div>
 </details>
 
-<footer class="footer">Source: supplied Oracle Agentic AI Foundations lecture transcripts and slides — Course Introduction; What is an AI Agent?; AI Agent Core Components; Reasoning Patterns; Building Your First AI Agent; Safety and Guardrails; Module 1 Summary. Framework takeaway summarized from our discussion. Module 2: Introduction to LangChain transcript and slides; chains analogy added for clarification. Technical references linked beside the chain notes. Code Walkthrough: LangChain Building Blocks — supplied transcript and companion Python source. Module 3: LangChain Agent Under the Hood (Parts 1 &amp; 2) — supplied transcript and 10 lecture slides. Module 4: Introduction to MCP — AI Engineering Handbook (mcp.html), MCP Core Components, Add MCP Server to Your First Agent (with downloadable mcp_math_server.py and first_agent_with_mcp.py), and Real World MCP Walkthrough.</footer>
+<footer class="footer">Source: supplied Oracle Agentic AI Foundations lecture transcripts and slides — Course Introduction; What is an AI Agent?; AI Agent Core Components; Reasoning Patterns; Building Your First AI Agent; Safety and Guardrails; Module 1 Summary. Framework takeaway summarized from our discussion. Module 2: Introduction to LangChain transcript and slides; chains analogy added for clarification. Technical references linked beside the chain notes. Code Walkthrough: LangChain Building Blocks — supplied transcript and companion Python source. Module 3: LangChain Agent Under the Hood (Parts 1 &amp; 2) — supplied transcript and 10 lecture slides. Module 4: Introduction to MCP — AI Engineering Handbook (mcp.html), MCP Core Components, Add MCP Server to Your First Agent (with downloadable mcp_math_server.py and first_agent_with_mcp.py), and Real World MCP Walkthrough. Module 5: OpenAI Responses API &amp; Agents SDK Basics — Ch 1 (agenda), Ch 2 (OpenAI Agent Stack), Ch 3 (OpenAI Responses API), and Ch 4 (OpenAI Agents SDK).</footer>
 </main></div>
 <script>
 (()=>{'use strict';
