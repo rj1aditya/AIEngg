@@ -24,7 +24,7 @@ pre{max-width:100%;overflow-x:auto;background:#1f2b31;color:#eef3ee;border-radiu
 <body>
 <a class="skip" href="#main">Skip to notes</a>
 <div class="layout">
-<aside aria-label="Course navigation"><div class="brand"><span>ORACLE</span> / CLASS NOTES</div><div class="module-index"><details class="index-group"><summary>Course Introduction</summary><nav aria-label="Course introduction topics"><a href="#agentic-ai">What is agentic AI?</a><a href="#modules">Course modules</a></nav></details><details class="index-group" id="module-1-index"><summary>Module 1 · Introduction to AI Agents</summary><details class="lecture-index"><summary>What is an AI Agent?</summary><nav aria-label="What is an AI Agent? topics"><a href="#ai-agent">Definition & components</a><a href="#llm-vs-agent">LLM vs. AI agent</a><a href="#execution-loop">Execution loop</a><a href="#flight-example">Flight search example</a></nav></details><details class="lecture-index"><summary>AI Agent Core Components</summary><nav aria-label="AI Agent Core Components topics"><a href="#core-components">Three core components</a><a href="#llm-engine">LLM: reasoning engine</a><a href="#tools-calling">Tools & function calling</a><a href="#orchestration">Loop: orchestration</a></nav></details><details class="lecture-index"><summary>Reasoning Patterns</summary><nav aria-label="Reasoning Patterns topics"><a href="#reasoning-patterns">Three reasoning patterns</a><a href="#chain-of-thought">Chain of Thought</a><a href="#react-pattern">ReAct</a><a href="#tree-of-thought">Tree of Thought</a></nav></details><details class="lecture-index"><summary>Building Your First AI Agent</summary><nav aria-label="Building Your First AI Agent topics"><a href="#agent-frameworks">Agent frameworks</a><a href="#first-agent-build">Four build steps</a><a href="#tool-anatomy">Anatomy of a tool</a><a href="#agent-assembly">Create & invoke</a><a href="#math-agent-examples">Execution examples</a></nav></details><details class="lecture-index"><summary>Safety and Guardrails</summary><nav aria-label="Safety and Guardrails topics"><a href="#agent-threats">Five agent threats</a><a href="#defense-in-depth">Defense in depth</a><a href="#risk-routing">Risk-based routing</a><a href="#security-incidents">Lecture attack examples</a></nav></details><details class="lecture-index" open><summary>Module 1 Summary</summary><nav aria-label="Module 1 summary topics"><a href="#module-1-summary">Key takeaways</a><a href="#framework-takeaway">Framework doubt · summary</a></nav></details><details class="lecture-index"><summary>Hands-on Practice Guide</summary><nav aria-label="Hands-on practice guide topics"><a href="#hands-on-guide">Start-to-end guide</a><a href="#practice-setup">Setup & API key</a><a href="#practice-code">Complete agent code</a><a href="#python-collections">★ Python collections cheat sheet</a><a href="#invoke-explained">★ invoke & messages explained</a><a href="#message-dictionary-types">★ Message dictionary types</a><a href="#practice-run">Run & inspect tool calls</a><a href="#practice-troubleshooting">Troubleshooting</a></nav></details></details><details class="index-group" id="module-2-index" open><summary>Module 2 · LangChain for AI Agents</summary><nav aria-label="Module 2 topics"><a href="#module-2">Course scope</a></nav><details class="lecture-index" open><summary>Introduction to LangChain</summary><nav aria-label="Introduction to LangChain topics"><a href="#langchain-intro">What is LangChain?</a><a href="#langchain-ecosystem">Ecosystem</a><a href="#langchain-models-prompts">Models & prompt templates</a><a href="#langchain-chains">Chains: connecting the pieces</a><a href="#chains-analogy">Chains explained simply</a></nav></details><details class="lecture-index" open><summary>Code Walkthrough: Building Blocks</summary><nav aria-label="LangChain building blocks code walkthrough topics"><a href="#building-blocks-walkthrough">Setup & walkthrough</a><a href="#walkthrough-memory">Memory & history</a><a href="#building-blocks-source">Expandable companion code</a></nav></details></details><details class="index-group" id="module-3-index" open><summary>Module 3 · LangChain Agent Under the Hood</summary><details class="lecture-index" open><summary>Overview &amp; Animation</summary><nav aria-label="Module 3 overview topics"><a href="#m3-overview">Behind agent.invoke()</a><a href="#m3-recap">What LangChain hides</a></nav></details><details class="lecture-index" open><summary>Part 1 · First Tool Call (Steps 1–6)</summary><nav aria-label="Module 3 part 1 steps"><a href="#m3-step-1">1. User runs Python code</a><a href="#m3-step-2">2. LangChain calls Model API</a><a href="#m3-step-3">3. Tool Call #1 (multiply)</a><a href="#m3-step-4">4. Parse &amp; registry lookup</a><a href="#m3-step-5">5. Execute multiply()</a><a href="#m3-step-6">6. Return Tool #1 result</a></nav></details><details class="lecture-index"><summary>Part 2 · Chained Call &amp; Exit (Steps 7–9)</summary><nav aria-label="Module 3 part 2 steps"><a href="#m3-step-7">7. Tool Call #2 (divide)</a><a href="#m3-step-8">8. Execute divide()</a><a href="#m3-step-9">9. Return result &amp; exit loop</a></nav></details></details><details class="index-group" id="module-4-index" open><summary>Module 4 · Introduction to MCP</summary><nav aria-label="Module 4 MCP topics"><a href="#m4-handbook">AI Handbook: MCP (Part 1)</a><a href="mcp.html">Open mcp.html ↗</a></nav><details class="lecture-index"><summary>MCP Core Components</summary><nav aria-label="MCP Core Components topics"><a href="#m4-primitives">1. Core primitives</a><a href="#m4-lifecycle">2. Connection lifecycle</a><a href="#m4-jsonrpc">3. JSON-RPC 2.0</a><a href="#m4-tool-methods">4. tools/list &amp; tools/call</a><a href="#m4-transports">5. Transport mechanisms</a></nav></details><details class="lecture-index" open><summary>Add MCP Server to First Agent</summary><nav aria-label="Add MCP Server to First Agent topics"><a href="#m4-before-after">1. Two separate files</a><a href="#m4-server-code">2. mcp_math_server.py</a><a href="#m4-client-code">3. first_agent_with_mcp.py</a><a href="#m4-flow-shift">4. Responsibility shift</a><a href="#m4-when-mcp">5. When to use MCP</a></nav></details></details></div><p class="side-note">Select a module or lesson to expand or collapse its index.</p></aside>
+<aside aria-label="Course navigation"><div class="brand"><span>ORACLE</span> / CLASS NOTES</div><div class="module-index"><details class="index-group"><summary>Course Introduction</summary><nav aria-label="Course introduction topics"><a href="#agentic-ai">What is agentic AI?</a><a href="#modules">Course modules</a></nav></details><details class="index-group" id="module-1-index"><summary>Module 1 · Introduction to AI Agents</summary><details class="lecture-index"><summary>What is an AI Agent?</summary><nav aria-label="What is an AI Agent? topics"><a href="#ai-agent">Definition & components</a><a href="#llm-vs-agent">LLM vs. AI agent</a><a href="#execution-loop">Execution loop</a><a href="#flight-example">Flight search example</a></nav></details><details class="lecture-index"><summary>AI Agent Core Components</summary><nav aria-label="AI Agent Core Components topics"><a href="#core-components">Three core components</a><a href="#llm-engine">LLM: reasoning engine</a><a href="#tools-calling">Tools & function calling</a><a href="#orchestration">Loop: orchestration</a></nav></details><details class="lecture-index"><summary>Reasoning Patterns</summary><nav aria-label="Reasoning Patterns topics"><a href="#reasoning-patterns">Three reasoning patterns</a><a href="#chain-of-thought">Chain of Thought</a><a href="#react-pattern">ReAct</a><a href="#tree-of-thought">Tree of Thought</a></nav></details><details class="lecture-index"><summary>Building Your First AI Agent</summary><nav aria-label="Building Your First AI Agent topics"><a href="#agent-frameworks">Agent frameworks</a><a href="#first-agent-build">Four build steps</a><a href="#tool-anatomy">Anatomy of a tool</a><a href="#agent-assembly">Create & invoke</a><a href="#math-agent-examples">Execution examples</a></nav></details><details class="lecture-index"><summary>Safety and Guardrails</summary><nav aria-label="Safety and Guardrails topics"><a href="#agent-threats">Five agent threats</a><a href="#defense-in-depth">Defense in depth</a><a href="#risk-routing">Risk-based routing</a><a href="#security-incidents">Lecture attack examples</a></nav></details><details class="lecture-index" open><summary>Module 1 Summary</summary><nav aria-label="Module 1 summary topics"><a href="#module-1-summary">Key takeaways</a><a href="#framework-takeaway">Framework doubt · summary</a></nav></details><details class="lecture-index"><summary>Hands-on Practice Guide</summary><nav aria-label="Hands-on practice guide topics"><a href="#hands-on-guide">Start-to-end guide</a><a href="#practice-setup">Setup & API key</a><a href="#practice-code">Complete agent code</a><a href="#python-collections">★ Python collections cheat sheet</a><a href="#invoke-explained">★ invoke & messages explained</a><a href="#message-dictionary-types">★ Message dictionary types</a><a href="#practice-run">Run & inspect tool calls</a><a href="#practice-troubleshooting">Troubleshooting</a></nav></details></details><details class="index-group" id="module-2-index" open><summary>Module 2 · LangChain for AI Agents</summary><nav aria-label="Module 2 topics"><a href="#module-2">Course scope</a></nav><details class="lecture-index" open><summary>Introduction to LangChain</summary><nav aria-label="Introduction to LangChain topics"><a href="#langchain-intro">What is LangChain?</a><a href="#langchain-ecosystem">Ecosystem</a><a href="#langchain-models-prompts">Models & prompt templates</a><a href="#langchain-chains">Chains: connecting the pieces</a><a href="#chains-analogy">Chains explained simply</a></nav></details><details class="lecture-index" open><summary>Code Walkthrough: Building Blocks</summary><nav aria-label="LangChain building blocks code walkthrough topics"><a href="#building-blocks-walkthrough">Setup & walkthrough</a><a href="#walkthrough-memory">Memory & history</a><a href="#building-blocks-source">Expandable companion code</a></nav></details></details><details class="index-group" id="module-3-index" open><summary>Module 3 · LangChain Agent Under the Hood</summary><details class="lecture-index" open><summary>Overview &amp; Animation</summary><nav aria-label="Module 3 overview topics"><a href="#m3-overview">Behind agent.invoke()</a><a href="#m3-recap">What LangChain hides</a></nav></details><details class="lecture-index" open><summary>Part 1 · First Tool Call (Steps 1–6)</summary><nav aria-label="Module 3 part 1 steps"><a href="#m3-step-1">1. User runs Python code</a><a href="#m3-step-2">2. LangChain calls Model API</a><a href="#m3-step-3">3. Tool Call #1 (multiply)</a><a href="#m3-step-4">4. Parse &amp; registry lookup</a><a href="#m3-step-5">5. Execute multiply()</a><a href="#m3-step-6">6. Return Tool #1 result</a></nav></details><details class="lecture-index"><summary>Part 2 · Chained Call &amp; Exit (Steps 7–9)</summary><nav aria-label="Module 3 part 2 steps"><a href="#m3-step-7">7. Tool Call #2 (divide)</a><a href="#m3-step-8">8. Execute divide()</a><a href="#m3-step-9">9. Return result &amp; exit loop</a></nav></details></details><details class="index-group" id="module-4-index" open><summary>Module 4 · Introduction to MCP</summary><nav aria-label="Module 4 MCP topics"><a href="#m4-handbook">AI Handbook: MCP (Part 1)</a><a href="mcp.html">Open mcp.html ↗</a></nav><details class="lecture-index"><summary>MCP Core Components</summary><nav aria-label="MCP Core Components topics"><a href="#m4-primitives">1. Core primitives</a><a href="#m4-lifecycle">2. Connection lifecycle</a><a href="#m4-jsonrpc">3. JSON-RPC 2.0</a><a href="#m4-tool-methods">4. tools/list &amp; tools/call</a><a href="#m4-transports">5. Transport mechanisms</a></nav></details><details class="lecture-index"><summary>Add MCP Server to First Agent</summary><nav aria-label="Add MCP Server to First Agent topics"><a href="#m4-before-after">1. Two separate files</a><a href="#m4-server-code">2. mcp_math_server.py</a><a href="#m4-client-code">3. first_agent_with_mcp.py</a><a href="#m4-flow-shift">4. Responsibility shift</a><a href="#m4-when-mcp">5. When to use MCP</a></nav></details><details class="lecture-index" open><summary>Real World MCP Walkthrough</summary><nav aria-label="Real World MCP Walkthrough topics"><a href="#m4-real-world-summary">Summary &amp; Fetch example</a></nav></details></details><details class="index-group" id="module-5-index" open><summary>Module 5 · OpenAI Responses API &amp; Agents SDK Basics</summary><nav aria-label="Module 5 topics"><a href="#m5-overview">1. Module intro &amp; agenda</a></nav></details></div><p class="side-note">Select a module or lesson to expand or collapse its index.</p></aside>
 <main id="main">
 <div class="topbar"><span>ORACLE AGENTIC AI FOUNDATIONS</span><button id="print" type="button">Print / Save PDF</button></div>
 <header><div class="eyebrow">Oracle Agentic AI Foundations</div><h1>Agentic AI — Class Notes</h1><p class="subtitle">Lecture 01 · Course Introduction</p></header>
@@ -1226,7 +1226,7 @@ id        = "call_001"</code></pre>
   <span class="chapter-head">
     <span class="eyebrow">Module 4 · Model Context Protocol</span>
     <span class="chapter-title">Introduction to MCP</span>
-    <span class="chapter-meta">AI Engineering Handbook (Part 1) · MCP Core Components · Add MCP Server to Your First Agent</span>
+    <span class="chapter-meta">AI Engineering Handbook (Part 1) · Core Components · Add MCP Server · Real World Walkthrough</span>
   </span>
   <span class="toggle-icon" aria-hidden="true"></span>
 </summary>
@@ -1740,10 +1740,129 @@ if __name__ == "__main__":
       <strong>Practical rule:</strong> for simple local math functions, MCP is <strong>overkill</strong> — plain Python <code>@tool</code> is simpler and faster. MCP really shines when tools are <strong>external or reusable</strong>: databases (without embedding drivers), developer tools (GitHub, Jira), communication (Slack, email), or remote file/cloud systems.
     </div>
   </section>
+
+  <div class="lecture-heading" id="m4-real-world" style="margin-top:28px">
+    <div class="eyebrow">Module 4 · Chapter 4</div>
+    <h2>Real World MCP Walkthrough</h2>
+  </div>
+
+  <section id="m4-real-world-summary" data-search>
+    <h3 class="note-title">Using a third-party MCP server (free <code>mcp-server-fetch</code> example)</h3>
+    <div class="definition">
+      <p><strong>Key shift:</strong> In production you usually <strong>only write the client</strong>. Third parties publish the MCP server — you interact strictly through the protocol (<code>tools/list</code>, <code>tools/call</code>, and errors), never by editing server code or calling HTTP APIs directly. <code>mcp-server-fetch</code> is <strong>100% free, MIT-licensed, and needs no API key</strong>.</p>
+    </div>
+
+    <figure class="flow-anim-wrap" aria-label="Architecture diagram showing Python MCP client connected via local stdio to mcp-server-fetch which fetches public web pages over HTTPS">
+      <div class="flow-anim-head">
+        <h4>Client → local MCP server → public web (HTTPS)</h4>
+        <span class="flow-badge">Your code never makes HTTP requests directly</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 820 112" role="img" aria-label="Three boxes: Python MCP Client connected via local stdio to mcp-server-fetch (official MCP PyPI server via uvx), connected via HTTPS to any public webpage">
+        <defs>
+          <marker id="m4-c4-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#285d47"/>
+          </marker>
+        </defs>
+
+        <rect x="20" y="20" width="215" height="68" rx="7" fill="#eef3f8" stroke="#9eb5cf"/>
+        <text x="127" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#28352f">Your Python File</text>
+        <text x="127" y="66" text-anchor="middle" font-size="10.5" fill="#626b65">MCP client (you own)</text>
+
+        <line class="flow-line" x1="235" y1="54" x2="296" y2="54" stroke="#285d47" stroke-width="2" marker-end="url(#m4-c4-g)"/>
+        <text x="266" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#285d47">stdio</text>
+        <text x="266" y="72" text-anchor="middle" font-size="9" fill="#626b65">(local)</text>
+
+        <rect x="300" y="20" width="248" height="68" rx="7" fill="#fff8e6" stroke="#c9931e"/>
+        <text x="424" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#7c5709">mcp-server-fetch</text>
+        <text x="424" y="64" text-anchor="middle" font-size="10" fill="#626b65">Official PyPI server · via uvx</text>
+
+        <line class="flow-line delay-2" x1="548" y1="54" x2="609" y2="54" stroke="#285d47" stroke-width="2" marker-end="url(#m4-c4-g)"/>
+        <text x="579" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#285d47">HTTPS</text>
+        <text x="579" y="72" text-anchor="middle" font-size="9" fill="#626b65">(internet)</text>
+
+        <rect x="613" y="20" width="187" height="68" rx="7" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="706" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#285d47">Public Webpage</text>
+        <text x="706" y="66" text-anchor="middle" font-size="10" fill="#626b65">e.g. example.com → Markdown</text>
+      </svg>
+    </figure>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Fetch MCP Server quick summary">
+      <table>
+        <thead><tr><th scope="col">Published by</th><th scope="col">Wraps</th><th scope="col">Exposed tool (1)</th><th scope="col">Launched via</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Model Context Protocol</strong> on PyPI (<code>mcp-server-fetch</code>)</td><td>HTTP/HTTPS fetch + HTML → Markdown conversion (free, no key)</td><td><code>fetch</code> (<code>url</code> required; optional <code>max_length</code>, <code>start_index</code>, <code>raw</code>, <code>timeout_ms</code>)</td><td><code>uvx</code> (Python's <code>npx</code> — downloads, caches &amp; runs isolated)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="code-disclosure" id="fetch-mcp-disclosure" open>
+      <summary>Runnable client code: <code>real_world_fetch_mcp.py</code></summary>
+      <div class="code-body">
+        <a class="code-download" href="assets/real_world_fetch_mcp.py" download>Download real_world_fetch_mcp.py</a>
+        <pre tabindex="0"><code class="language-python">import asyncio
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+async def main():
+    server_params = StdioServerParameters(
+        command="uvx",
+        args=["mcp-server-fetch"],
+    )
+
+    async with stdio_client(server_params) as (read, write):
+        async with ClientSession(read, write) as session:
+            await session.initialize()                         # Phase 1: Handshake
+            tools = await session.list_tools()                 # Phase 2: tools/list
+            print([t.name for t in tools.tools])               # ['fetch']
+
+            res = await session.call_tool(                     # Phase 3: tools/call
+                "fetch",
+                arguments={"url": "https://example.com", "max_length": 500},
+            )
+            print(res.content[0].text)
+
+asyncio.run(main())</code></pre>
+      </div>
+    </details>
+
+    <ul>
+      <li><strong>Stays the same:</strong> client shape, <code>JSON-RPC 2.0</code>, <code>stdio</code>, <code>tools/list</code>, and <code>tools/call</code>.</li>
+      <li><strong>Changes:</strong> who owns the server (third-party vendor/community vs. you) and what external system it wraps.</li>
+      <li><strong><code>stdio</code> vs. <code>HTTPS</code>:</strong> your script talks to the local MCP subprocess over <strong><code>stdio</code></strong>; the <strong><code>HTTPS</code></strong> fetch happens inside <code>mcp-server-fetch</code>.</li>
+    </ul>
+  </section>
 </div>
 </details>
 
-<footer class="footer">Source: supplied Oracle Agentic AI Foundations lecture transcripts and slides — Course Introduction; What is an AI Agent?; AI Agent Core Components; Reasoning Patterns; Building Your First AI Agent; Safety and Guardrails; Module 1 Summary. Framework takeaway summarized from our discussion. Module 2: Introduction to LangChain transcript and slides; chains analogy added for clarification. Technical references linked beside the chain notes. Code Walkthrough: LangChain Building Blocks — supplied transcript and companion Python source. Module 3: LangChain Agent Under the Hood (Parts 1 &amp; 2) — supplied transcript and 10 lecture slides. Module 4: Introduction to MCP — AI Engineering Handbook (mcp.html), MCP Core Components notes, and Add MCP Server to Your First Agent (with downloadable mcp_math_server.py and first_agent_with_mcp.py).</footer>
+<details class="chapter-disclosure" id="module-5-chapter" open>
+<summary>
+  <span class="chapter-head">
+    <span class="eyebrow">Module 5 · OpenAI Agent Stack</span>
+    <span class="chapter-title">OpenAI Responses API and Agents SDK Basics</span>
+    <span class="chapter-meta">Chapter 1: Module intro &amp; 7-topic agenda</span>
+  </span>
+  <span class="toggle-icon" aria-hidden="true"></span>
+</summary>
+<div class="chapter-body">
+  <section id="m5-overview" data-search>
+    <h3 class="note-title">Chapter 1 · Module Intro &amp; Agenda</h3>
+    <div class="definition">
+      <p><strong>Module 5</strong> covers OpenAI's native agent stack — moving from framework-based LangChain loops to the <strong>OpenAI Responses API</strong> and <strong>OpenAI Agents SDK</strong>.</p>
+    </div>
+    <ol class="example-steps" style="margin-top:16px">
+      <li><strong>OpenAI Agent Stack</strong></li>
+      <li><strong>OpenAI Responses API</strong></li>
+      <li><strong>OpenAI Agents SDK</strong></li>
+      <li><strong>Tools and Function Calling</strong></li>
+      <li><strong>Multi-Agent Systems with Handoffs</strong></li>
+      <li><strong>Guardrails and Safety</strong></li>
+      <li><strong>Putting it all together</strong></li>
+    </ol>
+  </section>
+</div>
+</details>
+
+<footer class="footer">Source: supplied Oracle Agentic AI Foundations lecture transcripts and slides — Course Introduction; What is an AI Agent?; AI Agent Core Components; Reasoning Patterns; Building Your First AI Agent; Safety and Guardrails; Module 1 Summary. Framework takeaway summarized from our discussion. Module 2: Introduction to LangChain transcript and slides; chains analogy added for clarification. Technical references linked beside the chain notes. Code Walkthrough: LangChain Building Blocks — supplied transcript and companion Python source. Module 3: LangChain Agent Under the Hood (Parts 1 &amp; 2) — supplied transcript and 10 lecture slides. Module 4: Introduction to MCP — AI Engineering Handbook (mcp.html), MCP Core Components, Add MCP Server to Your First Agent (with downloadable mcp_math_server.py and first_agent_with_mcp.py), and Real World MCP Walkthrough.</footer>
 </main></div>
 <script>
 (()=>{'use strict';
