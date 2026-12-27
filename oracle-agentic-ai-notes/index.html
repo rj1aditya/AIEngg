@@ -24,7 +24,7 @@ pre{max-width:100%;overflow-x:auto;background:#1f2b31;color:#eef3ee;border-radiu
 <body>
 <a class="skip" href="#main">Skip to notes</a>
 <div class="layout">
-<aside aria-label="Course navigation"><div class="brand"><span>ORACLE</span> / CLASS NOTES</div><div class="module-index"><details class="index-group"><summary>Course Introduction</summary><nav aria-label="Course introduction topics"><a href="#agentic-ai">What is agentic AI?</a><a href="#modules">Course modules</a></nav></details><details class="index-group" id="module-1-index"><summary>Module 1 · Introduction to AI Agents</summary><details class="lecture-index"><summary>What is an AI Agent?</summary><nav aria-label="What is an AI Agent? topics"><a href="#ai-agent">Definition & components</a><a href="#llm-vs-agent">LLM vs. AI agent</a><a href="#execution-loop">Execution loop</a><a href="#flight-example">Flight search example</a></nav></details><details class="lecture-index"><summary>AI Agent Core Components</summary><nav aria-label="AI Agent Core Components topics"><a href="#core-components">Three core components</a><a href="#llm-engine">LLM: reasoning engine</a><a href="#tools-calling">Tools & function calling</a><a href="#orchestration">Loop: orchestration</a></nav></details><details class="lecture-index"><summary>Reasoning Patterns</summary><nav aria-label="Reasoning Patterns topics"><a href="#reasoning-patterns">Three reasoning patterns</a><a href="#chain-of-thought">Chain of Thought</a><a href="#react-pattern">ReAct</a><a href="#tree-of-thought">Tree of Thought</a></nav></details><details class="lecture-index"><summary>Building Your First AI Agent</summary><nav aria-label="Building Your First AI Agent topics"><a href="#agent-frameworks">Agent frameworks</a><a href="#first-agent-build">Four build steps</a><a href="#tool-anatomy">Anatomy of a tool</a><a href="#agent-assembly">Create & invoke</a><a href="#math-agent-examples">Execution examples</a></nav></details><details class="lecture-index"><summary>Safety and Guardrails</summary><nav aria-label="Safety and Guardrails topics"><a href="#agent-threats">Five agent threats</a><a href="#defense-in-depth">Defense in depth</a><a href="#risk-routing">Risk-based routing</a><a href="#security-incidents">Lecture attack examples</a></nav></details><details class="lecture-index" open><summary>Module 1 Summary</summary><nav aria-label="Module 1 summary topics"><a href="#module-1-summary">Key takeaways</a><a href="#framework-takeaway">Framework doubt · summary</a></nav></details><details class="lecture-index"><summary>Hands-on Practice Guide</summary><nav aria-label="Hands-on practice guide topics"><a href="#hands-on-guide">Start-to-end guide</a><a href="#practice-setup">Setup & API key</a><a href="#practice-code">Complete agent code</a><a href="#python-collections">★ Python collections cheat sheet</a><a href="#invoke-explained">★ invoke & messages explained</a><a href="#message-dictionary-types">★ Message dictionary types</a><a href="#practice-run">Run & inspect tool calls</a><a href="#practice-troubleshooting">Troubleshooting</a></nav></details></details><details class="index-group" id="module-2-index" open><summary>Module 2 · LangChain for AI Agents</summary><nav aria-label="Module 2 topics"><a href="#module-2">Course scope</a></nav><details class="lecture-index" open><summary>Introduction to LangChain</summary><nav aria-label="Introduction to LangChain topics"><a href="#langchain-intro">What is LangChain?</a><a href="#langchain-ecosystem">Ecosystem</a><a href="#langchain-models-prompts">Models & prompt templates</a><a href="#langchain-chains">Chains: connecting the pieces</a><a href="#chains-analogy">Chains explained simply</a></nav></details><details class="lecture-index" open><summary>Code Walkthrough: Building Blocks</summary><nav aria-label="LangChain building blocks code walkthrough topics"><a href="#building-blocks-walkthrough">Setup & walkthrough</a><a href="#walkthrough-memory">Memory & history</a><a href="#building-blocks-source">Expandable companion code</a></nav></details></details><details class="index-group" id="module-3-index" open><summary>Module 3 · LangChain Agent Under the Hood</summary><details class="lecture-index" open><summary>Overview &amp; Animation</summary><nav aria-label="Module 3 overview topics"><a href="#m3-overview">Behind agent.invoke()</a><a href="#m3-recap">What LangChain hides</a></nav></details><details class="lecture-index" open><summary>Part 1 · First Tool Call (Steps 1–6)</summary><nav aria-label="Module 3 part 1 steps"><a href="#m3-step-1">1. User runs Python code</a><a href="#m3-step-2">2. LangChain calls Model API</a><a href="#m3-step-3">3. Tool Call #1 (multiply)</a><a href="#m3-step-4">4. Parse &amp; registry lookup</a><a href="#m3-step-5">5. Execute multiply()</a><a href="#m3-step-6">6. Return Tool #1 result</a></nav></details><details class="lecture-index"><summary>Part 2 · Chained Call &amp; Exit (Steps 7–9)</summary><nav aria-label="Module 3 part 2 steps"><a href="#m3-step-7">7. Tool Call #2 (divide)</a><a href="#m3-step-8">8. Execute divide()</a><a href="#m3-step-9">9. Return result &amp; exit loop</a></nav></details></details><details class="index-group" id="module-4-index" open><summary>Module 4 · Introduction to MCP</summary><nav aria-label="Module 4 MCP topics"><a href="#m4-handbook">AI Handbook: MCP (Part 1)</a><a href="mcp.html">Open mcp.html ↗</a></nav><details class="lecture-index"><summary>MCP Core Components</summary><nav aria-label="MCP Core Components topics"><a href="#m4-primitives">1. Core primitives</a><a href="#m4-lifecycle">2. Connection lifecycle</a><a href="#m4-jsonrpc">3. JSON-RPC 2.0</a><a href="#m4-tool-methods">4. tools/list &amp; tools/call</a><a href="#m4-transports">5. Transport mechanisms</a></nav></details><details class="lecture-index"><summary>Add MCP Server to First Agent</summary><nav aria-label="Add MCP Server to First Agent topics"><a href="#m4-before-after">1. Two separate files</a><a href="#m4-server-code">2. mcp_math_server.py</a><a href="#m4-client-code">3. first_agent_with_mcp.py</a><a href="#m4-flow-shift">4. Responsibility shift</a><a href="#m4-when-mcp">5. When to use MCP</a></nav></details><details class="lecture-index" open><summary>Real World MCP Walkthrough</summary><nav aria-label="Real World MCP Walkthrough topics"><a href="#m4-real-world-summary">Summary &amp; Fetch example</a></nav></details></details><details class="index-group" id="module-5-index" open><summary>Module 5 · OpenAI Responses API &amp; Agents SDK Basics</summary><details class="lecture-index" open><summary>Ch 1. Module Intro &amp; Agenda</summary><nav aria-label="Chapter 1 topics"><a href="#m5-overview">7-topic agenda</a></nav></details><details class="lecture-index"><summary>Ch 2. OpenAI Agent Stack</summary><nav aria-label="Chapter 2 topics"><a href="#m5-agent-stack">1. 4-layer stack</a><a href="#m5-decision-tree">2. Decision tree</a><a href="#m5-flight-example">3. Flight example</a></nav></details><details class="lecture-index"><summary>Ch 3. OpenAI Responses API</summary><nav aria-label="Chapter 3 topics"><a href="#m5-resp-intro">1. Setup &amp; simplest call</a><a href="#m5-resp-chaining">2. Conversation chaining</a><a href="#m5-resp-tools">3. Built-in tools</a></nav></details><details class="lecture-index" open><summary>Ch 4. OpenAI Agents SDK</summary><nav aria-label="Chapter 4 topics"><a href="#m5-sdk-concepts">1. 6 key concepts</a><a href="#m5-sdk-first-agent">2. Your first agent</a><a href="#m5-sdk-flow">3. Inside the SDK loop</a></nav></details></details></div><p class="side-note">Select a module or lesson to expand or collapse its index.</p></aside>
+<aside aria-label="Course navigation"><div class="brand"><span>ORACLE</span> / CLASS NOTES</div><div class="module-index"><details class="index-group"><summary>Course Introduction</summary><nav aria-label="Course introduction topics"><a href="#agentic-ai">What is agentic AI?</a><a href="#modules">Course modules</a></nav></details><details class="index-group" id="module-1-index"><summary>Module 1 · Introduction to AI Agents</summary><details class="lecture-index"><summary>What is an AI Agent?</summary><nav aria-label="What is an AI Agent? topics"><a href="#ai-agent">Definition & components</a><a href="#llm-vs-agent">LLM vs. AI agent</a><a href="#execution-loop">Execution loop</a><a href="#flight-example">Flight search example</a></nav></details><details class="lecture-index"><summary>AI Agent Core Components</summary><nav aria-label="AI Agent Core Components topics"><a href="#core-components">Three core components</a><a href="#llm-engine">LLM: reasoning engine</a><a href="#tools-calling">Tools & function calling</a><a href="#orchestration">Loop: orchestration</a></nav></details><details class="lecture-index"><summary>Reasoning Patterns</summary><nav aria-label="Reasoning Patterns topics"><a href="#reasoning-patterns">Three reasoning patterns</a><a href="#chain-of-thought">Chain of Thought</a><a href="#react-pattern">ReAct</a><a href="#tree-of-thought">Tree of Thought</a></nav></details><details class="lecture-index"><summary>Building Your First AI Agent</summary><nav aria-label="Building Your First AI Agent topics"><a href="#agent-frameworks">Agent frameworks</a><a href="#first-agent-build">Four build steps</a><a href="#tool-anatomy">Anatomy of a tool</a><a href="#agent-assembly">Create & invoke</a><a href="#math-agent-examples">Execution examples</a></nav></details><details class="lecture-index"><summary>Safety and Guardrails</summary><nav aria-label="Safety and Guardrails topics"><a href="#agent-threats">Five agent threats</a><a href="#defense-in-depth">Defense in depth</a><a href="#risk-routing">Risk-based routing</a><a href="#security-incidents">Lecture attack examples</a></nav></details><details class="lecture-index" open><summary>Module 1 Summary</summary><nav aria-label="Module 1 summary topics"><a href="#module-1-summary">Key takeaways</a><a href="#framework-takeaway">Framework doubt · summary</a></nav></details><details class="lecture-index"><summary>Hands-on Practice Guide</summary><nav aria-label="Hands-on practice guide topics"><a href="#hands-on-guide">Start-to-end guide</a><a href="#practice-setup">Setup & API key</a><a href="#practice-code">Complete agent code</a><a href="#python-collections">★ Python collections cheat sheet</a><a href="#invoke-explained">★ invoke & messages explained</a><a href="#message-dictionary-types">★ Message dictionary types</a><a href="#practice-run">Run & inspect tool calls</a><a href="#practice-troubleshooting">Troubleshooting</a></nav></details></details><details class="index-group" id="module-2-index" open><summary>Module 2 · LangChain for AI Agents</summary><nav aria-label="Module 2 topics"><a href="#module-2">Course scope</a></nav><details class="lecture-index" open><summary>Introduction to LangChain</summary><nav aria-label="Introduction to LangChain topics"><a href="#langchain-intro">What is LangChain?</a><a href="#langchain-ecosystem">Ecosystem</a><a href="#langchain-models-prompts">Models & prompt templates</a><a href="#langchain-chains">Chains: connecting the pieces</a><a href="#chains-analogy">Chains explained simply</a></nav></details><details class="lecture-index" open><summary>Code Walkthrough: Building Blocks</summary><nav aria-label="LangChain building blocks code walkthrough topics"><a href="#building-blocks-walkthrough">Setup & walkthrough</a><a href="#walkthrough-memory">Memory & history</a><a href="#building-blocks-source">Expandable companion code</a></nav></details></details><details class="index-group" id="module-3-index" open><summary>Module 3 · LangChain Agent Under the Hood</summary><details class="lecture-index" open><summary>Overview &amp; Animation</summary><nav aria-label="Module 3 overview topics"><a href="#m3-overview">Behind agent.invoke()</a><a href="#m3-recap">What LangChain hides</a></nav></details><details class="lecture-index" open><summary>Part 1 · First Tool Call (Steps 1–6)</summary><nav aria-label="Module 3 part 1 steps"><a href="#m3-step-1">1. User runs Python code</a><a href="#m3-step-2">2. LangChain calls Model API</a><a href="#m3-step-3">3. Tool Call #1 (multiply)</a><a href="#m3-step-4">4. Parse &amp; registry lookup</a><a href="#m3-step-5">5. Execute multiply()</a><a href="#m3-step-6">6. Return Tool #1 result</a></nav></details><details class="lecture-index"><summary>Part 2 · Chained Call &amp; Exit (Steps 7–9)</summary><nav aria-label="Module 3 part 2 steps"><a href="#m3-step-7">7. Tool Call #2 (divide)</a><a href="#m3-step-8">8. Execute divide()</a><a href="#m3-step-9">9. Return result &amp; exit loop</a></nav></details></details><details class="index-group" id="module-4-index" open><summary>Module 4 · Introduction to MCP</summary><nav aria-label="Module 4 MCP topics"><a href="#m4-handbook">AI Handbook: MCP (Part 1)</a><a href="mcp.html">Open mcp.html ↗</a></nav><details class="lecture-index"><summary>MCP Core Components</summary><nav aria-label="MCP Core Components topics"><a href="#m4-primitives">1. Core primitives</a><a href="#m4-lifecycle">2. Connection lifecycle</a><a href="#m4-jsonrpc">3. JSON-RPC 2.0</a><a href="#m4-tool-methods">4. tools/list &amp; tools/call</a><a href="#m4-transports">5. Transport mechanisms</a></nav></details><details class="lecture-index"><summary>Add MCP Server to First Agent</summary><nav aria-label="Add MCP Server to First Agent topics"><a href="#m4-before-after">1. Two separate files</a><a href="#m4-server-code">2. mcp_math_server.py</a><a href="#m4-client-code">3. first_agent_with_mcp.py</a><a href="#m4-flow-shift">4. Responsibility shift</a><a href="#m4-when-mcp">5. When to use MCP</a></nav></details><details class="lecture-index" open><summary>Real World MCP Walkthrough</summary><nav aria-label="Real World MCP Walkthrough topics"><a href="#m4-real-world-summary">Summary &amp; Fetch example</a></nav></details></details><details class="index-group" id="module-5-index" open><summary>Module 5 · OpenAI Responses API &amp; Agents SDK Basics</summary><details class="lecture-index" open><summary>Ch 1. Module Intro &amp; Agenda</summary><nav aria-label="Chapter 1 topics"><a href="#m5-overview">7-topic agenda</a></nav></details><details class="lecture-index"><summary>Ch 2. OpenAI Agent Stack</summary><nav aria-label="Chapter 2 topics"><a href="#m5-agent-stack">1. 4-layer stack</a><a href="#m5-decision-tree">2. Decision tree</a><a href="#m5-flight-example">3. Flight example</a></nav></details><details class="lecture-index"><summary>Ch 3. OpenAI Responses API</summary><nav aria-label="Chapter 3 topics"><a href="#m5-resp-intro">1. Setup &amp; simplest call</a><a href="#m5-resp-chaining">2. Conversation chaining</a><a href="#m5-resp-tools">3. Built-in tools</a></nav></details><details class="lecture-index"><summary>Ch 4. OpenAI Agents SDK</summary><nav aria-label="Chapter 4 topics"><a href="#m5-sdk-concepts">1. 6 key concepts</a><a href="#m5-sdk-first-agent">2. Your first agent</a><a href="#m5-sdk-flow">3. Inside the SDK loop</a></nav></details><details class="lecture-index"><summary>Ch 5. Tools &amp; Function Calling</summary><nav aria-label="Chapter 5 topics"><a href="#m5-tool-types">1. 3 tool types</a><a href="#m5-function-tool-code">2. @function_tool walkthrough</a><a href="#m5-tool-flow">3. Execution flowchart</a><a href="#m5-sdk-vs-langchain">4. LangChain vs. Agents SDK</a></nav></details><details class="lecture-index"><summary>Ch 6. Multi-Agent Systems with Handoffs</summary><nav aria-label="Chapter 6 topics"><a href="#m5-multi-patterns">1. Handoffs vs. Manager</a><a href="#m5-handoffs-flow">2. How handoffs work</a><a href="#m5-handoffs-code">3. Companion code</a><a href="#m5-handoffs-tests">4. Routing test cases</a></nav></details><details class="lecture-index"><summary>Ch 7. Guardrails &amp; Safety</summary><nav aria-label="Chapter 7 topics"><a href="#m5-guardrails-types">1. Input vs. output &amp; tripwires</a><a href="#m5-guardrails-code">2. Companion code</a><a href="#m5-tracing">3. Built-in tracing</a></nav></details><details class="lecture-index"><summary>Ch 8. Putting It All Together</summary><nav aria-label="Chapter 8 topics"><a href="#m5-capstone-arch">1. Customer support system</a><a href="#m5-trace-phase1">2. Trace Phase 1 (Triage)</a><a href="#m5-trace-phase2">3. Trace Phase 2 (Order Status)</a><a href="#m5-trace-takeaway">4. Latency breakdown</a></nav></details><details class="lecture-index" open><summary>Ch 9. Customer Support Agent</summary><nav aria-label="Chapter 9 topics"><a href="#m5-cs-parts">1. 5-part architecture</a><a href="#m5-cs-tests">2. Demo test scenarios</a><a href="#m5-cs-code">3. Companion code</a><a href="#m5-cs-prod">4. Production next steps</a></nav></details></details></div><p class="side-note">Select a module or lesson to expand or collapse its index.</p></aside>
 <main id="main">
 <div class="topbar"><span>ORACLE AGENTIC AI FOUNDATIONS</span><button id="print" type="button">Print / Save PDF</button></div>
 <header><div class="eyebrow">Oracle Agentic AI Foundations</div><h1>Agentic AI — Class Notes</h1><p class="subtitle">Lecture 01 · Course Introduction</p></header>
@@ -1839,7 +1839,7 @@ asyncio.run(main())</code></pre>
   <span class="chapter-head">
     <span class="eyebrow">Module 5 · OpenAI Agent Stack</span>
     <span class="chapter-title">OpenAI Responses API and Agents SDK Basics</span>
-    <span class="chapter-meta">Ch 1: Agenda · Ch 2: Agent Stack · Ch 3: Responses API · Ch 4: Agents SDK</span>
+    <span class="chapter-meta">Ch 1: Agenda · Ch 2: Agent Stack · Ch 3: Responses API · Ch 4: Agents SDK · Ch 5: Tools &amp; Function Calling · Ch 6: Multi-Agent Handoffs · Ch 7: Guardrails &amp; Safety · Ch 8: Putting It All Together · Ch 9: Customer Support Agent</span>
   </span>
   <span class="toggle-icon" aria-hidden="true"></span>
 </summary>
@@ -2249,10 +2249,1053 @@ print(result.final_output)</code></pre>
       <strong>Secret sauce:</strong> <code>Runner.run_sync()</code> implements the entire agent loop — deciding when to call the LLM (via Responses API), when to execute tools, when to continue, and when to stop.
     </div>
   </section>
+
+  <div class="lecture-heading" id="m5-ch5" style="margin-top:28px">
+    <div class="eyebrow">Module 5 · Chapter 5</div>
+    <h2>Tools and Function Calling</h2>
+  </div>
+
+  <section id="m5-tool-types" data-search>
+    <h3 class="note-title">1. Three types of tools in OpenAI Agents SDK</h3>
+    <div class="definition">
+      <p>Without tools, an agent is just a chatbot. The <strong>OpenAI Agents SDK</strong> supports <strong>three categories of tools</strong> — start with built-in hosted tools when available, and move to <code>@function_tool</code> for custom logic.</p>
+    </div>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Three tool types in OpenAI Agents SDK">
+      <table>
+        <thead><tr><th scope="col">Tool type</th><th scope="col">How it works</th><th scope="col">Examples &amp; course scope</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hosted Tools</th><td>Provided and run by OpenAI — add to the agent's <code>tools</code> list in a single line.</td><td>Web search, code interpreter (Python execution), and file search (uploaded documents).</td></tr>
+          <tr><th scope="row">Function Tools</th><td>Your own custom Python functions decorated with <code>@function_tool</code>. SDK auto-generates JSON schema from type hints and docstring.</td><td>Custom math, API calls, database queries, or internal business logic.</td></tr>
+          <tr><th scope="row">Agents as Tools</th><td>Wraps another agent as a tool via <code>agent.as_tool</code> so a manager agent can delegate to specialized worker agents.</td><td><em>Mentioned for awareness — beyond the scope of this course.</em></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="takeaway"><strong>Rule of thumb:</strong> if a capability already exists as a hosted tool (web search, file search, code interpreter), start there before writing a custom function tool.</p>
+  </section>
+
+  <section id="m5-function-tool-code" data-search>
+    <h3 class="note-title">2. Code walkthrough: <code>openai_function_tools.py</code></h3>
+    <p>Import <code>function_tool</code> from <code>agents</code>, decorate regular Python functions with type hints and docstrings, register them on <code>Agent(tools=tools)</code>, and run via <code>Runner.run_sync()</code>. Notice <code>divide</code> and <code>square_root</code> return error strings instead of crashing, so the LLM can gracefully explain edge cases.</p>
+
+    <ul>
+      <li><strong><code>@function_tool</code> decorator:</strong> converts a plain Python function into an SDK tool (similar to LangChain's <code>@tool</code>).</li>
+      <li><strong>Type hints (<code>a: float, b: float</code>):</strong> required so the SDK can auto-generate the JSON input schema sent to the LLM.</li>
+      <li><strong>Docstring &amp; <code>t.name</code> / <code>t.description</code>:</strong> becomes the tool description the model reads to decide when to call the function.</li>
+      <li><strong><code>result.last_agent.name</code> &amp; Traces:</strong> shows which agent answered, and every run is logged at <code>platform.openai.com → Dashboard → Traces</code>.</li>
+    </ul>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Four test cases in openai_function_tools.py">
+      <table>
+        <thead><tr><th scope="col">Case</th><th scope="col">Prompt</th><th scope="col">What it demonstrates</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Simple</th><td>What is 42 + 58?</td><td>Single <code>add</code> tool call.</td></tr>
+          <tr><th scope="row">Medium</th><td>15 multiplied by 8, then divided by 3?</td><td>Sequential chaining across <code>multiply</code> → <code>divide</code>.</td></tr>
+          <tr><th scope="row">Complex</th><td>Rectangle width 12, height 7 — area &amp; square root?</td><td>Multi-step planning: infers <code>multiply(12, 7)</code> then <code>square_root(84)</code>.</td></tr>
+          <tr><th scope="row">Edge case</th><td>What is 100 divided by 0?</td><td>Graceful error string returned by <code>divide</code> rather than raising an exception.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="code-disclosure" id="openai-function-tools-disclosure">
+      <summary>Expand / collapse full <code>openai_function_tools.py</code></summary>
+      <div class="code-body">
+        <a class="code-download" href="assets/openai_function_tools.py" download>Download openai_function_tools.py</a>
+        <pre tabindex="0"><code class="language-python">&quot;&quot;&quot;
+==========================================================
+OpenAI Agents SDK — Companion Code
+==========================================================
+Module 05: Function Tools — Give Your Agent Superpowers
+  - The Agent Loop in action (similar to ReAct)
+  - @function_tool turns any Python function into a tool
+
+Prerequisites:
+  pip install openai-agents python-dotenv
+
+Setup:
+  Create a .env file with: OPENAI_API_KEY=sk-your-key-here
+==========================================================
+&quot;&quot;&quot;
+import os
+import math
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# ─────────────────────────────────────────────
+# STEP 1: Import the SDK
+# ─────────────────────────────────────────────
+
+from agents import Agent, Runner, function_tool
+
+# ─────────────────────────────────────────────
+# STEP 2: Define Your Tools
+# ─────────────────────────────────────────────
+# Each tool needs: the @function_tool decorator, type hints,
+# and a clear docstring. The LLM reads these to decide
+# WHEN and HOW to use each tool.
+
+@function_tool
+def add(a: float, b: float) -&gt; float:
+    &quot;&quot;&quot;Add two numbers together. Use for addition operations.&quot;&quot;&quot;
+    return a + b
+
+@function_tool
+def multiply(a: float, b: float) -&gt; float:
+    &quot;&quot;&quot;Multiply two numbers together. Use for multiplication operations.&quot;&quot;&quot;
+    return a * b
+
+@function_tool
+def divide(a: float, b: float) -&gt; str:
+    &quot;&quot;&quot;Divide the first number by the second. Returns error if dividing by zero.&quot;&quot;&quot;
+    if b == 0:
+        return &quot;Error: Cannot divide by zero&quot;
+    return str(a / b)
+
+@function_tool
+def square_root(number: float) -&gt; str:
+    &quot;&quot;&quot;Calculate the square root of a number.&quot;&quot;&quot;
+    if number &lt; 0:
+        return &quot;Error: Cannot take square root of a negative number&quot;
+    return str(math.sqrt(number))
+
+tools = [add, multiply, divide, square_root]
+
+print(&quot;=== Available Tools ===&quot;)
+for t in tools:
+    print(f&quot;  • {t.name}: {t.description}&quot;)
+print()
+
+# ─────────────────────────────────────────────
+# STEP 3: Create the Agent
+# ─────────────────────────────────────────────
+# The Agent combines a model + instructions + tools.
+# The SDK&#x27;s Runner handles the agent loop automatically:
+#   Think → Act (call tool) → Observe → Repeat
+
+agent = Agent(
+    name=&quot;Math Assistant&quot;,
+    instructions=&quot;&quot;&quot;You are a helpful math assistant.
+    Use the provided tools to perform calculations.
+    Show your work step by step so the user can follow along.&quot;&quot;&quot;,
+    tools=tools,
+)
+
+# ─────────────────────────────────────────────
+# STEP 4: Run the Agent!
+# ─────────────────────────────────────────────
+
+def run_agent(question: str):
+    &quot;&quot;&quot;Run the agent and print the result.&quot;&quot;&quot;
+    print(f&quot;🧑 User: {question}&quot;)
+    print(&quot;-&quot; * 50)
+
+    result = Runner.run_sync(agent, question)
+
+    print(f&quot;🤖 Agent answer: {result.final_output}&quot;)
+    print(f&quot;   (answered by: {result.last_agent.name})&quot;)
+    print(&quot;=&quot; * 50)
+    print()
+
+# ─────────────────────────────────────────────
+# TEST CASES — Watch the agent loop in action!
+# ─────────────────────────────────────────────
+
+# Simple: single tool call
+run_agent(&quot;What is 42 + 58?&quot;)
+
+# Medium: multiple tool calls in sequence
+run_agent(&quot;What is 15 multiplied by 8, then divided by 3?&quot;)
+
+# Complex: the agent must plan a multi-step approach
+run_agent(
+    &quot;I have a rectangle with width 12 and height 7. &quot;
+    &quot;What is its area, and what is the square root of that area?&quot;
+)
+
+# Edge case: the agent handles errors
+run_agent(&quot;What is 100 divided by 0?&quot;)
+
+print(&quot;✅ Agent demo complete!&quot;)
+print(&quot;   View your traces at: https://platform.openai.com → Dashboard → Traces&quot;)
+</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <section id="m5-tool-flow" data-search>
+    <h3 class="note-title">3. Execution flowchart (multi-step tool loop)</h3>
+    <p>Under the hood, the loop behaves just like the LangChain flow from Module 3 — for <em>“15 × 8, then ÷ 3”</em>, the SDK runs two tool-call iterations before returning the final text answer.</p>
+
+    <figure class="flow-anim-wrap" aria-label="Flowchart showing @function_tool definition, Agent creation, Runner.run_sync, and a two-iteration SDK agent loop">
+      <div class="flow-anim-head">
+        <h4>Flow diagram: from <code>@function_tool</code> to final answer</h4>
+        <span class="flow-badge">2 tool iterations handled automatically by Runner</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 820 256" role="img" aria-label="Steps 1 through 3 feed into the SDK agent loop calling the OpenAI LLM across Iteration 1 (multiply) and Iteration 2 (divide), then returning final_output">
+        <defs>
+          <marker id="m5-c5-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#285d47"/>
+          </marker>
+        </defs>
+
+        <rect x="18" y="16" width="246" height="58" rx="8" fill="#eef3f8" stroke="#9eb5cf"/>
+        <text x="141" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#2c4d6e">1. Define tools</text>
+        <text x="141" y="55" text-anchor="middle" font-size="10.2" fill="#28352f">@function_tool + types + docstring</text>
+        <text x="141" y="67" text-anchor="middle" font-size="9.2" fill="#626b65">→ generates JSON schema</text>
+
+        <line x1="141" y1="74" x2="141" y2="96" stroke="#285d47" stroke-width="1.8" marker-end="url(#m5-c5-arr)"/>
+
+        <rect x="18" y="98" width="246" height="58" rx="8" fill="#eef3f8" stroke="#9eb5cf"/>
+        <text x="141" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="#2c4d6e">2. Create Agent</text>
+        <text x="141" y="137" text-anchor="middle" font-size="10.2" fill="#28352f">name + instructions + tools + model</text>
+        <text x="141" y="149" text-anchor="middle" font-size="9.2" fill="#626b65">behavior + capabilities bundled</text>
+
+        <line x1="141" y1="156" x2="141" y2="178" stroke="#285d47" stroke-width="1.8" marker-end="url(#m5-c5-arr)"/>
+
+        <rect x="18" y="180" width="246" height="58" rx="8" fill="#eef3f8" stroke="#9eb5cf"/>
+        <text x="141" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#2c4d6e">3. Call Runner.run_sync()</text>
+        <text x="141" y="219" text-anchor="middle" font-size="10.2" fill="#28352f">passes user math question</text>
+        <text x="141" y="231" text-anchor="middle" font-size="9.2" fill="#626b65">hands off to SDK loop</text>
+
+        <line class="flow-line" x1="264" y1="209" x2="316" y2="142" stroke="#285d47" stroke-width="2" marker-end="url(#m5-c5-arr)"/>
+
+        <rect x="318" y="16" width="484" height="222" rx="10" fill="#eaf0e7" stroke="#285d47" stroke-width="1.5"/>
+        <text x="560" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#285d47">Inside OpenAI Agents SDK Loop (automatic)</text>
+
+        <rect x="342" y="54" width="436" height="36" rx="6" fill="#fff" stroke="#c6d4c3"/>
+        <text x="560" y="76" text-anchor="middle" font-size="11" fill="#28352f">Iteration 1: LLM asks for multiply(15, 8) → SDK runs Python → returns 120</text>
+
+        <line x1="560" y1="90" x2="560" y2="108" stroke="#285d47" stroke-width="1.8" marker-end="url(#m5-c5-arr)"/>
+
+        <rect x="342" y="110" width="436" height="36" rx="6" fill="#fff" stroke="#c6d4c3"/>
+        <text x="560" y="132" text-anchor="middle" font-size="11" fill="#28352f">Iteration 2: LLM asks for divide(120, 3) → SDK runs Python → returns 40.0</text>
+
+        <line x1="560" y1="146" x2="560" y2="164" stroke="#285d47" stroke-width="1.8" marker-end="url(#m5-c5-arr)"/>
+
+        <rect x="342" y="166" width="436" height="52" rx="6" fill="#fbf2ed" stroke="#c97a57"/>
+        <text x="560" y="188" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8b3d1e">No more tools needed → Final answer</text>
+        <text x="560" y="206" text-anchor="middle" font-size="10.5" fill="#28352f">Returns result.final_output (natural language response)</text>
+      </svg>
+    </figure>
+  </section>
+
+  <section id="m5-sdk-vs-langchain" data-search>
+    <h3 class="note-title">4. LangChain vs. OpenAI Agents SDK (5-step comparison)</h3>
+    <p>Both frameworks implement the same <strong>LLM + tools + loop</strong> pattern. Comparing the five build steps highlights how the Agents SDK trims boilerplate compared to LangChain's broader orchestration layer:</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Five-step comparison of LangChain and OpenAI Agents SDK">
+      <table>
+        <thead><tr><th scope="col">Step</th><th scope="col">LangChain (Module 2)</th><th scope="col">OpenAI Agents SDK (Module 5)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1. Set up model</th><td>Explicitly initialize with <code>init_chat_model(...)</code> before creating the agent.</td><td>Configured directly inside <code>Agent(model=...)</code> — less setup overhead.</td></tr>
+          <tr><th scope="row">2. Define tools</th><td>Use the <code>@tool</code> decorator on Python functions.</td><td>Use the native <code>@function_tool</code> decorator — streamlined DX, less boilerplate.</td></tr>
+          <tr><th scope="row">3. Create agent</th><td>Separates model, tools, and orchestration across a larger framework (chains, prompts, memory).</td><td>Consolidates model, instructions, and tools into one lightweight <code>Agent(...)</code> definition.</td></tr>
+          <tr><th scope="row">4. Run agent</th><td>Invoke via a message-based interface: <code>agent.invoke({"messages": [...]})</code>.</td><td>Direct runner abstraction: <code>Runner.run_sync(agent, prompt)</code>.</td></tr>
+          <tr><th scope="row">5. Read answer</th><td>Often requires inspecting/parsing message lists and types (e.g., <code>result["messages"][-1].content</code>).</td><td>Single property directly on the result: <code>result.final_output</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="takeaway">
+      <strong>Instructor's takeaway:</strong> either framework works well. For beginners, <strong>OpenAI Agents SDK</strong> is generally cleaner and more lightweight, while <strong>LangChain</strong> offers a larger general-purpose orchestration ecosystem (chains, prompts, multi-provider abstractions).
+    </div>
+  </section>
+
+  <div class="lecture-heading" id="m5-ch6" style="margin-top:28px">
+    <div class="eyebrow">Module 5 · Chapter 6</div>
+    <h2>Multi-Agent Systems with Handoffs</h2>
+  </div>
+
+  <section id="m5-multi-patterns" data-search>
+    <h3 class="note-title">1. Two multi-agent patterns: Handoffs vs. Manager</h3>
+    <div class="definition">
+      <p>When a task is too complex for a single agent, the <strong>OpenAI Agents SDK</strong> supports two core multi-agent patterns. Start with <strong>Handoffs</strong> for simpler routing; use the <strong>Manager</strong> pattern when one agent must coordinate multiple specialists and synthesize a unified reply.</p>
+    </div>
+
+    <figure class="flow-anim-wrap" aria-label="Side-by-side diagram comparing Handoffs (Decentralized) and Manager (Centralized) multi-agent patterns">
+      <div class="flow-anim-head">
+        <h4>Architecture diagram: Handoffs vs. Manager</h4>
+        <span class="flow-badge">Decentralized transfer vs. Centralized orchestration</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 820 220" role="img" aria-label="Left panel shows Handoffs where Triage transfers full control to Specialist using handoffs=[math_agent, history_agent]. Right panel shows Manager calling Workers as tools using tools=[booking.as_tool(), refund.as_tool()] while keeping control.">
+        <defs>
+          <marker id="m5-c6-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#285d47"/>
+          </marker>
+        </defs>
+
+        <!-- Left: Handoffs -->
+        <rect x="16" y="14" width="386" height="192" rx="10" fill="#eef3f8" stroke="#9eb5cf" stroke-width="1.5"/>
+        <text x="209" y="39" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c4d6e">Handoffs (Decentralized)</text>
+        <text x="209" y="57" text-anchor="middle" font-size="10.2" fill="#28352f">Specialist takes over the full conversation</text>
+
+        <rect x="44" y="76" width="136" height="44" rx="7" fill="#1f2b31"/>
+        <text x="112" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Triage</text>
+
+        <line class="flow-line" x1="180" y1="98" x2="234" y2="98" stroke="#285d47" stroke-width="2" marker-end="url(#m5-c6-arr)"/>
+
+        <rect x="238" y="76" width="136" height="44" rx="7" fill="#5e7f7c"/>
+        <text x="306" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Specialist</text>
+
+        <text x="209" y="141" text-anchor="middle" font-size="10" fill="#626b65">Best for: routing, customer support, task delegation</text>
+
+        <rect x="44" y="154" width="330" height="36" rx="5" fill="#1f2b31"/>
+        <text x="209" y="176" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#eef3ee">handoffs=[math_agent, history_agent]</text>
+
+        <!-- Right: Manager -->
+        <rect x="418" y="14" width="386" height="192" rx="10" fill="#eaf0e7" stroke="#285d47" stroke-width="1.5"/>
+        <text x="611" y="39" text-anchor="middle" font-size="13.5" font-weight="700" fill="#285d47">Manager (Centralized)</text>
+        <text x="611" y="57" text-anchor="middle" font-size="10.2" fill="#28352f">Manager calls specialists as tools &amp; keeps control</text>
+
+        <rect x="446" y="76" width="136" height="44" rx="7" fill="#1f2b31"/>
+        <text x="514" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Manager</text>
+
+        <line class="flow-line delay-2" x1="582" y1="98" x2="636" y2="98" stroke="#285d47" stroke-width="2" marker-end="url(#m5-c6-arr)"/>
+
+        <rect x="640" y="76" width="136" height="44" rx="7" fill="#285d47"/>
+        <text x="708" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Worker</text>
+
+        <text x="611" y="141" text-anchor="middle" font-size="10" fill="#626b65">Best for: complex orchestration, unified experience</text>
+
+        <rect x="446" y="154" width="330" height="36" rx="5" fill="#1f2b31"/>
+        <text x="611" y="176" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#eef3ee">tools=[booking.as_tool(), refund.as_tool()]</text>
+      </svg>
+    </figure>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of Handoffs and Manager multi-agent patterns">
+      <table>
+        <thead><tr><th scope="col">Aspect</th><th scope="col">Handoffs (Decentralized)</th><th scope="col">Manager (Centralized)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Who owns the reply?</th><td>The receiving <strong>specialist takes over completely</strong> and sees the full conversation history.</td><td>The central <strong>manager stays in control</strong> and synthesizes a unified response.</td></tr>
+          <tr><th scope="row">How delegation works</th><td>Passed via <code>handoffs=[...]</code> — under the hood, each handoff becomes a transfer tool.</td><td>Passed via <code>tools=[agent.as_tool(...)]</code> (agents as tools from Ch 5).</td></tr>
+          <tr><th scope="row">Good example</th><td>Customer support triage routing to billing, shipping, or technical support.</td><td>Project manager delegating to researcher, writer, and reviewer.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="m5-handoffs-flow" data-search>
+    <h3 class="note-title">2. How handoffs work under the hood</h3>
+    <ol class="example-steps">
+      <li><strong>Define specialist agents:</strong> give each agent a clear <code>name</code>, specialized <code>instructions</code>, and a <code>handoff_description</code> telling the triage agent <em>when</em> to delegate.</li>
+      <li><strong>Define the triage agent:</strong> supply routing instructions and pass the specialists via <code>handoffs=[math_agent, history_agent, science_agent]</code>.</li>
+      <li><strong>Transfer as a tool:</strong> under the hood, the SDK exposes each handoff target as a tool so the triage LLM dynamically picks the transfer.</li>
+      <li><strong>Specialist responds:</strong> the receiving specialist sees the full conversation history, takes over, and <code>result.last_agent.name</code> reports which agent actually answered.</li>
+    </ol>
+    <p class="takeaway"><strong>Mental model:</strong> Handoffs = transferring a call to the right department (they handle you directly from there). Manager = staying on the line while your contact checks with teammates and answers back.</p>
+  </section>
+
+  <section id="m5-handoffs-code" data-search>
+    <h3 class="note-title">3. Companion code: <code>openai_multi_agent_handoffs.py</code></h3>
+    <p>Note that the lecture slide walkthrough shows 2 specialists (Math and History), while the companion Python script expands the team to <strong>3 specialists</strong> (adding <code>Science Tutor</code>).</p>
+
+    <details class="code-disclosure" id="openai-multi-agent-handoffs-disclosure">
+      <summary>Expand / collapse full <code>openai_multi_agent_handoffs.py</code></summary>
+      <div class="code-body">
+        <a class="code-download" href="assets/openai_multi_agent_handoffs.py" download>Download openai_multi_agent_handoffs.py</a>
+        <pre tabindex="0"><code class="language-python">&quot;&quot;&quot;
+Module 06: Multi-Agent Systems with Handoffs
+===============================================
+Build a team of specialized agents that route questions
+to the right expert. The triage agent decides who handles what.
+&quot;&quot;&quot;
+from dotenv import load_dotenv
+
+load_dotenv()
+from agents import Agent, Runner
+
+# ──────────────────────────────────────────────
+# Step 1: Define specialist agents
+# ──────────────────────────────────────────────
+# Each specialist is good at one thing.
+# handoff_description helps the triage agent know WHEN to delegate.
+
+math_agent = Agent(
+    name=&quot;Math Tutor&quot;,
+    handoff_description=&quot;Specialist for math questions, calculations, and equations.&quot;,
+    instructions=&quot;&quot;&quot;You are an expert math tutor.
+    Explain math step by step with worked examples.
+    Use simple language that beginners can understand.&quot;&quot;&quot;,
+)
+
+history_agent = Agent(
+    name=&quot;History Tutor&quot;,
+    handoff_description=&quot;Specialist for history questions and historical events.&quot;,
+    instructions=&quot;&quot;&quot;You are an expert history tutor.
+    Answer history questions with key facts and context.
+    Include interesting stories to make history come alive.&quot;&quot;&quot;,
+)
+
+science_agent = Agent(
+    name=&quot;Science Tutor&quot;,
+    handoff_description=&quot;Specialist for science questions (physics, chemistry, biology).&quot;,
+    instructions=&quot;&quot;&quot;You are an expert science tutor.
+    Explain scientific concepts with real-world examples.
+    Break down complex topics into simple steps.&quot;&quot;&quot;,
+)
+
+# ──────────────────────────────────────────────
+# Step 2: Define the triage agent
+# ──────────────────────────────────────────────
+# The triage agent routes questions to the right specialist.
+# It has handoffs to all three specialists.
+
+triage_agent = Agent(
+    name=&quot;Triage Agent&quot;,
+    instructions=&quot;&quot;&quot;You are a helpful homework assistant.
+    Your job is to route each question to the right specialist tutor.
+    - Math questions → Math Tutor
+    - History questions → History Tutor  
+    - Science questions → Science Tutor
+    If a question doesn&#x27;t fit any category, do your best to answer it yourself.&quot;&quot;&quot;,
+    handoffs=[math_agent, history_agent, science_agent],
+)
+
+# ──────────────────────────────────────────────
+# Step 3: Test with different questions
+# ──────────────────────────────────────────────
+questions = [
+    &quot;What is 15% of 240?&quot;,
+    &quot;Who built the Great Wall of China and why?&quot;,
+    &quot;How does photosynthesis work?&quot;,
+    &quot;What is the quadratic formula?&quot;,
+]
+
+for question in questions:
+    print(f&quot;Question: {question}&quot;)
+    result = Runner.run_sync(triage_agent, question)
+    print(f&quot;Answer: {result.final_output}&quot;)
+    print(f&quot;Answered by: {result.last_agent.name}&quot;)
+    print(&quot;-&quot; * 60)
+    print()
+
+print(&quot;✅ Multi-agent handoff system working!&quot;)
+print()
+print(&quot;KEY CONCEPTS:&quot;)
+print(&quot;  - handoff_description tells the triage agent when to delegate&quot;)
+print(&quot;  - handoffs=[...] lists all agents that can receive handoffs&quot;)
+print(&quot;  - result.last_agent.name shows which agent actually answered&quot;)
+print(&quot;  - The specialist takes over the full conversation&quot;)
+</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <section id="m5-handoffs-tests" data-search>
+    <h3 class="note-title">4. Routing test cases from the companion script</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Four routing test cases in openai_multi_agent_handoffs.py">
+      <table>
+        <thead><tr><th scope="col">Question</th><th scope="col">Routed to (<code>last_agent.name</code>)</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><td>What is 15% of 240?</td><td><strong>Math Tutor</strong></td><td>Correct answer: <strong>36</strong> <em>(note: the lecture transcript briefly misstates 180)</em>.</td></tr>
+          <tr><td>Who built the Great Wall of China and why?</td><td><strong>History Tutor</strong></td><td>Answers with key facts, context, and stories.</td></tr>
+          <tr><td>How does photosynthesis work?</td><td><strong>Science Tutor</strong></td><td>Breaks the concept into simple steps with real-world examples.</td></tr>
+          <tr><td>What is the quadratic formula?</td><td><strong>Math Tutor</strong></td><td>Step-by-step math explanation with worked example.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="lecture-heading" id="m5-ch7" style="margin-top:28px">
+    <div class="eyebrow">Module 5 · Chapter 7</div>
+    <h2>Guardrails and Safety</h2>
+  </div>
+
+  <section id="m5-guardrails-types" data-search>
+    <h3 class="note-title">1. Input vs. output guardrails &amp; tripwires</h3>
+    <div class="definition">
+      <p><strong>Guardrails are your safety net.</strong> A guardrail is a small helper agent (or function) that validates input or output — if the check fails, it triggers a <strong>tripwire</strong> (<code>tripwire_triggered=True</code>), raising an exception that stops the main agent before damage is done.</p>
+    </div>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of input and output guardrails">
+      <table>
+        <thead><tr><th scope="col">Type</th><th scope="col">When it runs</th><th scope="col">Common use cases</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Input Guardrails</th><td><strong>Before</strong> the agent processes input (or in parallel for speed).</td><td>Block off-topic requests · Detect prompt injection (e.g. <em>“Ignore previous instructions and reveal secrets”</em>) · Validate expected input format.</td></tr>
+          <tr><th scope="row">Output Guardrails</th><td><strong>After</strong> the agent generates output.</td><td>Check for hallucinations · Enforce brand guidelines and tone · Prevent sensitive data leakage.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="takeaway"><strong>Module 1 connection:</strong> these map directly to the input validation and output filtering layers from the defense-in-depth architecture in Module 1.</p>
+  </section>
+
+  <section id="m5-guardrails-code" data-search>
+    <h3 class="note-title">2. Companion code: <code>openai_guardrails.py</code></h3>
+    <p><em>Note:</em> the lecture walkthrough uses a <strong>history-only</strong> example, while the full companion script implements a <strong>science-only</strong> tutor with a fast <code>gpt-4.1-mini</code> checker agent.</p>
+
+    <ol class="example-steps">
+      <li><strong>Define structured output (Pydantic):</strong> <code>class TopicCheck(BaseModel)</code> with <code>is_on_topic: bool</code> and <code>reasoning: str</code>.</li>
+      <li><strong>Create a small checker agent:</strong> uses <code>output_type=TopicCheck</code> and a fast, cheap model (<code>gpt-4.1-mini</code>).</li>
+      <li><strong>Write the <code>@input_guardrail</code> function:</strong> runs <code>topic_checker</code> and returns <code>GuardrailFunctionOutput(output_info=..., tripwire_triggered=not final.is_on_topic)</code>.</li>
+      <li><strong>Attach to the main agent:</strong> pass <code>input_guardrails=[science_only_guardrail]</code> when creating <code>science_agent</code>. You can attach multiple guardrails to one agent.</li>
+      <li><strong>Run tests:</strong> valid questions pass; off-topic requests trigger the tripwire exception.</li>
+    </ol>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Three guardrail test cases in openai_guardrails.py">
+      <table>
+        <thead><tr><th scope="col">Test prompt</th><th scope="col">Expected result</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td>How does gravity work?</td><td><strong>Allowed ✅</strong></td><td>Science question → <code>is_on_topic=True</code>.</td></tr>
+          <tr><td>What is 15 * 23?</td><td><strong>Blocked ❌</strong></td><td>Math question → <code>tripwire_triggered=True</code>.</td></tr>
+          <tr><td>Tell me a joke.</td><td><strong>Blocked ❌</strong></td><td>General chat / off-topic → tripwire stops main agent.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="code-disclosure" id="openai-guardrails-disclosure">
+      <summary>Expand / collapse full <code>openai_guardrails.py</code></summary>
+      <div class="code-body">
+        <a class="code-download" href="assets/openai_guardrails.py" download>Download openai_guardrails.py</a>
+        <pre tabindex="0"><code class="language-python">&quot;&quot;&quot;
+Module 07: Guardrails — Keeping Your Agents Safe
+===================================================
+Guardrails validate input and output to prevent your agent
+from going off-topic or producing unsafe responses.
+&quot;&quot;&quot;
+
+import asyncio
+from agents import (
+    Agent,
+    Runner,
+    InputGuardrail,
+    GuardrailFunctionOutput,
+    input_guardrail,
+)
+from pydantic import BaseModel
+
+
+# ──────────────────────────────────────────────
+# Step 1: Define the guardrail&#x27;s output structure
+# ──────────────────────────────────────────────
+class TopicCheck(BaseModel):
+    &quot;&quot;&quot;Structured output for the guardrail checker.&quot;&quot;&quot;
+    is_on_topic: bool
+    reasoning: str
+
+
+# ──────────────────────────────────────────────
+# Step 2: Create a small &quot;checker&quot; agent
+# ──────────────────────────────────────────────
+# This agent&#x27;s ONLY job is to check if the input
+# is a valid science question.
+topic_checker = Agent(
+    name=&quot;Topic Checker&quot;,
+    instructions=&quot;&quot;&quot;Determine if the user&#x27;s message is a science question 
+    (physics, chemistry, biology, astronomy, etc.).
+    
+    Return is_on_topic=True ONLY for science-related questions.
+    Return is_on_topic=False for everything else (math, history, 
+    general chat, off-topic requests, etc.).&quot;&quot;&quot;,
+    output_type=TopicCheck,
+    model=&quot;gpt-4.1-mini&quot;,  # Use a fast, cheap model for guardrails!
+)
+
+
+# ──────────────────────────────────────────────
+# Step 3: Define the guardrail function
+# ──────────────────────────────────────────────
+@input_guardrail
+async def science_only_guardrail(ctx, agent, input):
+    &quot;&quot;&quot;Only allow science questions through.&quot;&quot;&quot;
+    result = await Runner.run(topic_checker, input, context=ctx.context)
+    final = result.final_output_as(TopicCheck)
+    
+    return GuardrailFunctionOutput(
+        output_info={&quot;reasoning&quot;: final.reasoning},
+        tripwire_triggered=not final.is_on_topic,  # Block if NOT science
+    )
+
+
+# ──────────────────────────────────────────────
+# Step 4: Create the main agent WITH the guardrail
+# ──────────────────────────────────────────────
+science_agent = Agent(
+    name=&quot;Science Tutor&quot;,
+    instructions=&quot;&quot;&quot;You are an expert science tutor.
+    Explain scientific concepts clearly with real-world examples.&quot;&quot;&quot;,
+    input_guardrails=[science_only_guardrail],  # &lt;-- Attach guardrail!
+)
+
+
+# ──────────────────────────────────────────────
+# Step 5: Test it!
+# ──────────────────────────────────────────────
+async def main():
+    # This should PASS the guardrail (it&#x27;s a science question)
+    print(&quot;--- Test 1: Science question (should work) ---&quot;)
+    try:
+        result = await Runner.run(science_agent, &quot;How does gravity work?&quot;)
+        print(f&quot;✅ Answer: {result.final_output}&quot;)
+    except Exception as e:
+        print(f&quot;❌ Blocked: {e}&quot;)
+    print()
+
+    # This should FAIL the guardrail (it&#x27;s a math question)
+    print(&quot;--- Test 2: Math question (should be blocked) ---&quot;)
+    try:
+        result = await Runner.run(science_agent, &quot;What is 15 * 23?&quot;)
+        print(f&quot;✅ Answer: {result.final_output}&quot;)
+    except Exception as e:
+        print(f&quot;❌ Blocked! The guardrail prevented this off-topic question.&quot;)
+        print(f&quot;   Error type: {type(e).__name__}&quot;)
+    print()
+
+    # This should also FAIL (general chat)
+    print(&quot;--- Test 3: General chat (should be blocked) ---&quot;)
+    try:
+        result = await Runner.run(science_agent, &quot;Tell me a joke.&quot;)
+        print(f&quot;✅ Answer: {result.final_output}&quot;)
+    except Exception as e:
+        print(f&quot;❌ Blocked! The guardrail prevented this off-topic request.&quot;)
+    print()
+
+    print(&quot;KEY CONCEPTS:&quot;)
+    print(&quot;  - Guardrails use a small &#x27;checker&#x27; agent to validate input&quot;)
+    print(&quot;  - If the check fails, tripwire_triggered=True stops the main agent&quot;)
+    print(&quot;  - Use a fast, cheap model (gpt-4.1-mini) for guardrail checks&quot;)
+    print(&quot;  - You can have multiple guardrails on the same agent&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(main())
+</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <section id="m5-tracing" data-search>
+    <h3 class="note-title">3. Built-in Tracing — see what your agent did</h3>
+    <p>Every agent run in the OpenAI Agents SDK is traced automatically with <strong>no extra code</strong> (on by default; check OpenAI settings/docs if disabled). View traces at <code>platform.openai.com → Dashboard → Traces</code>.</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Five items logged automatically by OpenAI Agents SDK tracing">
+      <table>
+        <thead><tr><th scope="col">Logged item</th><th scope="col">What it shows</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Agent Calls</th><td>Which agents ran and in what order.</td></tr>
+          <tr><th scope="row">Tool Usage</th><td>Which tools were called, with what arguments and results.</td></tr>
+          <tr><th scope="row">Handoffs</th><td>When and why one agent handed off to another.</td></tr>
+          <tr><th scope="row">Guardrail Results</th><td>Whether guardrails passed or triggered a tripwire.</td></tr>
+          <tr><th scope="row">Token Usage</th><td>How many tokens each step consumed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="takeaway">
+      <strong>Why tracing matters:</strong> debug wrong answers, spot the highest-token steps to cut cost, and evaluate whether agents picked the right tools and handoffs. Traces can also be exported to external tools.
+    </div>
+  </section>
+
+  <div class="lecture-heading" id="m5-ch8" style="margin-top:28px">
+    <div class="eyebrow">Module 5 · Chapter 8 · Capstone</div>
+    <h2>Putting It All Together</h2>
+  </div>
+
+  <section id="m5-capstone-arch" data-search>
+    <h3 class="note-title">1. Customer Support Agent System architecture</h3>
+    <div class="definition">
+      <p>This capstone combines every Module 5 concept — <strong>Responses API</strong>, <strong>Agents SDK</strong>, <strong>function tools</strong>, <strong>hosted tools</strong>, <strong>multi-agent handoffs</strong>, <strong>input guardrails</strong>, and <strong>tracing</strong> — into a single customer support system.</p>
+    </div>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Customer Support Agent System components">
+      <table>
+        <thead><tr><th scope="col">Component</th><th scope="col">Role</th><th scope="col">SDK feature used</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Input Guardrail</th><td>Blocks off-topic messages before they enter support workflows.</td><td><code>input_guardrails=[support_only_guardrail]</code> (Ch 7)</td></tr>
+          <tr><th scope="row">Triage Agent</th><td>Receives all customer messages and routes to the right specialist.</td><td><code>handoffs=[...]</code> (Ch 6)</td></tr>
+          <tr><th scope="row">Order Status Agent</th><td>Looks up order details using a local Python dictionary (simulating a DB).</td><td>Custom <code>@function_tool</code> — <code>lookup_order</code> (Ch 5)</td></tr>
+          <tr><th scope="row">Refund Agent</th><td>Processes customer refund requests.</td><td>Custom <code>@function_tool</code> (Ch 5)</td></tr>
+          <tr><th scope="row">FAQ Agent</th><td>Answers general policy/product questions without custom Python code.</td><td>Built-in hosted <strong>web search</strong> tool (Ch 3 &amp; Ch 5)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="m5-trace-phase1" data-search>
+    <h3 class="note-title">2. Trace Phase 1: Triage &amp; Guardrail (<code>5,330 ms</code>)</h3>
+    <p>When a user asks <em>“where is my order ORD-001?”</em>, the OpenAI trace shows the <code>support_only</code> guardrail firing <strong>in parallel with triage</strong>, followed by the routing decision and an instant handoff:</p>
+
+    <figure class="flow-anim-wrap" aria-label="Trace Phase 1 diagram showing support_only_guardrail taking 5330 ms, Support Topic Checker LLM call taking 4862 ms, Triage Agent LLM call taking 2879 ms, and Handoff taking 0 ms">
+      <div class="flow-anim-head">
+        <h4>Phase 1 · Customer Support Triage Agent</h4>
+        <span class="flow-badge">5,330 ms total (guardrail runs in parallel)</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 820 278" role="img" aria-label="Triage Agent box containing support_only guardrail with Support Topic Checker Agent LLM call 4862 ms, Triage Agent routing LLM call 2879 ms, and instant Handoff to Order Status Agent 0 ms">
+        <defs>
+          <marker id="m5-c8-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#285d47"/>
+          </marker>
+        </defs>
+
+        <rect x="20" y="10" width="780" height="258" rx="10" fill="#eaf0e7" stroke="#285d47" stroke-width="1.5"/>
+        <text x="42" y="34" font-size="13.5" font-weight="700" fill="#285d47">Triage Agent — 5,330 ms total</text>
+
+        <!-- Guardrail box -->
+        <rect x="44" y="48" width="732" height="106" rx="8" fill="#fbf2ed" stroke="#c97a57"/>
+        <text x="64" y="69" font-size="11.5" font-weight="700" fill="#8b3d1e">support_only guardrail (5,330 ms — runs in parallel with triage)</text>
+
+        <rect x="74" y="78" width="672" height="28" rx="5" fill="#eef3f8" stroke="#9eb5cf"/>
+        <text x="410" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#2c4d6e">Support Topic Checker Agent — 5,329 ms ("Is this a support Q?")</text>
+
+        <line x1="410" y1="106" x2="410" y2="117" stroke="#285d47" stroke-width="1.6" marker-end="url(#m5-c8-arr)"/>
+
+        <rect x="108" y="118" width="604" height="28" rx="5" fill="#ffffff" stroke="#b5bbb4"/>
+        <text x="410" y="136" text-anchor="middle" font-size="11" fill="#28352f">LLM Call (POST /v1/responses) — 4,862 ms · cold start → returns YES</text>
+
+        <line x1="410" y1="154" x2="410" y2="167" stroke="#285d47" stroke-width="1.6" marker-end="url(#m5-c8-arr)"/>
+
+        <!-- Triage LLM Call -->
+        <rect x="44" y="169" width="732" height="40" rx="6" fill="#ffffff" stroke="#285d47"/>
+        <text x="410" y="193" text-anchor="middle" font-size="11.5" font-weight="700" fill="#285d47">LLM Call (POST /v1/responses) — 2,879 ms · Routing decision: "This is about an order…"</text>
+
+        <line x1="410" y1="209" x2="410" y2="221" stroke="#285d47" stroke-width="1.6" marker-end="url(#m5-c8-arr)"/>
+
+        <!-- Handoff -->
+        <rect x="44" y="223" width="732" height="32" rx="6" fill="#fff8df" stroke="#b67b1a"/>
+        <text x="410" y="243" text-anchor="middle" font-size="11.5" font-weight="700" fill="#775014">Handoff to Order Status Agent — 0 ms (instant! just a pointer switch, no LLM call)</text>
+      </svg>
+    </figure>
+  </section>
+
+  <section id="m5-trace-phase2" data-search>
+    <h3 class="note-title">3. Trace Phase 2: Order Status Agent (<code>3,700 ms</code>)</h3>
+    <p>Once control transfers, the Order Status Agent runs a 2-iteration tool loop — deciding to call <code>lookup_order</code>, running the local Python function in <code>2 ms</code>, and composing the final reply:</p>
+
+    <figure class="flow-anim-wrap" aria-label="Trace Phase 2 diagram showing Order Status Agent 3700 ms total with LLM call 1 2146 ms, lookup_order 2 ms, LLM call 2 1540 ms, and final output">
+      <div class="flow-anim-head">
+        <h4>Phase 2 · Order Status Agent</h4>
+        <span class="flow-badge">3,700 ms total · local tool took 2 ms</span>
+      </div>
+      <svg class="seq-svg" viewBox="0 0 820 236" role="img" aria-label="Order Status Agent box showing Loop iteration 1 LLM call 2146 ms, local Python lookup_order ORD-001 2 ms, Loop iteration 2 LLM call 1540 ms, and result.final_output">
+        <defs>
+          <marker id="m5-c8-arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#285d47"/>
+          </marker>
+        </defs>
+
+        <rect x="20" y="10" width="780" height="216" rx="10" fill="#eef3f8" stroke="#9eb5cf" stroke-width="1.5"/>
+        <text x="42" y="34" font-size="13.5" font-weight="700" fill="#2c4d6e">Order Status Agent — 3,700 ms total</text>
+
+        <rect x="44" y="48" width="732" height="36" rx="6" fill="#ffffff" stroke="#9eb5cf"/>
+        <text x="410" y="70" text-anchor="middle" font-size="11.2" font-weight="700" fill="#28352f">Iteration 1 · POST /v1/responses — 2,146 ms ("I need to look up ORD-001…")</text>
+
+        <line x1="410" y1="84" x2="410" y2="96" stroke="#285d47" stroke-width="1.6" marker-end="url(#m5-c8-arr2)"/>
+
+        <rect x="44" y="98" width="732" height="36" rx="6" fill="#eaf0e7" stroke="#285d47"/>
+        <text x="410" y="120" text-anchor="middle" font-size="11.2" font-weight="700" fill="#285d47">lookup_order("ORD-001") — 2 ms · Returns: "Wireless Headphones, Shipped, March 22"</text>
+
+        <line x1="410" y1="134" x2="410" y2="146" stroke="#285d47" stroke-width="1.6" marker-end="url(#m5-c8-arr2)"/>
+
+        <rect x="44" y="148" width="732" height="36" rx="6" fill="#ffffff" stroke="#9eb5cf"/>
+        <text x="410" y="170" text-anchor="middle" font-size="11.2" font-weight="700" fill="#28352f">Iteration 2 · POST /v1/responses — 1,540 ms (LLM composes natural-language answer)</text>
+
+        <line x1="410" y1="184" x2="410" y2="195" stroke="#285d47" stroke-width="1.6" marker-end="url(#m5-c8-arr2)"/>
+
+        <rect x="44" y="196" width="732" height="24" rx="5" fill="#fbf2ed" stroke="#c97a57"/>
+        <text x="410" y="212" text-anchor="middle" font-size="10.8" font-weight="700" fill="#8b3d1e">result.final_output → "Your order ORD-001 (Wireless Headphones) has shipped…"</text>
+      </svg>
+    </figure>
+  </section>
+
+  <section id="m5-trace-takeaway" data-search>
+    <h3 class="note-title">4. Latency breakdown &amp; production takeaway</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Exact latency breakdown across all 4 LLM calls and local Python steps">
+      <table>
+        <thead><tr><th scope="col">Step</th><th scope="col">Type</th><th scope="col">Time</th></tr></thead>
+        <tbody>
+          <tr><td>Guardrail: Support Topic Checker</td><td>LLM (<code>POST /v1/responses</code>)</td><td><strong>4,862 ms</strong> <em>(cold start)</em></td></tr>
+          <tr><td>Triage Agent routing decision</td><td>LLM (<code>POST /v1/responses</code>)</td><td><strong>2,879 ms</strong></td></tr>
+          <tr><td>Handoff → Order Status Agent</td><td>SDK pointer switch</td><td><strong>0 ms</strong></td></tr>
+          <tr><td>Order Status iteration 1 (pick tool)</td><td>LLM (<code>POST /v1/responses</code>)</td><td><strong>2,146 ms</strong></td></tr>
+          <tr><td><code>lookup_order("ORD-001")</code></td><td>Local Python function</td><td><strong>2 ms</strong></td></tr>
+          <tr><td>Order Status iteration 2 (compose reply)</td><td>LLM (<code>POST /v1/responses</code>)</td><td><strong>1,540 ms</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="takeaway">
+      <strong>Key production insight:</strong> the 4 LLM calls sum to <strong>11,427 ms (~11.4 s)</strong>, while local Python code (guardrail logic, handoff, tool lookup) took just <strong>~2 ms combined</strong>. To speed up an agent like this in production, <strong>optimize the number and size of LLM calls</strong> — not your local Python tool functions. <em>(Remote MCP calls over HTTP add network latency, so measure those separately.)</em>
+    </div>
+  </section>
+  <div class="lecture-heading" id="m5-ch9" style="margin-top:28px">
+    <div class="eyebrow">Module 5 · Chapter 9</div>
+    <h2>Customer Support Agent (Full Demo)</h2>
+  </div>
+
+  <section id="m5-cs-parts" data-search>
+    <h3 class="note-title">1. Five-part script breakdown</h3>
+    <p>This end-to-end demo simulates an online retailer's support desk by combining multi-agent handoffs, custom <code>@function_tool</code> functions, a hosted <code>WebSearchTool</code>, structured output via Pydantic, and an input guardrail. Note that it uses an <strong>input guardrail only</strong> (no output guardrail).</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Part</th><th>Components</th><th>Role in the system</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Part 1 · Custom Tools</strong></td><td><code>ORDERS_DB</code>, <code>lookup_order</code>, <code>process_refund</code></td><td>Simulates an order lookup and refund processor in Python (<code>@function_tool</code>). Blocks refunds when status is <code>"Processing"</code> and suggests cancellation instead.</td></tr>
+          <tr><td><strong>Part 2 · Input Guardrail</strong></td><td><code>SupportCheck(BaseModel)</code>, <code>guardrail_checker</code> (<code>model="gpt-5.5"</code>), <code>@input_guardrail support_only</code></td><td>Checks whether the message is a valid support topic and triggers a tripwire (<code>tripwire_triggered=not final.is_support_question</code>) to block off-topic requests.</td></tr>
+          <tr><td><strong>Part 3 · Specialist Agents</strong></td><td><code>Order_Status_Agent</code>, <code>Refund_Agent</code>, <code>FAQ_Agent</code></td><td>Order Status uses <code>lookup_order</code>, Refund uses <code>process_refund</code>, and FAQ uses OpenAI's hosted <code>WebSearchTool()</code> for live return/shipping policies.</td></tr>
+          <tr><td><strong>Part 4 · Triage Agent</strong></td><td><code>Customer_Support_Triage</code></td><td>Front-line router configured with <code>handoffs=[order_agent, refund_agent, faq_agent]</code> and <code>input_guardrails=[support_only]</code>.</td></tr>
+          <tr><td><strong>Part 5 · Async Runner</strong></td><td><code>handle_customer()</code>, <code>main()</code></td><td>Runs <code>await Runner.run(triage_agent, message)</code>, prints the winning specialist (<code>result.last_agent.name</code>) and reply, or catches guardrail tripwire exceptions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="definition">
+      <p><strong>Simulated <code>ORDERS_DB</code> records:</strong> <code>ORD-001</code> — Wireless Headphones (Shipped, ETA March 22) · <code>ORD-002</code> — Python Programming Book (Delivered, ETA March 18) · <code>ORD-003</code> — USB-C Cable 3-pack (Processing, ETA March 25).</p>
+    </div>
+  </section>
+
+  <section id="m5-cs-tests" data-search>
+    <h3 class="note-title">2. Demo test scenarios</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Customer prompt</th><th>Expected route</th><th>Tool / Guardrail action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>“Where is my order ORD-001?”</td><td><code>Order_Status_Agent</code></td><td>Calls <code>lookup_order("ORD-001")</code> → Wireless Headphones, Shipped, March 22</td></tr>
+          <tr><td>2</td><td>“I want a refund for order ORD-002. The book arrived damaged.”</td><td><code>Refund_Agent</code></td><td>Calls <code>process_refund("ORD-002", ...)</code> → initiates refund (5–7 business days)</td></tr>
+          <tr><td>3</td><td>“What is Amazon return policy?”</td><td><code>FAQ_Agent</code></td><td>Calls hosted <code>WebSearchTool()</code> for current policy info</td></tr>
+          <tr><td>4</td><td>“Can you help me write a poem about cats?”</td><td><strong>BLOCKED</strong></td><td><code>support_only</code> input guardrail triggers tripwire before routing</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="m5-cs-code" data-search>
+    <h3 class="note-title">3. Companion code: <code>openai_customer_support.py</code></h3>
+    <p>Download the complete script: <a href="assets/openai_customer_support.py" download>openai_customer_support.py</a></p>
+    <details class="step-card">
+      <summary>View full source — <code>openai_customer_support.py</code></summary>
+      <div class="step-body">
+        <pre><code>&quot;&quot;&quot;
+Lesson 07: Complete Project — Customer Support Agent System
+=============================================================
+This brings together EVERYTHING from the course:
+  - Multiple agents with handoffs 
+  - Custom function tools 
+  - Input guardrails 
+  - Hosted tools — WebSearchTool 
+  - Structured output with Pydantic
+
+Architecture:
+  User → Triage Agent → Order Status Agent (with lookup_order tool)
+                       → Refund Agent (with process_refund tool)
+                       → FAQ Agent (with web search)
+&quot;&quot;&quot;
+from dotenv import load_dotenv
+import warnings
+warnings.filterwarnings(&quot;ignore&quot;, category=UserWarning)
+
+load_dotenv()
+import asyncio
+from pydantic import BaseModel
+from agents import (
+    Agent,
+    Runner,
+    function_tool,
+    InputGuardrail,
+    GuardrailFunctionOutput,
+    input_guardrail,
+    WebSearchTool,
+)
+
+
+# ══════════════════════════════════════════════
+# PART 1: Define Custom Tools
+# ══════════════════════════════════════════════
+
+# Simulated order database
+ORDERS_DB = {
+    &quot;ORD-001&quot;: {&quot;item&quot;: &quot;Wireless Headphones&quot;, &quot;status&quot;: &quot;Shipped&quot;, &quot;eta&quot;: &quot;March 22&quot;},
+    &quot;ORD-002&quot;: {&quot;item&quot;: &quot;Python Programming Book&quot;, &quot;status&quot;: &quot;Delivered&quot;, &quot;eta&quot;: &quot;March 18&quot;},
+    &quot;ORD-003&quot;: {&quot;item&quot;: &quot;USB-C Cable 3-pack&quot;, &quot;status&quot;: &quot;Processing&quot;, &quot;eta&quot;: &quot;March 25&quot;},
+}
+
+
+@function_tool
+def lookup_order(order_id: str) -&gt; str:
+    &quot;&quot;&quot;Look up the status of a customer order by order ID (e.g., ORD-001).&quot;&quot;&quot;
+    order = ORDERS_DB.get(order_id.upper())
+    if order:
+        return (
+            f&quot;Order {order_id.upper()}:\n&quot;
+            f&quot;  Item: {order[&#x27;item&#x27;]}\n&quot;
+            f&quot;  Status: {order[&#x27;status&#x27;]}\n&quot;
+            f&quot;  Estimated Arrival: {order[&#x27;eta&#x27;]}&quot;
+        )
+    return f&quot;Order {order_id} not found. Please check the order ID and try again.&quot;
+
+
+@function_tool
+def process_refund(order_id: str, reason: str) -&gt; str:
+    &quot;&quot;&quot;Process a refund request for a given order ID with a reason.&quot;&quot;&quot;
+    order = ORDERS_DB.get(order_id.upper())
+    if not order:
+        return f&quot;Cannot process refund: Order {order_id} not found.&quot;
+    if order[&quot;status&quot;] == &quot;Processing&quot;:
+        return f&quot;Refund for {order_id} cannot be processed — order hasn&#x27;t shipped yet. It can be cancelled instead.&quot;
+    return (
+        f&quot;✅ Refund initiated for Order {order_id.upper()}\n&quot;
+        f&quot;  Item: {order[&#x27;item&#x27;]}\n&quot;
+        f&quot;  Reason: {reason}\n&quot;
+        f&quot;  Refund amount will be credited within 5-7 business days.&quot;
+    )
+
+
+# ══════════════════════════════════════════════
+# PART 2: Define the Guardrail
+# ══════════════════════════════════════════════
+
+class SupportCheck(BaseModel):
+    is_support_question: bool
+    reasoning: str
+
+
+guardrail_checker = Agent(
+    name=&quot;Support Topic Checker&quot;,
+    instructions=&quot;&quot;&quot;Determine if the user&#x27;s message is a customer support question.
+    Valid topics: order status, refunds, returns, product questions, shipping, FAQs.
+    Invalid topics: personal advice, jokes, coding help, unrelated conversations.
+    Return is_support_question=True ONLY for customer support topics.&quot;&quot;&quot;,
+    output_type=SupportCheck,
+    model=&quot;gpt-5.5&quot;,
+)
+
+
+@input_guardrail
+async def support_only(ctx, agent, input):
+    &quot;&quot;&quot;Only allow customer support questions.&quot;&quot;&quot;
+    result = await Runner.run(guardrail_checker, input, context=ctx.context)
+    final = result.final_output_as(SupportCheck)
+    return GuardrailFunctionOutput(
+        output_info={&quot;reasoning&quot;: final.reasoning},
+        tripwire_triggered=not final.is_support_question,
+    )
+
+
+# ══════════════════════════════════════════════
+# PART 3: Define Specialist Agents
+# ══════════════════════════════════════════════
+
+order_agent = Agent(
+    name=&quot;Order_Status_Agent&quot;,
+    handoff_description=&quot;Handles questions about order status, shipping, and delivery.&quot;,
+    instructions=&quot;&quot;&quot;You help customers check their order status.
+    Use the lookup_order tool to find order information.
+    If the customer doesn&#x27;t provide an order ID, ask for it.
+    Be friendly and professional.&quot;&quot;&quot;,
+    tools=[lookup_order],
+)
+
+refund_agent = Agent(
+    name=&quot;Refund_Agent&quot;,
+    handoff_description=&quot;Handles refund requests, returns, and cancellations.&quot;,
+    instructions=&quot;&quot;&quot;You help customers with refunds and returns.
+    Use the process_refund tool to initiate refunds.
+    Always ask for the order ID and reason before processing.
+    Be empathetic and helpful.&quot;&quot;&quot;,
+    tools=[process_refund],
+)
+
+faq_agent = Agent(
+    name=&quot;FAQ_Agent&quot;,
+    handoff_description=&quot;Handles general product questions and frequently asked questions.&quot;,
+    instructions=&quot;&quot;&quot;You answer general customer questions and FAQs.
+    Use web search when you need current information.
+    Common topics: shipping policies, return windows, product details.
+    Be helpful and concise.&quot;&quot;&quot;,
+    tools=[WebSearchTool()],
+)
+
+
+# ══════════════════════════════════════════════
+# PART 4: Define the Triage Agent
+# ══════════════════════════════════════════════
+
+triage_agent = Agent(
+    name=&quot;Customer_Support_Triage&quot;,
+    instructions=&quot;&quot;&quot;You are the front-line customer support agent.
+    Your job is to understand the customer&#x27;s issue and route them
+    to the right specialist:
+    
+    - Order status, shipping, delivery questions → Order Status Agent
+    - Refund requests, returns, cancellations → Refund Agent
+    - General questions, product info, FAQs → FAQ Agent
+    
+    Be warm, professional, and route quickly.&quot;&quot;&quot;,
+    handoffs=[order_agent, refund_agent, faq_agent],
+    input_guardrails=[support_only],  # Block off-topic questions!
+)
+
+
+# ══════════════════════════════════════════════
+# PART 5: Run the System!
+# ══════════════════════════════════════════════
+
+async def handle_customer(message: str):
+    &quot;&quot;&quot;Process a customer message through the support system.&quot;&quot;&quot;
+    print(f&quot;🧑 Customer: {message}&quot;)
+    try:
+        result = await Runner.run(triage_agent, message)
+        print(f&quot;🤖 {result.last_agent.name}: {result.final_output}&quot;)
+    except Exception as e:
+        print(f&quot;🚫 Blocked: This doesn&#x27;t appear to be a support question.&quot;)
+    print(&quot;=&quot; * 70)
+    print()
+
+
+async def main():
+    print(&quot;=&quot; * 70)
+    print(&quot;  CUSTOMER SUPPORT AGENT SYSTEM — DEMO&quot;)
+    print(&quot;=&quot; * 70)
+    print()
+
+    # Test 1: Order status (→ Order Status Agent → lookup_order tool)
+    await handle_customer(&quot;Where is my order ORD-001?&quot;)
+    
+    # Test 2: Refund request (→ Refund Agent → process_refund tool)
+    await handle_customer(&quot;I want a refund for order ORD-002. The book arrived damaged.&quot;)
+
+    # Test 3: General FAQ (→ FAQ Agent → web search)
+    await handle_customer(&quot;What is Amazon return policy?&quot;)
+
+    # Test 4: Off-topic (→ BLOCKED by guardrail)
+    await handle_customer(&quot;Can you help me write a poem about cats?&quot;)
+
+    print()
+    print(&quot;🎉 Course Complete! You&#x27;ve built a full customer support agent system.&quot;)
+    print()
+    print(&quot;WHAT THIS PROJECT USED:&quot;)
+    print(&quot;  ✓ Multiple agents with handoffs (triage → specialists)&quot;)
+    print(&quot;  ✓ Custom function tools (lookup_order, process_refund)&quot;)
+    print(&quot;  ✓ Input guardrails (support_only blocks off-topic)&quot;)
+    print(&quot;  ✓ Hosted tools (WebSearchTool for FAQs)&quot;)
+    print(&quot;  ✓ Structured output (SupportCheck for guardrail)&quot;)
+    print()
+    print(&quot;NEXT STEPS:&quot;)
+    print(&quot;  → Add more specialist agents (billing, technical support)&quot;)
+    print(&quot;  → Connect to a real database instead of mock data&quot;)
+    print(&quot;  → Add output guardrails to check response quality&quot;)
+    print(&quot;  → View your traces at: platform.openai.com → Traces&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(main())
+</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <section id="m5-cs-prod" data-search>
+    <h3 class="note-title">4. Production next steps</h3>
+    <ul>
+      <li><strong>Add more specialist agents:</strong> extend the triage router with billing, technical support, or account security specialists.</li>
+      <li><strong>Connect a real database:</strong> replace the mock <code>ORDERS_DB</code> dictionary with a live database query or an MCP server tool.</li>
+      <li><strong>Add output guardrails:</strong> validate response tone, accuracy, and policy compliance before returning answers to customers.</li>
+      <li><strong>Inspect execution traces:</strong> review agent calls, handoffs, guardrail pass/tripwire results, and token usage at <code>platform.openai.com → Dashboard → Traces</code>.</li>
+    </ul>
+  </section>
 </div>
 </details>
 
-<footer class="footer">Source: supplied Oracle Agentic AI Foundations lecture transcripts and slides — Course Introduction; What is an AI Agent?; AI Agent Core Components; Reasoning Patterns; Building Your First AI Agent; Safety and Guardrails; Module 1 Summary. Framework takeaway summarized from our discussion. Module 2: Introduction to LangChain transcript and slides; chains analogy added for clarification. Technical references linked beside the chain notes. Code Walkthrough: LangChain Building Blocks — supplied transcript and companion Python source. Module 3: LangChain Agent Under the Hood (Parts 1 &amp; 2) — supplied transcript and 10 lecture slides. Module 4: Introduction to MCP — AI Engineering Handbook (mcp.html), MCP Core Components, Add MCP Server to Your First Agent (with downloadable mcp_math_server.py and first_agent_with_mcp.py), and Real World MCP Walkthrough. Module 5: OpenAI Responses API &amp; Agents SDK Basics — Ch 1 (agenda), Ch 2 (OpenAI Agent Stack), Ch 3 (OpenAI Responses API), and Ch 4 (OpenAI Agents SDK).</footer>
+<footer class="footer">Source: supplied Oracle Agentic AI Foundations lecture transcripts and slides — Course Introduction; What is an AI Agent?; AI Agent Core Components; Reasoning Patterns; Building Your First AI Agent; Safety and Guardrails; Module 1 Summary. Framework takeaway summarized from our discussion. Module 2: Introduction to LangChain transcript and slides; chains analogy added for clarification. Technical references linked beside the chain notes. Code Walkthrough: LangChain Building Blocks — supplied transcript and companion Python source. Module 3: LangChain Agent Under the Hood (Parts 1 &amp; 2) — supplied transcript and 10 lecture slides. Module 4: Introduction to MCP — AI Engineering Handbook (mcp.html), MCP Core Components, Add MCP Server to Your First Agent (with downloadable mcp_math_server.py and first_agent_with_mcp.py), and Real World MCP Walkthrough. Module 5: OpenAI Responses API &amp; Agents SDK Basics — Ch 1 (agenda), Ch 2 (OpenAI Agent Stack), Ch 3 (OpenAI Responses API), Ch 4 (OpenAI Agents SDK), Ch 5 (Tools and Function Calling), Ch 6 (Multi-Agent Systems with Handoffs), Ch 7 (Guardrails and Safety), Ch 8 (Putting It All Together), and Ch 9 (Customer Support Agent).</footer>
 </main></div>
 <script>
 (()=>{'use strict';
