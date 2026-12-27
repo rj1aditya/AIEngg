@@ -1,0 +1,4 @@
+apikey.sh
+.env
+.env.*
+.DS_Store
