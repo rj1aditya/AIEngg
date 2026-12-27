@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic AI Foundations — Quick Review Sheet</title>
+<style>
+:root{--paper:#faf9f5;--card:#ffffff;--ink:#28352f;--muted:#626b65;--line:#dedfd5;--green:#285d47;--green-soft:#eef4f0;--amber:#8a5a18;--amber-soft:#fdf6e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:28px 22px 64px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:24px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.topbar a{color:var(--green);text-decoration:none;font-weight:600}
+.topbar a:hover{text-decoration:underline}
+.btn{background:#fff;border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:6px;font:600 12px/1 system-ui,sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--green);color:var(--green)}
+header{margin-bottom:26px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+h1{font:700 32px/1.15 Georgia,serif;margin:0 0 8px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0;max-width:68ch;font-size:15.5px}
+.nav-pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.nav-pills a{font-size:12.5px;font-weight:600;color:var(--green);background:var(--green-soft);border:1px solid #d2e0d7;padding:5px 11px;border-radius:999px;text-decoration:none}
+.nav-pills a:hover{background:#e2ece6}
+section.mod{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:20px}
+.mod-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.mod-head h2{font:700 21px/1.25 Georgia,serif;margin:0}
+.mod-head .tag{font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+h3{font-size:13.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--green);margin:18px 0 8px}
+p{margin:0 0 10px}
+.formula{background:var(--green-soft);border-left:3px solid var(--green);padding:10px 14px;border-radius:6px;font-weight:600;margin:0 0 14px;font-size:14.5px}
+.callout{background:var(--amber-soft);border-left:3px solid var(--amber);padding:10px 14px;border-radius:6px;margin:12px 0 0;font-size:14px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.mini-card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px}
+.mini-card strong{display:block;color:var(--green);margin-bottom:4px}
+.svg-wrap{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0 14px;overflow-x:auto}
+svg{display:block;max-width:100%;height:auto;margin:0 auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--paper);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+tr:last-child td{border-bottom:none}
+code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f0f1eb;padding:1px 5px;border-radius:4px}
+ul.tight{margin:6px 0 0;padding-left:18px}
+ul.tight li{margin-bottom:5px;font-size:14px}
+.layers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.layer{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:6px;padding:9px 10px;font-size:12.5px}
+.layer b{display:block;color:var(--ink);margin-bottom:2px}
+footer{margin-top:26px;font-size:12.5px;color:var(--muted);text-align:center}
+@media(max-width:720px){
+  .grid-2,.grid-3,.layers{grid-template-columns:1fr}
+  .mod-head{flex-direction:column;gap:2px}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.nav-pills{display:none}
+  .wrap{max-width:none;padding:0}
+  section.mod{break-inside:avoid;border-color:#ccc;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="index.html">← Full Detailed Notes (index.html)</a></span>
+    <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <header>
+    <div class="eyebrow">Oracle Agentic AI Foundations · Modules 1–5</div>
+    <h1>Quick Review Cheat Sheet</h1>
+    <p class="lead">One-sitting visual summary of the core mental models, execution loops, protocols, and trade-offs from your detailed notes — designed to scan in under 5 minutes.</p>
+    <div class="nav-pills">
+      <a href="#big-picture">Big Picture</a>
+      <a href="#m1">Mod 1 · Foundations</a>
+      <a href="#m23">Mod 2–3 · LangChain</a>
+      <a href="#m4">Mod 4 · MCP</a>
+      <a href="#m5">Mod 5 · OpenAI SDK</a>
+    </div>
+  </header>
+
+  <!-- BIG PICTURE -->
+  <section class="mod" id="big-picture">
+    <div class="mod-head">
+      <h2>How Modules 1–5 Fit Together</h2>
+      <span class="tag">Evolution map</span>
+    </div>
+    <p>Each module strips away one layer of mystery or adds one layer of abstraction on top of the exact same core idea: an LLM running in a tool-calling loop.</p>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 880 120" width="880" height="120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#285d47"/>
+          </marker>
+        </defs>
+        <g font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">
+          <rect x="8" y="20" width="148" height="80" rx="8" fill="#ffffff" stroke="#285d47" stroke-width="1.5"/>
+          <text x="82" y="42" fill="#285d47" font-weight="700" font-size="11">MODULE 1</text>
+          <text x="82" y="61" fill="#28352f" font-weight="700">Agent Concept</text>
+          <text x="82" y="80" fill="#626b65" font-size="11">LLM + Tools + Loop</text>
+
+          <line x1="156" y1="60" x2="184" y2="60" stroke="#285d47" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="188" y="20" width="148" height="80" rx="8" fill="#ffffff" stroke="#285d47" stroke-width="1.5"/>
+          <text x="262" y="42" fill="#285d47" font-weight="700" font-size="11">MODULE 2</text>
+          <text x="262" y="61" fill="#28352f" font-weight="700">LangChain</text>
+          <text x="262" y="80" fill="#626b65" font-size="11">Prompts, Chains, Mem</text>
+
+          <line x1="336" y1="60" x2="364" y2="60" stroke="#285d47" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="368" y="20" width="148" height="80" rx="8" fill="#ffffff" stroke="#285d47" stroke-width="1.5"/>
+          <text x="442" y="42" fill="#285d47" font-weight="700" font-size="11">MODULE 3</text>
+          <text x="442" y="61" fill="#28352f" font-weight="700">Under the Hood</text>
+          <text x="442" y="80" fill="#626b65" font-size="11">ReAct loop unwrapped</text>
+
+          <line x1="516" y1="60" x2="544" y2="60" stroke="#285d47" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="548" y="20" width="148" height="80" rx="8" fill="#ffffff" stroke="#285d47" stroke-width="1.5"/>
+          <text x="622" y="42" fill="#285d47" font-weight="700" font-size="11">MODULE 4</text>
+          <text x="622" y="61" fill="#28352f" font-weight="700">MCP Protocol</text>
+          <text x="622" y="80" fill="#626b65" font-size="11">Standard tool server</text>
+
+          <line x1="696" y1="60" x2="724" y2="60" stroke="#285d47" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="728" y="20" width="144" height="80" rx="8" fill="#eef4f0" stroke="#285d47" stroke-width="2"/>
+          <text x="800" y="42" fill="#285d47" font-weight="700" font-size="11">MODULE 5</text>
+          <text x="800" y="61" fill="#28352f" font-weight="700">OpenAI Stack</text>
+          <text x="800" y="80" fill="#626b65" font-size="11">Handoffs &amp; Guardrails</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- MODULE 1 -->
+  <section class="mod" id="m1">
+    <div class="mod-head">
+      <h2>Module 1 · AI Agent Foundations &amp; Safety</h2>
+      <span class="tag">Core mental model</span>
+    </div>
+    <div class="formula">AI Agent = LLM (reasoning engine) + Tools (hands) + Loop (orchestration) + Guardrails (safety)</div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 820 155" width="820" height="155" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#285d47"/>
+          </marker>
+        </defs>
+        <g font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">
+          <rect x="14" y="34" width="110" height="54" rx="8" fill="#ffffff" stroke="#dedfd5" stroke-width="1.5"/>
+          <text x="69" y="58" font-weight="700" fill="#28352f">User Goal</text>
+          <text x="69" y="75" font-size="11" fill="#626b65">Prompt + context</text>
+
+          <line x1="124" y1="61" x2="162" y2="61" stroke="#285d47" stroke-width="1.5" marker-end="url(#a1)"/>
+
+          <rect x="166" y="28" width="150" height="66" rx="8" fill="#eef4f0" stroke="#285d47" stroke-width="1.5"/>
+          <text x="241" y="53" font-weight="700" fill="#285d47">1. Reason (LLM)</text>
+          <text x="241" y="72" font-size="11" fill="#28352f">Need a tool or done?</text>
+
+          <line x1="316" y1="61" x2="366" y2="61" stroke="#285d47" stroke-width="1.5" marker-end="url(#a1)"/>
+          <text x="341" y="52" font-size="10.5" fill="#285d47" font-weight="600">tool call</text>
+
+          <rect x="370" y="28" width="142" height="66" rx="8" fill="#ffffff" stroke="#285d47" stroke-width="1.5"/>
+          <text x="441" y="53" font-weight="700" fill="#28352f">2. Act (Tool)</text>
+          <text x="441" y="72" font-size="11" fill="#626b65">Run Python / API / DB</text>
+
+          <line x1="512" y1="61" x2="554" y2="61" stroke="#285d47" stroke-width="1.5" marker-end="url(#a1)"/>
+
+          <rect x="558" y="28" width="132" height="66" rx="8" fill="#ffffff" stroke="#dedfd5" stroke-width="1.5"/>
+          <text x="624" y="53" font-weight="700" fill="#28352f">3. Observe</text>
+          <text x="624" y="72" font-size="11" fill="#626b65">Tool result returned</text>
+
+          <!-- loop back -->
+          <path d="M 624 94 L 624 130 L 241 130 L 241 98" fill="none" stroke="#285d47" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#a1)"/>
+          <text x="432" y="146" font-size="11" fill="#626b65">Append result to message history &amp; repeat until no tool call is requested</text>
+
+          <!-- final answer arrow -->
+          <path d="M 241 28 L 241 10 L 758 10 L 758 30" fill="none" stroke="#8a5a18" stroke-width="1.5" marker-end="url(#a1)"/>
+          <text x="500" y="23" font-size="10.5" fill="#8a5a18" font-weight="600">no tool needed → exit loop</text>
+
+          <rect x="712" y="34" width="96" height="54" rx="8" fill="#fdf6e9" stroke="#8a5a18" stroke-width="1.5"/>
+          <text x="760" y="58" font-weight="700" fill="#8a5a18">Final Reply</text>
+          <text x="760" y="75" font-size="11" fill="#626b65">to user</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="grid-3">
+      <div class="mini-card"><strong>Chain of Thought (CoT)</strong>Step-by-step reasoning inside the LLM before answering. No external tools.</div>
+      <div class="mini-card"><strong>ReAct (Reason + Act)</strong>Interleaves thoughts, tool calls, and observations in a loop until solved.</div>
+      <div class="mini-card"><strong>Tree of Thought (ToT)</strong>Explores and scores multiple candidate reasoning paths before choosing one.</div>
+    </div>
+
+    <h3>Defense in Depth (5 Guardrail Layers)</h3>
+    <div class="layers">
+      <div class="layer"><b>1. Input</b>Block prompt injection &amp; off-topic queries</div>
+      <div class="layer"><b>2. Tool</b>Allow-lists, schemas, least privilege</div>
+      <div class="layer"><b>3. Runtime</b>Step limits, sandboxes, rate limits</div>
+      <div class="layer"><b>4. Output</b>PII leak, hallucination &amp; tone checks</div>
+      <div class="layer"><b>5. Human</b>Approval gates for high-risk actions</div>
+    </div>
+  </section>
+
+  <!-- MODULES 2 & 3 -->
+  <section class="mod" id="m23">
+    <div class="mod-head">
+      <h2>Modules 2–3 · LangChain &amp; Under the Hood</h2>
+      <span class="tag">Chains vs. Agent Loop</span>
+    </div>
+    <div class="grid-2">
+      <div class="mini-card">
+        <strong>Chain (Fixed Pipeline)</strong>
+        You hardcode the exact sequence: <code>Prompt → LLM → Parser</code>. Predictable, fast, cheap — no dynamic branching or loops.
+      </div>
+      <div class="mini-card">
+        <strong>Agent (Dynamic Loop)</strong>
+        The LLM decides which tools to call and in what order inside <code>agent.invoke()</code>. Flexible, but harder to debug and bound.
+      </div>
+    </div>
+
+    <h3>What <code>agent.invoke({"messages": [...]})</code> Actually Hides</h3>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 860 116" width="860" height="116" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#285d47"/>
+          </marker>
+        </defs>
+        <g font-family="system-ui,-apple-system,sans-serif" font-size="11.5" text-anchor="middle">
+          <rect x="8" y="22" width="142" height="66" rx="8" fill="#fff" stroke="#dedfd5" stroke-width="1.5"/>
+          <text x="79" y="45" font-weight="700" fill="#28352f">HumanMessage</text>
+          <text x="79" y="63" font-size="10.5" fill="#626b65">User text + tool</text>
+          <text x="79" y="77" font-size="10.5" fill="#626b65">JSON schemas</text>
+
+          <line x1="150" y1="55" x2="178" y2="55" stroke="#285d47" stroke-width="1.5" marker-end="url(#a2)"/>
+
+          <rect x="182" y="22" width="150" height="66" rx="8" fill="#eef4f0" stroke="#285d47" stroke-width="1.5"/>
+          <text x="257" y="45" font-weight="700" fill="#285d47">AIMessage</text>
+          <text x="257" y="63" font-size="10.5" fill="#28352f">LLM returns tool_calls</text>
+          <text x="257" y="77" font-size="10.5" fill="#626b65">(does NOT execute it!)</text>
+
+          <line x1="332" y1="55" x2="360" y2="55" stroke="#285d47" stroke-width="1.5" marker-end="url(#a2)"/>
+
+          <rect x="364" y="22" width="150" height="66" rx="8" fill="#fff" stroke="#285d47" stroke-width="1.5"/>
+          <text x="439" y="45" font-weight="700" fill="#28352f">Runtime Executes</text>
+          <text x="439" y="63" font-size="10.5" fill="#626b65">LangChain runs your</text>
+          <text x="439" y="77" font-size="10.5" fill="#626b65">Python @tool locally</text>
+
+          <line x1="514" y1="55" x2="542" y2="55" stroke="#285d47" stroke-width="1.5" marker-end="url(#a2)"/>
+
+          <rect x="546" y="22" width="142" height="66" rx="8" fill="#fff" stroke="#dedfd5" stroke-width="1.5"/>
+          <text x="617" y="45" font-weight="700" fill="#28352f">ToolMessage</text>
+          <text x="617" y="63" font-size="10.5" fill="#626b65">Appends result with</text>
+          <text x="617" y="77" font-size="10.5" fill="#626b65">matching tool_call_id</text>
+
+          <line x1="688" y1="55" x2="716" y2="55" stroke="#285d47" stroke-width="1.5" marker-end="url(#a2)"/>
+
+          <rect x="720" y="22" width="132" height="66" rx="8" fill="#fdf6e9" stroke="#8a5a18" stroke-width="1.5"/>
+          <text x="786" y="45" font-weight="700" fill="#8a5a18">Next LLM Call</text>
+          <text x="786" y="63" font-size="10.5" fill="#28352f">Chain another tool</text>
+          <text x="786" y="77" font-size="10.5" fill="#626b65">or return final text</text>
+        </g>
+        <text x="430" y="108" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#626b65">Crucial rule: the LLM never runs Python — it only emits structured JSON asking your runtime to call a tool.</text>
+      </svg>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted)"><strong>Memory reminder:</strong> LLMs are stateless. "Memory" just means passing earlier messages back into the prompt (either in your message list or via server-side state).</p>
+  </section>
+
+  <!-- MODULE 4 -->
+  <section class="mod" id="m4">
+    <div class="mod-head">
+      <h2>Module 4 · Model Context Protocol (MCP)</h2>
+      <span class="tag">Standardizing tools</span>
+    </div>
+    <p>Instead of writing custom tool glue code for every app (M × N), MCP defines one standard protocol (JSON-RPC 2.0) so any agent host can plug into any tool server.</p>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 860 142" width="860" height="142" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#285d47"/>
+          </marker>
+        </defs>
+        <g font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">
+          <rect x="16" y="20" width="180" height="84" rx="8" fill="#eef4f0" stroke="#285d47" stroke-width="1.5"/>
+          <text x="106" y="46" font-weight="700" fill="#285d47">MCP Host</text>
+          <text x="106" y="65" font-size="11" fill="#28352f">Your Agent App / IDE</text>
+          <text x="106" y="83" font-size="10.5" fill="#626b65">(runs LLM + orchestration)</text>
+
+          <line x1="196" y1="62" x2="236" y2="62" stroke="#285d47" stroke-width="1.5" marker-end="url(#a3)"/>
+
+          <rect x="240" y="20" width="160" height="84" rx="8" fill="#fff" stroke="#285d47" stroke-width="1.5"/>
+          <text x="320" y="46" font-weight="700" fill="#28352f">MCP Client</text>
+          <text x="320" y="65" font-size="11" fill="#626b65">1-to-1 connection</text>
+          <text x="320" y="83" font-size="10.5" fill="#626b65">discovers &amp; forwards calls</text>
+
+          <line x1="400" y1="50" x2="546" y2="50" stroke="#285d47" stroke-width="1.5" marker-end="url(#a3)"/>
+          <line x1="546" y1="74" x2="400" y2="74" stroke="#8a5a18" stroke-width="1.5" marker-end="url(#a3)"/>
+          <text x="473" y="42" font-size="10.5" font-weight="600" fill="#285d47">tools/list · tools/call</text>
+          <text x="473" y="90" font-size="10.5" font-weight="600" fill="#8a5a18">JSON-RPC 2.0 result</text>
+          <text x="473" y="109" font-size="10.5" fill="#626b65">stdio (local) | Streamable HTTP (remote)</text>
+
+          <rect x="550" y="14" width="290" height="96" rx="8" fill="#fff" stroke="#285d47" stroke-width="1.5"/>
+          <text x="695" y="38" font-weight="700" fill="#285d47">MCP Server (Separate Process)</text>
+          <rect x="566" y="50" width="80" height="44" rx="5" fill="#faf9f5" stroke="#dedfd5"/>
+          <text x="606" y="70" font-weight="700" font-size="11" fill="#28352f">Tools</text>
+          <text x="606" y="84" font-size="10" fill="#626b65">Actions</text>
+          <rect x="655" y="50" width="80" height="44" rx="5" fill="#faf9f5" stroke="#dedfd5"/>
+          <text x="695" y="70" font-weight="700" font-size="11" fill="#28352f">Resources</text>
+          <text x="695" y="84" font-size="10" fill="#626b65">Read data</text>
+          <rect x="744" y="50" width="80" height="44" rx="5" fill="#faf9f5" stroke="#dedfd5"/>
+          <text x="784" y="70" font-weight="700" font-size="11" fill="#28352f">Prompts</text>
+          <text x="784" y="84" font-size="10" fill="#626b65">Templates</text>
+        </g>
+        <text x="430" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#626b65">Lifecycle: Initialize → Discover (tools/list) → Execute (tools/call) → Shutdown. Use MCP when sharing tools across agents/teams.</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- MODULE 5 -->
+  <section class="mod" id="m5">
+    <div class="mod-head">
+      <h2>Module 5 · OpenAI Responses API &amp; Agents SDK</h2>
+      <span class="tag">Multi-agent capstone</span>
+    </div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 880 186" width="880" height="186" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#285d47"/>
+          </marker>
+          <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a23b2a"/>
+          </marker>
+        </defs>
+        <g font-family="system-ui,-apple-system,sans-serif" font-size="11.5" text-anchor="middle">
+          <rect x="10" y="64" width="102" height="52" rx="8" fill="#fff" stroke="#dedfd5" stroke-width="1.5"/>
+          <text x="61" y="88" font-weight="700" fill="#28352f">Customer</text>
+          <text x="61" y="104" font-size="10.5" fill="#626b65">User prompt</text>
+
+          <line x1="112" y1="90" x2="152" y2="90" stroke="#285d47" stroke-width="1.5" marker-end="url(#a4)"/>
+
+          <!-- Triage -->
+          <rect x="156" y="42" width="174" height="96" rx="8" fill="#eef4f0" stroke="#285d47" stroke-width="1.5"/>
+          <text x="243" y="68" font-weight="700" fill="#285d47">Triage Agent</text>
+          <text x="243" y="86" font-size="10.5" fill="#28352f">Routes to specialist</text>
+          <rect x="172" y="96" width="142" height="30" rx="5" fill="#fff" stroke="#a23b2a" stroke-dasharray="3,2"/>
+          <text x="243" y="115" font-size="10.5" font-weight="600" fill="#a23b2a">|| @input_guardrail</text>
+
+          <!-- Blocked branch -->
+          <line x1="243" y1="138" x2="243" y2="156" stroke="#a23b2a" stroke-width="1.5" marker-end="url(#ar)"/>
+          <rect x="156" y="159" width="174" height="22" rx="4" fill="#fbece9" stroke="#a23b2a"/>
+          <text x="243" y="174" font-size="10.5" font-weight="700" fill="#a23b2a">Off-topic → Tripwire BLOCK</text>
+
+          <!-- Handoffs -->
+          <path d="M 330 70 L 420 34" fill="none" stroke="#285d47" stroke-width="1.5" marker-end="url(#a4)"/>
+          <path d="M 330 90 L 420 90" fill="none" stroke="#285d47" stroke-width="1.5" marker-end="url(#a4)"/>
+          <path d="M 330 110 L 420 146" fill="none" stroke="#285d47" stroke-width="1.5" marker-end="url(#a4)"/>
+          <text x="372" y="83" font-size="9.5" fill="#285d47" font-weight="700">handoff (0 ms)</text>
+
+          <!-- 3 Specialists -->
+          <rect x="424" y="10" width="184" height="46" rx="7" fill="#fff" stroke="#285d47" stroke-width="1.5"/>
+          <text x="516" y="30" font-weight="700" fill="#28352f">Order Status Agent</text>
+          <text x="516" y="46" font-size="10.5" fill="#626b65">→ lookup_order() (~2 ms)</text>
+
+          <rect x="424" y="67" width="184" height="46" rx="7" fill="#fff" stroke="#285d47" stroke-width="1.5"/>
+          <text x="516" y="87" font-weight="700" fill="#28352f">Refund Agent</text>
+          <text x="516" y="103" font-size="10.5" fill="#626b65">→ process_refund()</text>
+
+          <rect x="424" y="124" width="184" height="46" rx="7" fill="#fff" stroke="#285d47" stroke-width="1.5"/>
+          <text x="516" y="144" font-weight="700" fill="#28352f">FAQ Agent</text>
+          <text x="516" y="160" font-size="10.5" fill="#626b65">→ hosted WebSearchTool()</text>
+
+          <!-- To Final Output -->
+          <path d="M 608 33 L 680 78" fill="none" stroke="#8a5a18" stroke-width="1.5" marker-end="url(#a4)"/>
+          <path d="M 608 90 L 680 90" fill="none" stroke="#8a5a18" stroke-width="1.5" marker-end="url(#a4)"/>
+          <path d="M 608 147 L 680 102" fill="none" stroke="#8a5a18" stroke-width="1.5" marker-end="url(#a4)"/>
+
+          <rect x="684" y="54" width="182" height="72" rx="8" fill="#fdf6e9" stroke="#8a5a18" stroke-width="1.5"/>
+          <text x="775" y="79" font-weight="700" fill="#8a5a18">Final Reply + Trace</text>
+          <text x="775" y="97" font-size="10.5" fill="#28352f">platform.openai.com</text>
+          <text x="775" y="112" font-size="10.5" fill="#626b65">→ Dashboard → Traces</text>
+        </g>
+      </svg>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Choice</th><th>Option A</th><th>Option B</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>API layer</strong></td><td><strong>Responses API</strong> — single-agent, server-side state (<code>previous_response_id</code>), built-in tools</td><td><strong>Agents SDK</strong> — multi-agent loop, handoffs, guardrails, automatic tracing</td></tr>
+        <tr><td><strong>Multi-agent pattern</strong></td><td><strong>Handoffs (Decentralized)</strong> — triage transfers full control to a specialist</td><td><strong>Manager (Centralized)</strong> — orchestrator calls specialists via <code>.as_tool()</code></td></tr>
+        <tr><td><strong>Tool types</strong></td><td><strong>Hosted</strong> (WebSearch, Code, FileSearch) · <strong>Function</strong> (<code>@function_tool</code>)</td><td><strong>Agent as Tool</strong> (one agent invoked by another)</td></tr>
+        <tr><td><strong>Guardrails</strong></td><td><strong>Input</strong> — runs before/parallel to agent; blocks off-topic or injection</td><td><strong>Output</strong> — runs after generation; checks tone, leaks, hallucinations</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Production latency rule (from Module 5 trace):</strong> In the capstone run, <strong>4 LLM calls totaled 11,427 ms (~11.4 s)</strong>, while the handoff took <strong>0 ms</strong> and the local Python <code>lookup_order()</code> took <strong>2 ms</strong>. Always optimize the <em>number and size of LLM calls</em> first — not local Python functions.
+    </div>
+  </section>
+
+  <footer>Oracle Agentic AI Foundations (Modules 1–5) · Quick Review Sheet · Full scripts &amp; walkthroughs live in <code>index.html</code> and <code>assets/</code>.</footer>
+</div>
+</body>
+</html>
