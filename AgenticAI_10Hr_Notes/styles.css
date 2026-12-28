@@ -92,7 +92,15 @@ pre::before{
   user-select:none;
 }
 code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f0f1eb;padding:1px 5px;border-radius:4px}
-pre code{background:none;padding:0;color:inherit}
+pre code{background:none;padding:0;color:#d4d4d4}
+/* VS Code Dark+ syntax highlighting tokens */
+.tok-kw{color:#c586c0}   /* for, in, return, if */
+.tok-fn{color:#dcdcaa}   /* function / method calls */
+.tok-str{color:#ce9178}  /* strings */
+.tok-cmt{color:#6a9955;font-style:italic} /* comments */
+.tok-var{color:#9cdcfe}  /* variables & kwargs */
+.tok-num{color:#b5cea8}  /* numbers */
+
 table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--paper);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
