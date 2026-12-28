@@ -95,7 +95,7 @@
 
   <section class="block" id="snippet">
     <h2>3. Minimal Working Snippets</h2>
-    <p style="font-size:13.5px;color:var(--muted);margin:0 0 8px"><strong>A. Low-level (<code>3-tools.ipynb</code>)</strong> — <a href="practice/01-langchain/updatedlangchain/3-tools.ipynb">Open local notebook</a></p>
+    <p style="font-size:13.5px;color:var(--muted);margin:0 0 8px"><strong>A. Low-level (<code>3-tools.ipynb</code>)</strong> — <a href="practice/01-langchain/updatedlangchain/3-tools.ipynb">Local notebook</a> · <a href="https://github.com/rj1aditya/AIEngg/blob/main/AgenticAI_10Hr_Notes/practice/01-langchain/updatedlangchain/3-tools.ipynb" target="_blank" rel="noopener">GitHub ↗</a></p>
 <pre><code>messages = [{"role": "user", "content": "What's the weather in Boston?"}]
 ai_msg = model_with_tools.invoke(messages)   # 1. LLM suggests tool call(s)
 messages.append(ai_msg)
@@ -106,7 +106,7 @@ for tool_call in ai_msg.tool_calls:          # 2. YOU execute each tool
 
 final_response = model_with_tools.invoke(messages)  # 3. Get final reply</code></pre>
 
-    <p style="font-size:13.5px;color:var(--muted);margin:16px 0 8px"><strong>B. High-level (<code>1-langchainintro.ipynb</code>)</strong> — <a href="practice/01-langchain/updatedlangchain/1-langchainintro.ipynb">Open local notebook</a></p>
+    <p style="font-size:13.5px;color:var(--muted);margin:16px 0 8px"><strong>B. High-level (<code>1-langchainintro.ipynb</code>)</strong> — <a href="practice/01-langchain/updatedlangchain/1-langchainintro.ipynb">Local notebook</a> · <a href="https://github.com/rj1aditya/AIEngg/blob/main/AgenticAI_10Hr_Notes/practice/01-langchain/updatedlangchain/1-langchainintro.ipynb" target="_blank" rel="noopener">GitHub ↗</a></p>
 <pre><code>agent = create_agent(
     model="gpt-5.1",
     tools=[get_weather],                     # Plain function works directly
