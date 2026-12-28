@@ -17,36 +17,133 @@
 
   <header>
     <div class="eyebrow">Agentic AI (10-Hour Course) · Module 01</div>
-    <h1>LangChain</h1>
-    <p class="lead">Modern LCEL chains, tools, structured outputs, and callbacks — concise hands-on refresh.</p>
+    <h1>LangChain v1 — Tool Calling: <code>bind_tools()</code> vs. <code>create_agent()</code></h1>
+    <p class="lead">Why the low-level approach in <code>3-tools.ipynb</code> needs a manual <code>for</code> loop to run <code>get_weather</code>, while <code>create_agent()</code> in <code>1-langchainintro.ipynb</code> runs everything automatically.</p>
   </header>
 
   <section class="block" id="mental-model">
     <h2>1. Mental Model</h2>
-    <div class="placeholder">2–3 sentences explaining what problem this solves and how it connects to earlier modules.</div>
+    <p>An <strong>LLM never executes Python code</strong> — it only returns a structured JSON request saying <em>"please call <code>get_weather</code> with these args."</em> Something in Python still has to run the function, append the result to <code>messages</code>, and call the LLM again so it can write the final answer.</p>
+    <ul style="margin:8px 0 0;padding-left:20px;font-size:14.5px">
+      <li><strong><code>model.bind_tools()</code> (<code>3-tools.ipynb</code>):</strong> attaches tool schemas to the LLM only. It gives you <strong>one</strong> LLM call — so <em>you</em> must write the <code>for</code> loop to invoke <code>get_weather.invoke(tool_call)</code>, append the <code>ToolMessage</code>, and invoke the model a second time.</li>
+      <li><strong><code>create_agent()</code> (<code>1-langchainintro.ipynb</code>):</strong> builds a full <strong>agent loop</strong> (model → run tool(s) → append result → call model again) automatically inside a compiled LangGraph state graph. You pass <code>tools=[get_weather]</code> and call <code>agent.invoke({"messages": [...]})</code> once.</li>
+    </ul>
   </section>
 
   <section class="block" id="diagram">
     <h2>2. Flow / Block Diagram</h2>
-    <div class="placeholder">Inline SVG diagram will be added here as you go through this section.</div>
+    <div class="svg-wrap" style="margin:8px 0 0;padding:12px">
+      <svg viewBox="0 0 880 220" width="880" height="220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#285d47"/>
+          </marker>
+          <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#8a5a18"/>
+          </marker>
+        </defs>
+        <g font-family="system-ui,-apple-system,sans-serif" font-size="11.5" text-anchor="middle">
+          <!-- Row 1: Low-level bind_tools() -->
+          <rect x="8" y="10" width="864" height="92" rx="10" fill="#fdf6e9" stroke="#e4cfa5" stroke-width="1.2"/>
+          <text x="24" y="30" text-anchor="start" font-size="11" font-weight="700" fill="#8a5a18">LOW-LEVEL · model.bind_tools()  (3-tools.ipynb — YOU write the loop)</text>
+
+          <rect x="24" y="42" width="132" height="46" rx="7" fill="#fff" stroke="#8a5a18" stroke-width="1.3"/>
+          <text x="90" y="61" font-weight="700" fill="#28352f">1. invoke(messages)</text>
+          <text x="90" y="77" font-size="10" fill="#626b65">Model returns tool_calls</text>
+
+          <line x1="156" y1="65" x2="188" y2="65" stroke="#8a5a18" stroke-width="1.5" marker-end="url(#arr-a)"/>
+
+          <rect x="192" y="42" width="214" height="46" rx="7" fill="#fff" stroke="#8a5a18" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <text x="299" y="61" font-weight="700" fill="#8a5a18">2. Manual for-loop (your code)</text>
+          <text x="299" y="77" font-size="10" fill="#28352f">get_weather.invoke(tool_call)</text>
+
+          <line x1="406" y1="65" x2="438" y2="65" stroke="#8a5a18" stroke-width="1.5" marker-end="url(#arr-a)"/>
+
+          <rect x="442" y="42" width="174" height="46" rx="7" fill="#fff" stroke="#8a5a18" stroke-width="1.3"/>
+          <text x="529" y="61" font-weight="700" fill="#28352f">messages.append()</text>
+          <text x="529" y="77" font-size="10" fill="#626b65">Add ToolMessage result</text>
+
+          <line x1="616" y1="65" x2="648" y2="65" stroke="#8a5a18" stroke-width="1.5" marker-end="url(#arr-a)"/>
+
+          <rect x="652" y="42" width="204" height="46" rx="7" fill="#fff" stroke="#8a5a18" stroke-width="1.3"/>
+          <text x="754" y="61" font-weight="700" fill="#28352f">3. invoke(messages) again</text>
+          <text x="754" y="77" font-size="10" fill="#626b65">Final natural-language reply</text>
+
+          <!-- Row 2: High-level create_agent() -->
+          <rect x="8" y="118" width="864" height="92" rx="10" fill="#eef4f0" stroke="#c3dacb" stroke-width="1.2"/>
+          <text x="24" y="138" text-anchor="start" font-size="11" font-weight="700" fill="#285d47">HIGH-LEVEL · create_agent()  (1-langchainintro.ipynb — LangChain runs the loop)</text>
+
+          <rect x="24" y="150" width="184" height="46" rx="7" fill="#fff" stroke="#285d47" stroke-width="1.3"/>
+          <text x="116" y="169" font-weight="700" fill="#28352f">agent.invoke(messages)</text>
+          <text x="116" y="185" font-size="10" fill="#626b65">Single call from your code</text>
+
+          <line x1="208" y1="173" x2="246" y2="173" stroke="#285d47" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="250" y="147" width="380" height="52" rx="8" fill="#ffffff" stroke="#285d47" stroke-width="1.8"/>
+          <text x="440" y="168" font-weight="700" fill="#285d47">Automatic Loop Inside create_agent()</text>
+          <text x="440" y="185" font-size="10.5" fill="#28352f">LLM call → execute tool_calls → append ToolMessage → repeat</text>
+
+          <line x1="630" y1="173" x2="668" y2="173" stroke="#285d47" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="672" y="150" width="184" height="46" rx="7" fill="#fff" stroke="#285d47" stroke-width="1.3"/>
+          <text x="764" y="169" font-weight="700" fill="#28352f">Final AIMessage</text>
+          <text x="764" y="185" font-size="10" fill="#626b65">Stops when no tool_calls</text>
+        </g>
+      </svg>
+    </div>
   </section>
 
   <section class="block" id="snippet">
-    <h2>3. Minimal Working Snippet</h2>
-    <div class="placeholder">Core 15–30 line snippet inline here, plus a download link to the full runnable script in <code>assets/</code>.</div>
+    <h2>3. Minimal Working Snippets</h2>
+    <p style="font-size:13.5px;color:var(--muted);margin:0 0 8px"><strong>A. Low-level (<code>3-tools.ipynb</code>)</strong> — <a href="practice/01-langchain/updatedlangchain/3-tools.ipynb">Open local notebook</a></p>
+<pre><code>messages = [{"role": "user", "content": "What's the weather in Boston?"}]
+ai_msg = model_with_tools.invoke(messages)   # 1. LLM suggests tool call(s)
+messages.append(ai_msg)
+
+for tool_call in ai_msg.tool_calls:          # 2. YOU execute each tool
+    tool_result = get_weather.invoke(tool_call)
+    messages.append(tool_result)
+
+final_response = model_with_tools.invoke(messages)  # 3. Get final reply</code></pre>
+
+    <p style="font-size:13.5px;color:var(--muted);margin:16px 0 8px"><strong>B. High-level (<code>1-langchainintro.ipynb</code>)</strong> — <a href="practice/01-langchain/updatedlangchain/1-langchainintro.ipynb">Open local notebook</a></p>
+<pre><code>agent = create_agent(
+    model="gpt-5.1",
+    tools=[get_weather],                     # Plain function works directly
+    system_prompt="You are a helpful assistant",
+)
+result = agent.invoke({
+    "messages": [{"role": "user", "content": "what is the weather in NewYork"}]
+})</code></pre>
   </section>
 
   <section class="block" id="tradeoffs">
     <h2>4. Trade-offs &amp; When to Use</h2>
-    <div class="placeholder">Compact comparison table covering when to pick this approach vs. alternatives.</div>
+    <table>
+      <thead>
+        <tr><th>Dimension</th><th><code>model.bind_tools()</code> (<code>3-tools.ipynb</code>)</th><th><code>create_agent()</code> (<code>1-langchainintro.ipynb</code>)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Who runs the tool?</strong></td><td>Your Python code (manual <code>for</code> loop)</td><td>LangChain / LangGraph loop automatically</td></tr>
+        <tr><td><strong>Multi-step tool chaining</strong></td><td>You must write a <code>while</code> loop until <code>tool_calls</code> is empty</td><td>Built in — loops as many times as needed</td></tr>
+        <tr><td><strong>Tool decorator</strong></td><td>Needs <code>@tool</code> (gives <code>.invoke(tool_call)</code>)</td><td>Accepts plain typed functions with docstrings or <code>@tool</code></td></tr>
+        <tr><td><strong>Model knobs</strong> (<code>temperature</code>, etc.)</td><td>Set directly on <code>init_chat_model(...)</code></td><td>Set on <code>init_chat_model(...)</code> and pass <code>model=model</code></td></tr>
+        <tr><td><strong>Best for</strong></td><td>Single-shot structured extraction, debugging, custom control flow</td><td>Multi-step agents, chatbots, standard tool-calling workflows</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <section class="block" id="gotchas">
     <h2>5. Gotchas &amp; Hands-On Notes</h2>
-    <div class="placeholder">Errors encountered, environment fixes, and practical takeaways.</div>
+    <ul style="margin:6px 0 0;padding-left:20px;font-size:14.5px">
+      <li><strong>Why the <code>for</code> loop instead of a single call?</strong> An LLM can emit <em>multiple</em> entries in <code>ai_msg.tool_calls</code> in one turn (for example, weather for two cities at once). Looping handles 1 or N tool calls cleanly.</li>
+      <li><strong>Why append <code>ai_msg</code> before <code>tool_result</code>?</strong> Every <code>ToolMessage</code> must follow the <code>AIMessage</code> containing the matching <code>tool_call_id</code> — otherwise providers reject the second <code>invoke(messages)</code> call.</li>
+      <li><strong><code>create_agent()</code> wraps <code>init_chat_model()</code>:</strong> passing a string like <code>"openai:gpt-4.1"</code> works for switching providers, but to set <code>temperature</code>, <code>max_tokens</code>, <code>timeout</code>, or <code>max_retries</code>, build <code>model = init_chat_model(...)</code> first and pass <code>model=model</code>.</li>
+      <li><strong>Docstrings matter:</strong> the LLM chooses which tool to call from the function name, type hints, and docstring — not from reading your function body.</li>
+    </ul>
   </section>
 
-  <footer>Agentic AI (10-Hour Course) · Module 01: LangChain · Full scripts go in <code>assets/</code>.</footer>
+  <footer>Agentic AI (10-Hour Course) · Module 01: LangChain · Notebooks live in <code>practice/01-langchain/updatedlangchain/</code>.</footer>
 </div>
 </body>
 </html>

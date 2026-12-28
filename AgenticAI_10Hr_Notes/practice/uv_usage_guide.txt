@@ -1,0 +1,13 @@
+We will use uv package manager
+first install the uv package manager, from its website check how to install it.
+post installation, steps are to use uv
+
+1. uv init
+2. uv venv -- it will create the virtual environment
+3. source .venv/bin/activate -- activate the virtual environment 
+4. uv add -r requirements.txt -- it will install all the library mentioned in .txt file with latest revision
+5. uv add ipykernel -- to add independent library
+
+#what is ipykernel or .ipynb = ipython note book, think of it as a word document + python ide + terminal combined, 
+#kernel is simply a terminal which executes your code.
+
