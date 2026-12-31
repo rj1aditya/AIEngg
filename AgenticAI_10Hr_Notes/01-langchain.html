@@ -143,7 +143,169 @@
     </ul>
   </section>
 
-  <footer>Agentic AI (10-Hour Course) · Module 01: LangChain · Notebooks live in <code>practice/01-langchain/updatedlangchain/</code>.</footer>
+
+  <header style="margin-top:42px;padding-top:26px;border-top:2px solid var(--line)" id="middleware">
+    <div class="eyebrow">Agentic AI (10-Hour Course) · Module 01 · Last Chapter</div>
+    <h1 style="font-size:28px">Middleware in LangChain v1</h1>
+    <p class="lead">Middleware lets you intercept and control what happens inside <code>create_agent()</code> — logging, retries, fallbacks, early termination, rate limits, guardrails, PII detection, summarization, and human approval.</p>
+  </header>
+
+  <section class="block" id="mw-diagram">
+    <h2>1. Agent vs. Agent With Middleware</h2>
+    <p style="font-size:14px;color:var(--muted);margin:0 0 8px">Without middleware, requests go straight to the model and tool loop. With middleware, LangChain exposes <strong>6 hook points</strong> around the agent, model calls, and tool calls:</p>
+    <div class="svg-wrap" style="margin:8px 0 0;padding:12px">
+      <svg viewBox="0 0 880 300" width="880" height="300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="mw-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#285d47"/>
+          </marker>
+          <marker id="mw-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#8a5a18"/>
+          </marker>
+        </defs>
+        <g font-family="system-ui,-apple-system,sans-serif" font-size="11.5" text-anchor="middle">
+          <!-- Left panel: Plain Agent -->
+          <rect x="10" y="10" width="260" height="280" rx="10" fill="#faf9f5" stroke="#dedfd5" stroke-width="1.3"/>
+          <text x="140" y="34" font-size="12" font-weight="700" fill="#626b65">PLAIN AGENT</text>
+
+          <rect x="78" y="54" width="124" height="34" rx="17" fill="#fff" stroke="#285d47" stroke-width="1.3"/>
+          <text x="140" y="75" font-weight="600" fill="#28352f">request</text>
+          <line x1="140" y1="88" x2="140" y2="122" stroke="#285d47" stroke-width="1.4" marker-end="url(#mw-arr)"/>
+
+          <rect x="78" y="126" width="124" height="40" rx="7" fill="#eef4f0" stroke="#285d47" stroke-width="1.5"/>
+          <text x="140" y="150" font-weight="700" fill="#285d47">model</text>
+
+          <!-- model -> tools (action) & tools -> model (observation) -->
+          <line x1="108" y1="166" x2="82" y2="210" stroke="#8a5a18" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#mw-arr-a)"/>
+          <text x="72" y="191" font-size="9.5" fill="#8a5a18">action</text>
+          <line x1="94" y1="210" x2="120" y2="168" stroke="#285d47" stroke-width="1.3" marker-end="url(#mw-arr)"/>
+          <text x="128" y="198" font-size="9.5" fill="#285d47">obs</text>
+
+          <!-- model -> result -->
+          <line x1="166" y1="166" x2="198" y2="210" stroke="#285d47" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#mw-arr)"/>
+
+          <rect x="28" y="214" width="104" height="36" rx="7" fill="#fdf6e9" stroke="#8a5a18" stroke-width="1.3"/>
+          <text x="80" y="236" font-weight="600" fill="#8a5a18">tools</text>
+
+          <rect x="148" y="214" width="104" height="36" rx="17" fill="#fff" stroke="#285d47" stroke-width="1.3"/>
+          <text x="200" y="236" font-weight="600" fill="#28352f">result</text>
+
+          <!-- Right panel: Agent With Middleware -->
+          <rect x="292" y="10" width="578" height="280" rx="10" fill="#eef4f0" stroke="#c3dacb" stroke-width="1.3"/>
+          <text x="581" y="34" font-size="12" font-weight="700" fill="#285d47">AGENT WITH MIDDLEWARE (6 HOOKS)</text>
+
+          <!-- request -->
+          <rect x="515" y="46" width="132" height="28" rx="14" fill="#fff" stroke="#285d47" stroke-width="1.3"/>
+          <text x="581" y="64" font-weight="600" fill="#28352f">request</text>
+          <line x1="581" y1="74" x2="581" y2="88" stroke="#285d47" stroke-width="1.4" marker-end="url(#mw-arr)"/>
+
+          <!-- before_agent -->
+          <rect x="496" y="90" width="170" height="28" rx="6" fill="#fff" stroke="#285d47" stroke-width="1.4"/>
+          <text x="581" y="108" font-weight="700" fill="#285d47">before_agent</text>
+          <line x1="581" y1="118" x2="581" y2="132" stroke="#285d47" stroke-width="1.4" marker-end="url(#mw-arr)"/>
+
+          <!-- before_model -->
+          <rect x="496" y="134" width="170" height="28" rx="6" fill="#fff" stroke="#285d47" stroke-width="1.4"/>
+          <text x="581" y="152" font-weight="700" fill="#285d47">before_model</text>
+
+          <!-- before_model -> wrap_model_call -->
+          <path d="M 666 148 L 748 148 L 748 164" fill="none" stroke="#285d47" stroke-width="1.4" marker-end="url(#mw-arr)"/>
+
+          <!-- wrap_model_call -->
+          <rect x="656" y="166" width="184" height="44" rx="8" fill="#ffffff" stroke="#285d47" stroke-width="1.6"/>
+          <text x="748" y="183" font-size="10.5" font-weight="700" fill="#285d47">wrap_model_call</text>
+          <rect x="698" y="189" width="100" height="16" rx="4" fill="#eef4f0" stroke="#285d47" stroke-width="1"/>
+          <text x="748" y="201" font-size="10" font-weight="600" fill="#28352f">model</text>
+
+          <!-- wrap_model_call -> after_model -->
+          <path d="M 748 210 L 748 228 L 670 228" fill="none" stroke="#285d47" stroke-width="1.4" marker-end="url(#mw-arr)"/>
+
+          <!-- after_model -->
+          <rect x="496" y="214" width="170" height="28" rx="6" fill="#fff" stroke="#285d47" stroke-width="1.4"/>
+          <text x="581" y="232" font-weight="700" fill="#285d47">after_model</text>
+
+          <!-- after_model -> wrap_tool_call (loop) -->
+          <path d="M 496 228 L 414 228 L 414 212" fill="none" stroke="#8a5a18" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#mw-arr-a)"/>
+          <text x="454" y="242" font-size="9.5" fill="#8a5a18">tool call</text>
+
+          <!-- wrap_tool_call -->
+          <rect x="322" y="166" width="184" height="44" rx="8" fill="#fdf6e9" stroke="#8a5a18" stroke-width="1.6"/>
+          <text x="414" y="183" font-size="10.5" font-weight="700" fill="#8a5a18">wrap_tool_call</text>
+          <rect x="364" y="189" width="100" height="16" rx="4" fill="#fff" stroke="#8a5a18" stroke-width="1"/>
+          <text x="414" y="201" font-size="10" font-weight="600" fill="#28352f">tools</text>
+
+          <!-- wrap_tool_call -> before_model -->
+          <path d="M 414 166 L 414 148 L 492 148" fill="none" stroke="#8a5a18" stroke-width="1.4" marker-end="url(#mw-arr-a)"/>
+
+          <!-- after_model -> after_agent -> result -->
+          <line x1="581" y1="242" x2="581" y2="254" stroke="#285d47" stroke-width="1.4" marker-end="url(#mw-arr)"/>
+          <rect x="496" y="256" width="170" height="24" rx="6" fill="#fff" stroke="#285d47" stroke-width="1.4"/>
+          <text x="581" y="272" font-size="11" font-weight="700" fill="#285d47">after_agent → result</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="block" id="mw-builtins">
+    <h2>2. Built-in Middleware Practiced (<code>6-middleware.ipynb</code>)</h2>
+    <table>
+      <thead>
+        <tr><th>Middleware</th><th>What it does</th><th>Key config / requirement</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong><code>SummarizationMiddleware</code></strong></td><td>Automatically compresses older conversation history when approaching limits while keeping the most recent messages intact.</td><td>Needs <code>checkpointer=InMemorySaver()</code> + <code>thread_id</code>. Supports <code>trigger</code>/<code>keep</code> by <strong>messages</strong> (<code>("messages", 10)</code>), <strong>tokens</strong> (<code>("tokens", 550)</code>), or <strong>fraction</strong> (<code>("fraction", 0.005)</code>).</td></tr>
+        <tr><td><strong><code>HumanInTheLoopMiddleware</code></strong></td><td>Pauses execution (<code>"__interrupt__" in result</code>) before sensitive tools run so a human can approve, edit, or reject them.</td><td>Needs <code>checkpointer=InMemorySaver()</code> + <code>Command(resume={"decisions": [...]})</code>. Set per-tool rules via <code>interrupt_on</code> (e.g., <code>False</code> for safe read tools).</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block" id="mw-snippets">
+    <h2>3. Minimal Snippets (from <code>6-middleware.ipynb</code>)</h2>
+    <p style="font-size:13.5px;color:var(--muted);margin:0 0 8px"><strong>A. SummarizationMiddleware</strong> — auto-summarize long threads</p>
+<pre><code><span class="tok-var">agent</span> = <span class="tok-fn">create_agent</span>(
+    <span class="tok-var">model</span>=<span class="tok-str">"gpt-5.1"</span>,
+    <span class="tok-var">checkpointer</span>=<span class="tok-fn">InMemorySaver</span>(),
+    <span class="tok-var">middleware</span>=[
+        <span class="tok-fn">SummarizationMiddleware</span>(
+            <span class="tok-var">model</span>=<span class="tok-str">"gpt-4o-mini"</span>,        <span class="tok-cmt"># cheaper model writes the summary</span>
+            <span class="tok-var">trigger</span>=(<span class="tok-str">"messages"</span>, <span class="tok-num">10</span>),   <span class="tok-cmt"># also supports "tokens" or "fraction"</span>
+            <span class="tok-var">keep</span>=(<span class="tok-str">"messages"</span>, <span class="tok-num">4</span>),
+        )
+    ],
+)</code></pre>
+
+    <p style="font-size:13.5px;color:var(--muted);margin:16px 0 8px"><strong>B. HumanInTheLoopMiddleware</strong> — pause sensitive tools &amp; resume</p>
+<pre><code><span class="tok-var">agent</span> = <span class="tok-fn">create_agent</span>(
+    <span class="tok-var">model</span>=<span class="tok-str">"gpt-4o"</span>,
+    <span class="tok-var">tools</span>=[<span class="tok-var">read_email_tool</span>, <span class="tok-var">send_email_tool</span>],
+    <span class="tok-var">checkpointer</span>=<span class="tok-fn">InMemorySaver</span>(),
+    <span class="tok-var">middleware</span>=[
+        <span class="tok-fn">HumanInTheLoopMiddleware</span>(
+            <span class="tok-var">interrupt_on</span>={
+                <span class="tok-str">"send_email_tool"</span>: {<span class="tok-str">"allowed_decisions"</span>: [<span class="tok-str">"approve"</span>, <span class="tok-str">"edit"</span>, <span class="tok-str">"reject"</span>]},
+                <span class="tok-str">"read_email_tool"</span>: <span class="tok-kw">False</span>,
+            }
+        )
+    ],
+)
+
+<span class="tok-cmt"># Resume after checking "__interrupt__" in result:</span>
+<span class="tok-var">result</span> = <span class="tok-var">agent</span>.<span class="tok-fn">invoke</span>(
+    <span class="tok-fn">Command</span>(<span class="tok-var">resume</span>={<span class="tok-str">"decisions"</span>: [{<span class="tok-str">"type"</span>: <span class="tok-str">"approve"</span>}]}),  <span class="tok-cmt"># or "reject" / "edit"</span>
+    <span class="tok-var">config</span>=<span class="tok-var">config</span>,
+)</code></pre>
+  </section>
+
+  <section class="block" id="mw-gotchas">
+    <h2>4. Gotchas &amp; Key Takeaways</h2>
+    <ul style="margin:6px 0 0;padding-left:20px;font-size:14.5px">
+      <li><strong>Use a checkpointer + <code>thread_id</code>:</strong> both <code>SummarizationMiddleware</code> and <code>HumanInTheLoopMiddleware</code> require a checkpointer (e.g., <code>InMemorySaver()</code>) and <code>config={"configurable": {"thread_id": "..."}}</code> so state persists across turns and pauses.</li>
+      <li><strong>Editing arguments on resume:</strong> for <code>"type": "edit"</code>, pass <code>"edited_action": {"name": "&lt;tool_name&gt;", "args": {...}}</code> inside the decision dict.</li>
+      <li><strong>6 hook points for custom middleware:</strong> <code>before_agent</code>, <code>before_model</code>, <code>wrap_model_call</code>, <code>after_model</code>, <code>wrap_tool_call</code>, and <code>after_agent</code> — use them for logging, retries, rate limits, guardrails, and PII detection.</li>
+    </ul>
+  </section>
+
+  <footer>Agentic AI (10-Hour Course) · Module 01: LangChain (Tool Calling + Middleware) · Notebooks live in <code>practice/01-langchain/updatedlangchain/</code> (<code>1-langchainintro.ipynb</code>, <code>3-tools.ipynb</code>, <code>6-middleware.ipynb</code>).</footer>
 </div>
 </body>
 </html>
